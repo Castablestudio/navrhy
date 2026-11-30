@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Návštěvy firem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap">
+<style>
+/* VOICE: polní nástroj obchodníka, krátce a k věci, jako rozvozový list řidiče
+   IDEA: trasový list na jeden den: zastávky v pořadí, u každé co ukázat a co si zapsat
+   PICTURE: obrázek „dnes vs. první náčrt“ přes celou obrazovku, ten se ukazuje majiteli
+   COLOUR and TYPE: hluboké moře #0a2540, nebe #8fd3ff, bílá, signální růžová #ff5c8a; Hanken Grotesk
+   LAYOUT: pruh s počty nahoře, filtr dnů, karty zastávek pod sebou, zájemci a přehled pro Josefa na konci */
+:root{color-scheme:light dark;--bg:#0a2540;--panel:#10304f;--line:#1f4a72;--ink:#ffffff;--muted:#b9d3ea;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7ee2b8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding:clamp(20px,4vw,40px) max(4vw,14px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px;max-width:60ch}
+.pocty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pocty div{background:var(--panel);border-radius:12px;padding:10px 12px}
+.pocty b{display:block;font-size:28px;line-height:1.1;font-weight:800}
+.pocty span{font-size:13px;color:var(--muted)}
+.pocty .z b{color:var(--pink)}
+.sync{font-size:13px;color:var(--muted);margin:12px 0 0}
+.filtr{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,14px)}
+.filtr button{flex:none}
+.filtr button,.btn{font:600 15px/1 "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+.filtr button[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+details.skript{background:var(--panel);border-radius:14px;padding:4px 16px;margin:16px 0}
+details.skript summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+.skript ol{padding-left:22px;margin:4px 0 12px}.skript li{margin:6px 0}
+.skript .ne{color:var(--muted);font-size:15px}
+h2.obec{font-size:14px;color:var(--sky);margin:26px 0 8px;font-weight:600}
+.karta{background:var(--panel);border-radius:16px;padding:16px;margin:0 0 14px;border:2px solid transparent}
+.karta[data-stav=zajem]{border-color:var(--pink)}
+.karta[data-stav=nechce]{opacity:.7}
+.karta h3{font-size:22px;line-height:1.15;margin:0;font-weight:800}
+.co{color:var(--muted);margin:2px 0 10px}
+.stitek{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--line);margin-bottom:8px}
+.stitek.zajem{background:var(--pink);color:#0a2540}.stitek.nebyl{background:var(--sky);color:#0a2540}.stitek.nechce{background:#3a5878}
+dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
+dt{color:var(--muted)}dd{margin:0}
+.problem{color:#fff;font-weight:600}
+.akce{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.btn.hlavni{background:var(--pink);border-color:var(--pink);color:#0a2540}
+.stavy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.stavy button{font:600 14px/1.15 "Hanken Grotesk",system-ui,sans-serif;min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:6px}
+.stavy button[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky)}
+.stavy button[data-s=zajem][aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+form.zapis{display:grid;gap:8px;margin:12px 0 0}
+form.zapis label{font-size:13px;color:var(--muted);display:grid;gap:4px}
+input,textarea{font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0a2540;color:#fff}
+textarea{min-height:64px;resize:vertical}
+.kontakt{display:none;gap:8px}.karta[data-stav=zajem] .kontakt{display:grid}
+.posl{font-size:13px;color:var(--muted);margin:8px 0 0}
+.zajemci li{margin:8px 0}
+.prehled{white-space:pre-wrap;background:var(--panel);border-radius:12px;padding:12px;font-size:14px}
+.ukazka{position:fixed;inset:0;z-index:20;background:#05182b;display:none;flex-direction:column}
+.ukazka.open{display:flex}
+.ukazka header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px}
+.ukazka header b{font-size:16px}
+.ukazka .obr{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center}
+.ukazka img{width:100%;max-width:900px;height:auto}
+.pozn{font-size:13px;color:var(--muted)}
+@media(max-width:420px){.pocty{grid-template-columns:repeat(2,minmax(0,1fr))}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}}
+@media(prefers-reduced-motion:no-preference){.karta{transition:border-color .2s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Návštěvy firem</h1>
+  <p class="lead">15 firem kolem Neratovic, Mělníka, Kralup a Brandýsu, kterým web na telefonu nefunguje. Ukaž majiteli v telefonu obrázek „dnes a nově“, nech vizitku a zapiš, jak to dopadlo.</p>
+  <div class="pocty" aria-live="polite">
+    <div><b id="n-navst">0</b><span>navštíveno z 15</span></div>
+    <div class="z"><b id="n-zajem">0</b><span>má zájem</span></div>
+    <div><b id="n-nebyl">0</b><span>přijít znovu</span></div>
+    <div><b id="n-nechce">0</b><span>nechce</span></div>
+  </div>
+  <p class="sync" id="sync">Načítám uložené návštěvy…</p>
+</div></header>
+
+<nav class="filtr" aria-label="Které firmy ukázat">
+  <button type="button" data-f="vse" aria-pressed="true">Všech 15</button>
+  <button type="button" data-f="1" aria-pressed="false">Den 1: Neratovice, Libiš, Obříství, Mělník</button>
+  <button type="button" data-f="2" aria-pressed="false">Den 2: Kralupy, Odolena Voda, Brandýs</button>
+  <button type="button" data-f="zbyva" aria-pressed="false">Zbývá navštívit</button>
+</nav>
+
+<main class="band" style="padding-top:8px"><div class="wrap">
+  <details class="skript">
+    <summary>Co říct u dveří (přečti si před první návštěvou)</summary>
+    <ol>
+      <li>„Dobrý den, jsem Karel, děláme weby pro firmy tady v okolí. Je tu majitel?“ Když ne, zeptej se, kdy bývá, nech vizitku a dej „Majitel tam nebyl“.</li>
+      <li>Ukaž telefon: „Takhle teď vypadá váš web v mobilu, když vás někdo hledá. A takhle by mohl vypadat.“ (tlačítko Ukázat obrázek)</li>
+      <li>„Celý nový web vám pošleme jako náhled zdarma. Platíte, až když se vám líbí a běží.“</li>
+      <li>Když má zájem: zapiš jméno a telefon nebo e-mail. „Ozve se vám Josef a pošle náhled.“</li>
+      <li>Na cenu: „Cenu vám řekne Josef podle toho, co budete chtít.“</li>
+    </ol>
+    <p class="ne">Neslibuj víc zákazníků ani tržby, nemluv o ceně a nepřemlouvej. Když nechce, poděkuj, nech vizitku a jdi.</p>
+  </details>
+
+  <div id="seznam"></div>
+
+  <section aria-labelledby="h-zajemci">
+    <h2 class="obec" id="h-zajemci">Zájemci (pro Josefa)</h2>
+    <ul class="zajemci" id="zajemci"><li class="pozn">Zatím nikdo.</li></ul>
+    <p class="pozn">Po každém dni pošli přehled Josefovi:</p>
+    <div class="akce">
+      <button class="btn hlavni" type="button" id="posli-mail">Poslat Josefovi e-mailem</button>
+      <button class="btn" type="button" id="posli-wa">Poslat přes WhatsApp</button>
+      <button class="btn" type="button" id="kopiruj">Zkopírovat přehled</button>
+    </div>
+    <p class="pozn" id="kopie-stav"></p>
+    <div class="prehled" id="prehled" hidden></div>
+  </section>
+</div></main>
+
+<div class="ukazka" id="ukazka" role="dialog" aria-modal="true" aria-labelledby="ukazka-nazev">
+  <header><b id="ukazka-nazev"></b><button class="btn" type="button" id="zavri">Zavřít</button></header>
+  <div class="obr"><img id="ukazka-img" alt=""></div>
+</div>
+
+<script id="firmy" type="application/json">[{"id": "pneu-jodas", "domena": "pneu-jodas.cz", "nazev": "Pneuservis Jodas", "co": "pneuservis", "obec": "Neratovice", "adresa": "Kostelecká 96, Neratovice", "hodiny": "Po–Pá 8–11 a 11:30–17, So 8–12", "kdy": "Dopoledne mezi zákazníky, ne v poledne", "koho": "pan Jiří Jodas (majitel)", "problem": "Na telefonu se web celý zmenší, písmo má kolem 5 px a kontakt se nedá přečíst.", "mail": "Dostali 2 maily (14. a 20. 11.), neodpověděli.", "den": 1}, {"id": "pneu-cermak", "domena": "pneucermak.eu", "nazev": "Pneuservis Čermák", "co": "pneuservis", "obec": "Neratovice", "adresa": "U Závor 1373, Neratovice", "hodiny": "Přes týden přes den, So 9–12 (ověř v Mapách)", "kdy": "Dopoledne", "koho": "pan Vladimír Čermák (majitel)", "problem": "Na adrese jejich webu není nic, jen stránka registrátora domény. Kdo je najde na Googlu a klikne na web, nic nenajde.", "mail": "Zatím nic nedostali.", "bez_webu": true, "den": 1}, {"id": "cyklo-ik", "domena": "petrkrejci-cykloik.cz", "nazev": "Cyklo IK (Petr Krejčí)", "co": "prodejna a servis kol", "obec": "Neratovice", "adresa": "28. října 907, Neratovice", "hodiny": "Po 13–18, Út–Pá 10–12 a 13–18 (letní čas, v zimě ověř)", "kdy": "Odpoledne po 13:00", "koho": "pan Petr Krejčí (majitel)", "problem": "Na telefonu se web celý zmenší, nemá zabezpečení https a prohlížeč píše „Nezabezpečeno“.", "mail": "Dostali 2 maily (14. a 21. 11.), neodpověděli.", "den": 1}, {"id": "piazza", "domena": "pizza-piazza.cz", "nazev": "Pizzerie Piazza", "co": "pizzerie s rozvozem", "obec": "Neratovice", "adresa": "nám. Republiky 995, Neratovice", "hodiny": "Po–So 10:30–22, Ne 11:30–20", "kdy": "Mezi 14 a 17, mimo oběd a večeři", "koho": "paní Veronika Baranová (majitelka)", "problem": "Na telefonu se web celý zmenší, nemá https a v patičce je rok 2015. Jídelní lístek a telefon na rozvoz se v mobilu hledají těžko.", "mail": "Zatím nic nedostali.", "den": 1}, {"id": "obchody-u-nas", "domena": "obchodyunas.cz", "nazev": "Obchody U nás", "co": "barvy, laky a drogerie (i e-shop)", "obec": "Libiš", "adresa": "Libušino nám. 14, Libiš", "hodiny": "Po–Pá 7:30–17, So 8–12", "kdy": "Dopoledne", "koho": "majitele nebo jednatelku", "problem": "Web i e-shop se na telefonu celý zmenší, písmo kolem 5 px. Nakupovat z mobilu se skoro nedá.", "mail": "Dostali 2 maily (14. a 20. 11.), neodpověděli.", "den": 1}, {"id": "sauna-obristvi", "domena": "saunaobristvi.cz", "nazev": "Sauna Na návsi", "co": "sauna a masáže", "obec": "Obříství", "adresa": "Svatopluka Čecha 38, Obříství", "hodiny": "Denně 15–22", "kdy": "Hned po otevření, kolem 15:00", "koho": "provozovatele (recepce)", "problem": "Na telefonu se web celý zmenší, písmo kolem 6 px. Ceník a provozní doba se v mobilu nedají přečíst.", "mail": "Dostali 2 maily (14. a 20. 11.), neodpověděli.", "den": 1}, {"id": "hs-pneu", "domena": "hspneu.cz", "nazev": "HS Pneu", "co": "pneuservis", "obec": "Mělník", "adresa": "Řípská 3443, Mělník", "hodiny": "Po–Pá 8–12 a 13–17, So 8–12 (do 15. 12.)", "kdy": "Dopoledne", "koho": "pan Jan Skřivan (jednatel)", "problem": "Na telefonu se web zmenší do malého okénka, telefon nejde vytočit ťuknutím.", "mail": "Dostali 2 maily (14. a 19. 11.), neodpověděli.", "den": 1}, {"id": "ottis-cyklo", "domena": "ottiscyklo.cz", "nazev": "OttisCyklo", "co": "prodejna a servis kol", "obec": "Mělník", "adresa": "Českolipská 1165, Mělník", "hodiny": "Po–Pá 9–12 a 13–17", "kdy": "Dopoledne nebo po 13:00", "koho": "majitele", "problem": "Na telefonu se web celý zmenší, písmo kolem 6 px.", "mail": "Dostali 2 maily (14. a 21. 11.), neodpověděli.", "den": 1}, {"id": "oc-u-fajtu", "domena": "ufajtu.cz", "nazev": "OC u Fajtů", "co": "květinářství, sport, drogerie", "obec": "Mělník", "adresa": "Náměstí Míru 12/11, Mělník", "hodiny": "Běžná prodejní doba (ověř v Mapách)", "kdy": "Dopoledne", "koho": "paní Ing. Miroslava Váchová (majitelka)", "problem": "Na telefonu se web celý zmenší, písmo kolem 4 px.", "mail": "Zatím nic nedostali.", "den": 1}, {"id": "u-zamku", "domena": "uzamku-melnik.cz", "nazev": "Penzion U Zámku", "co": "penzion v centru", "obec": "Mělník", "adresa": "Svatováclavská 24/6, Mělník", "hodiny": "Recepce penzionu", "kdy": "Kolem poledne, mezi odjezdy a příjezdy hostů", "koho": "majitele penzionu", "problem": "Na telefonu se web celý zmenší, písmo kolem 6 px. Host z mobilu těžko najde pokoje a rezervaci.", "mail": "Dostali 2 maily (14. a 21. 11.), neodpověděli.", "den": 1}, {"id": "kpauto", "domena": "kpauto.cz", "nazev": "Autobazar KPauto", "co": "autobazar a výkup aut", "obec": "Kralupy nad Vltavou", "adresa": "U Dýhárny 1162, Kralupy nad Vltavou", "hodiny": "Ověř v Mapách", "kdy": "Dopoledne", "koho": "pana Krátkého", "problem": "Na telefonu se web celý zmenší, písmo kolem 5 px. Nabídka aut se v mobilu skoro nedá procházet.", "mail": "Zatím nic nedostali.", "den": 2}, {"id": "mp-auto", "domena": "mpauto.cz", "nazev": "MP Auto", "co": "lakovna a autoservis", "obec": "Kralupy nad Vltavou", "adresa": "Trojanova 775, Kralupy nad Vltavou", "hodiny": "Po–Pá 8–16", "kdy": "Dopoledne", "koho": "pana Pavelku", "problem": "Na telefonu se web celý zmenší, písmo kolem 5 px.", "mail": "Zatím nic nedostali.", "den": 2}, {"id": "car4u", "domena": "car4u.cz", "nazev": "Car4U", "co": "autobazar a autoservis", "obec": "Odolena Voda", "adresa": "U Závodu (areál Aero), Odolena Voda", "hodiny": "Po–Pá 9–12 a 13–17", "kdy": "Dopoledne", "koho": "majitele", "problem": "Na telefonu se web celý zmenší, písmo kolem 5 px. V patičce je rok 2013.", "mail": "Zatím nic nedostali.", "den": 2}, {"id": "copak", "domena": "diskontdrogerie.cz", "nazev": "Drogerie Copák", "co": "drogerie a e-shop", "obec": "Brandýs nad Labem", "adresa": "Masarykovo nám. 99, Brandýs nad Labem", "hodiny": "Po–Pá 8–17:30, So 8–12", "kdy": "Dopoledne", "koho": "pan Juraj Copák (majitel)", "problem": "E-shop se na telefonu celý zmenší, písmo kolem 3 px. Nakupovat z mobilu se nedá.", "mail": "Dostali 2 maily (14. a 21. 11.), neodpověděli.", "den": 2}, {"id": "pneu-jm", "domena": "pneujm.cz", "nazev": "Pneuservis JM", "co": "pneuservis", "obec": "Stará Boleslav", "adresa": "Okružní 1463, Brandýs nad Labem-Stará Boleslav", "hodiny": "Po–Pá 9–16", "kdy": "Dopoledne", "koho": "pan Jan Mareš (majitel)", "problem": "Na telefonu se web celý zmenší, písmo kolem 5 px.", "mail": "Zatím nic nedostali.", "den": 2}]</script>
+<script>
+{
+const FIRMY = JSON.parse(document.getElementById('firmy').textContent);
+const STAVY = {nebyl: 'Majitel tam nebyl', zajem: 'Má zájem', nechce: 'Nechce'};
+const stav = {};           // id -> {stav, poznamka, jmeno, telefon, email, cas, kdo}
+let db = null, user = null, sdilene = false, filtr = 'vse';
+const jmena = {};
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const LS = 'navstevy-karel-v1';
+function nactiLokalne() { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { return {}; } }
+function ulozLokalne() { try { localStorage.setItem(LS, JSON.stringify(stav)); } catch (e) {} }
+Object.assign(stav, nactiLokalne());
+
+function mapa(f) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(f.nazev + ', ' + f.adresa); }
+function cas(iso) { if (!iso) return ''; const d = new Date(iso); return d.toLocaleDateString('cs-CZ', {day: 'numeric', month: 'numeric'}) + ' ' + d.toLocaleTimeString('cs-CZ', {hour: '2-digit', minute: '2-digit'}); }
+
+function karta(f) {
+  const s = stav[f.id] || {};
+  const st = s.stav || '';
+  const kdo = s.kdo ? (jmena[s.kdo] || '') : '';
+  return `<article class="karta" data-id="${esc(f.id)}" data-stav="${esc(st)}">
+    ${st ? `<span class="stitek ${esc(st)}">${esc(STAVY[st])}</span>` : ''}
+    <h3>${esc(f.nazev)}</h3>
+    <p class="co">${esc(f.co)} · ${esc(f.obec)}</p>
+    <dl>
+      <dt>Adresa</dt><dd>${esc(f.adresa)} · <a href="${mapa(f)}" target="_blank" rel="noopener">Navigovat</a></dd>
+      <dt>Otevřeno</dt><dd>${esc(f.hodiny)}</dd>
+      <dt>Kdy přijít</dt><dd>${esc(f.kdy)}</dd>
+      <dt>Koho chtít</dt><dd>${esc(f.koho)}</dd>
+      <dt>Co je špatně</dt><dd class="problem">${esc(f.problem)}</dd>
+      <dt>Od nás</dt><dd>${esc(f.mail)}</dd>
+    </dl>
+    <div class="akce">
+      <button class="btn hlavni" type="button" data-ukaz="${esc(f.id)}">Ukázat obrázek</button>
+      <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://${esc(f.domena)}/" target="_blank" rel="noopener">Jejich web</a>
+    </div>
+    <div class="stavy" role="group" aria-label="Jak návštěva dopadla">
+      ${Object.entries(STAVY).map(([k, v]) => `<button type="button" data-s="${k}" aria-pressed="${st === k}">${v}</button>`).join('')}
+    </div>
+    <form class="zapis">
+      <div class="kontakt">
+        <label>Jméno<input name="jmeno" autocomplete="off" value="${esc(s.jmeno)}"></label>
+        <label>Telefon<input name="telefon" inputmode="tel" autocomplete="off" value="${esc(s.telefon)}"></label>
+        <label>E-mail<input name="email" type="email" autocomplete="off" value="${esc(s.email)}"></label>
+      </div>
+      <label>Poznámka (kdy přijít znovu, co chce, co říkal)<textarea name="poznamka">${esc(s.poznamka)}</textarea></label>
+      <button class="btn" type="submit">Uložit</button>
+    </form>
+    <p class="posl">${s.cas ? 'Naposledy ' + esc(cas(s.cas)) + (kdo ? ' · ' + esc(kdo) : '') : 'Zatím nenavštíveno'}</p>
+  </article>`;
+}
+
+function render() {
+  const vidim = FIRMY.filter(f => filtr === 'vse' || (filtr === 'zbyva' ? !(stav[f.id] || {}).stav || stav[f.id].stav === 'nebyl' : String(f.den) === filtr));
+  let html = '', obec = '';
+  for (const f of vidim) { if (f.obec !== obec) { obec = f.obec; html += `<h2 class="obec">${esc(obec)}</h2>`; } html += karta(f); }
+  $('#seznam').innerHTML = html || '<p class="pozn">Tady už nic nezbývá.</p>';
+  const p = k => FIRMY.filter(f => (stav[f.id] || {}).stav === k).length;
+  $('#n-navst').textContent = FIRMY.filter(f => (stav[f.id] || {}).stav).length;
+  $('#n-zajem').textContent = p('zajem'); $('#n-nebyl').textContent = p('nebyl'); $('#n-nechce').textContent = p('nechce');
+  const z = FIRMY.filter(f => (stav[f.id] || {}).stav === 'zajem');
+  $('#zajemci').innerHTML = z.length ? z.map(f => { const s = stav[f.id]; return `<li><b>${esc(f.nazev)}</b> (${esc(f.obec)}): ${esc([s.jmeno, s.telefon, s.email].filter(Boolean).join(', ') || 'kontakt nezapsán')}${s.poznamka ? ' · ' + esc(s.poznamka) : ''}</li>`; }).join('') : '<li class="pozn">Zatím nikdo.</li>';
+}
+
+async function uloz(id, zmena) {
+  const novy = {...(stav[id] || {}), ...zmena, cas: new Date().toISOString()};
+  if (user) { try { const uid = await user.id(); if (uid) novy.kdo = uid; } catch (e) {} }
+  stav[id] = novy; ulozLokalne(); render();
+  if (!db || !sdilene) return;
+  try { await db.collection('navstevy').doc(id).set(novy); }
+  catch (e) {
+    if (e && e.code === 'invalid_argument') { sdilene = false; $('#sync').textContent = 'Tvoje zápisy se ukládají jen v tomhle telefonu. Pošli je Josefovi tlačítkem dole.'; }
+    else $('#sync').textContent = 'Uložení se nepovedlo, zkus to znovu. V telefonu zůstalo.';
+  }
+}
+
+document.addEventListener('click', e => {
+  const fb = e.target.closest('.filtr button');
+  if (fb) { filtr = fb.dataset.f; document.querySelectorAll('.filtr button').forEach(b => b.setAttribute('aria-pressed', b === fb)); render(); return; }
+  const ub = e.target.closest('[data-ukaz]');
+  if (ub) { const f = FIRMY.find(x => x.id === ub.dataset.ukaz); $('#ukazka-nazev').textContent = f.nazev; const img = $('#ukazka-img'); img.src = 'img/' + f.domena + '.jpg'; img.alt = 'Web firmy ' + f.nazev + ' dnes na telefonu' + (f.bez_webu ? '' : ' a první náčrt nového'); $('#ukazka').classList.add('open'); $('#zavri').focus(); return; }
+  if (e.target.id === 'zavri') { $('#ukazka').classList.remove('open'); return; }
+  const sb = e.target.closest('.stavy button');
+  if (sb) { const id = sb.closest('.karta').dataset.id; const cur = (stav[id] || {}).stav; uloz(id, {stav: cur === sb.dataset.s ? '' : sb.dataset.s}); return; }
+  if (e.target.id === 'posli-mail') { location.href = 'mailto:josef@castablestudio.com?subject=' + encodeURIComponent('Návštěvy firem (Karel)') + '&body=' + encodeURIComponent(prehled()); return; }
+  if (e.target.id === 'posli-wa') { window.open('https://wa.me/?text=' + encodeURIComponent(prehled()), '_blank', 'noopener'); return; }
+  if (e.target.id === 'kopiruj') {
+    const text = prehled();
+    const pre = $('#prehled'); pre.textContent = text; pre.hidden = false;
+    navigator.clipboard.writeText(text).then(() => { $('#kopie-stav').textContent = 'Zkopírováno. Vlož to Josefovi do SMS nebo WhatsAppu.'; }, () => { $('#kopie-stav').textContent = 'Kopírování nejde, označ text níž a zkopíruj ho ručně.'; });
+  }
+});
+function prehled() {
+  const radky = FIRMY.map(f => { const s = stav[f.id] || {}; return `${f.nazev} (${f.obec}): ${s.stav ? STAVY[s.stav] : 'nenavštíveno'}${s.jmeno || s.telefon || s.email ? ' · ' + [s.jmeno, s.telefon, s.email].filter(Boolean).join(', ') : ''}${s.poznamka ? ' · ' + s.poznamka : ''}`; });
+  return 'Návštěvy firem (' + new Date().toLocaleDateString('cs-CZ') + ')\n' + radky.join('\n');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#ukazka').classList.remove('open'); });
+document.addEventListener('submit', e => {
+  const form = e.target.closest('form.zapis'); if (!form) return;
+  e.preventDefault();
+  const id = form.closest('.karta').dataset.id; const d = new FormData(form);
+  uloz(id, {poznamka: d.get('poznamka') || '', jmeno: d.get('jmeno') || '', telefon: d.get('telefon') || '', email: d.get('email') || ''});
+});
+
+render();
+
+(async () => {
+  const w = window.claude;
+  if (!w || !w.use) { $('#sync').textContent = 'Zápisy se ukládají v tvém telefonu. Po každém dni pošli přehled Josefovi tlačítkem úplně dole.'; return; }
+  [db, user] = await Promise.all([w.use('db'), w.use('user')]);
+  if (!db) { $('#sync').textContent = 'Nejsi přihlášený, zápisy se ukládají jen v tomhle telefonu. Přehled pošli Josefovi tlačítkem dole.'; return; }
+  let muze = null; try { muze = user ? await user.can('data.write') : null; } catch (e) {}
+  sdilene = muze !== false;
+  const timer = setTimeout(() => { $('#sync').textContent = 'Uložené návštěvy se zatím nenačetly. Zápisy zůstávají v telefonu.'; }, 10000);
+  db.collection('navstevy').onSnapshot(async snap => {
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    for (const d of snap.docs) { const x = d.data(); const mam = stav[d.id]; if (x && typeof x === 'object' && FIRMY.some(f => f.id === d.id) && !(mam && mam.cas && String(mam.cas) > String(x.cas || ''))) stav[d.id] = {...x}; }
+    const ids = [...new Set(Object.values(stav).map(s => s.kdo).filter(Boolean))];
+    if (user && ids.length) { try { const ps = await user.profiles(ids); for (const i of ids) jmena[i] = (ps[i] && ps[i].name) || ''; } catch (e) {} }
+    ulozLokalne(); render();
+    $('#sync').textContent = sdilene ? 'Zápisy se ukládají a vidí je i Josef.' : 'Vidíš zápisy ostatních, ale tvoje se ukládají jen v tomhle telefonu. Přehled pošli Josefovi tlačítkem dole.';
+  }, () => { clearTimeout(timer); $('#sync').textContent = 'Sdílené zápisy teď nejdou. Ukládá se v telefonu, přehled pošli Josefovi tlačítkem dole.'; });
+})();
+}
+</script>
+</body>
+</html>
