@@ -1,0 +1,1584 @@
+{
+ "obchod": "Karlen Furniture",
+ "mena": "Kč",
+ "produkty": [
+  {
+   "handle": "zrcadlo-s-polickou-oskar",
+   "nazev": "Zrcadlo s poličkou Oskar",
+   "typ": "zrcadlo",
+   "podtitulek": "Nástěnné zrcadlo s poličkou z barevné překližky.",
+   "url": "https://karlenfurniture.com/products/zrcadlo-s-polickou-oskar",
+   "cena_od": 7800,
+   "moznosti": [
+    {
+     "nazev": "Velikost",
+     "hodnoty": [
+      "malé",
+      "velké"
+     ],
+     "druh": "velikost"
+    },
+    {
+     "nazev": "Color",
+     "hodnoty": [
+      "modrá",
+      "červená",
+      "tmavě zelená",
+      "barva na přání"
+     ],
+     "druh": "barva"
+    }
+   ],
+   "varianty": [
+    {
+     "id": 54496288637272,
+     "hodnoty": [
+      "malé",
+      "modrá"
+     ],
+     "cena": 7800,
+     "fotka": "img/zrcadlo-s-polickou-oskar-2.webp",
+     "skladem": true
+    },
+    {
+     "id": 54755836297560,
+     "hodnoty": [
+      "malé",
+      "červená"
+     ],
+     "cena": 7800,
+     "fotka": "img/zrcadlo-s-polickou-oskar-0.webp",
+     "skladem": true
+    },
+    {
+     "id": 55964152594776,
+     "hodnoty": [
+      "malé",
+      "tmavě zelená"
+     ],
+     "cena": 7800,
+     "fotka": "img/zrcadlo-s-polickou-oskar-3.webp",
+     "skladem": true
+    },
+    {
+     "id": 54496288670040,
+     "hodnoty": [
+      "malé",
+      "barva na přání"
+     ],
+     "cena": 8100,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 54496288735576,
+     "hodnoty": [
+      "velké",
+      "modrá"
+     ],
+     "cena": 8800,
+     "fotka": "img/zrcadlo-s-polickou-oskar-2.webp",
+     "skladem": true
+    },
+    {
+     "id": 54755836330328,
+     "hodnoty": [
+      "velké",
+      "červená"
+     ],
+     "cena": 8800,
+     "fotka": "img/zrcadlo-s-polickou-oskar-0.webp",
+     "skladem": true
+    },
+    {
+     "id": 55964152627544,
+     "hodnoty": [
+      "velké",
+      "tmavě zelená"
+     ],
+     "cena": 8800,
+     "fotka": "img/zrcadlo-s-polickou-oskar-3.webp",
+     "skladem": true
+    },
+    {
+     "id": 54496288768344,
+     "hodnoty": [
+      "velké",
+      "barva na přání"
+     ],
+     "cena": 9100,
+     "fotka": null,
+     "skladem": true
+    }
+   ],
+   "barvy": [
+    {
+     "nazev": "modrá",
+     "ral": "5002",
+     "hex": "#3b44a8",
+     "osa": 1
+    },
+    {
+     "nazev": "červená",
+     "ral": "3003",
+     "hex": "#c14a51",
+     "osa": 1
+    },
+    {
+     "nazev": "tmavě zelená",
+     "ral": "6009",
+     "hex": "#314c31",
+     "osa": 1
+    },
+    {
+     "nazev": "barva na přání",
+     "ral": null,
+     "hex": null,
+     "osa": 1
+    }
+   ],
+   "rozmery": {
+    "malé": {
+     "w": 630,
+     "h": 720
+    },
+    "velké": {
+     "w": 770,
+     "h": 880
+    }
+   },
+   "material": "překližka",
+   "material_veta": "Vyměnili jsme přírodní dřevo za překližku a oblékli ji do výrazných barev.",
+   "doba_vyroby": null,
+   "umisteni": "zed",
+   "na_miru": true,
+   "fotky": [
+    "img/zrcadlo-s-polickou-oskar-0.webp",
+    "img/zrcadlo-s-polickou-oskar-1.webp",
+    "img/zrcadlo-s-polickou-oskar-2.webp",
+    "img/zrcadlo-s-polickou-oskar-3.webp",
+    "img/zrcadlo-s-polickou-oskar-4.webp",
+    "img/zrcadlo-s-polickou-oskar-5.webp",
+    "img/zrcadlo-s-polickou-oskar-6.webp",
+    "img/zrcadlo-s-polickou-oskar-7.webp"
+   ],
+   "model": {
+    "pc": "modely/zrcadlo-s-polickou-oskar.glb",
+    "mobil": "modely/zrcadlo-s-polickou-oskar-m.glb",
+    "rozmery_mm": {
+     "sirka": 630,
+     "vyska": 700,
+     "hloubka": 76
+    },
+    "akcent": {
+     "barva": "#2e3fa7",
+     "odstin": 232,
+     "podil": 0.552,
+     "vyrovnano": true
+    },
+    "zrcadlo": true,
+    "zdrojova_barva": "modrá"
+   }
+  },
+  {
+   "handle": "knihovna-hektor",
+   "nazev": "Knihovna Hektor",
+   "typ": "knihovny",
+   "podtitulek": "Knihovna z masivního dubu nebo jasanu s pěti poličkami.",
+   "url": "https://karlenfurniture.com/products/knihovna-hektor",
+   "cena_od": 32500,
+   "moznosti": [
+    {
+     "nazev": "barva",
+     "hodnoty": [
+      "světlý dub",
+      "přírodní dub",
+      "Přírodní jasan",
+      "Černý jasan"
+     ],
+     "druh": "barva"
+    },
+    {
+     "nazev": "materiál",
+     "hodnoty": [
+      "dub",
+      "jasan"
+     ],
+     "druh": "jine"
+    }
+   ],
+   "varianty": [
+    {
+     "id": 42301038723307,
+     "hodnoty": [
+      "světlý dub",
+      "dub"
+     ],
+     "cena": 38900,
+     "fotka": "img/knihovna-hektor-0.webp",
+     "skladem": true
+    },
+    {
+     "id": 42301038788843,
+     "hodnoty": [
+      "přírodní dub",
+      "dub"
+     ],
+     "cena": 38900,
+     "fotka": "img/knihovna-hektor-7.webp",
+     "skladem": true
+    },
+    {
+     "id": 42301038821611,
+     "hodnoty": [
+      "přírodní dub",
+      "jasan"
+     ],
+     "cena": 32500,
+     "fotka": "img/knihovna-hektor-7.webp",
+     "skladem": true
+    },
+    {
+     "id": 56432036217176,
+     "hodnoty": [
+      "Přírodní jasan",
+      "dub"
+     ],
+     "cena": 38900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 56432036249944,
+     "hodnoty": [
+      "Přírodní jasan",
+      "jasan"
+     ],
+     "cena": 38900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 56432036282712,
+     "hodnoty": [
+      "Černý jasan",
+      "dub"
+     ],
+     "cena": 38900,
+     "fotka": "img/knihovna-hektor-8.webp",
+     "skladem": true
+    },
+    {
+     "id": 56432036315480,
+     "hodnoty": [
+      "Černý jasan",
+      "jasan"
+     ],
+     "cena": 38900,
+     "fotka": "img/knihovna-hektor-8.webp",
+     "skladem": true
+    }
+   ],
+   "barvy": [
+    {
+     "nazev": "světlý dub",
+     "ral": null,
+     "hex": "#8b6c4c",
+     "osa": 0
+    },
+    {
+     "nazev": "přírodní dub",
+     "ral": null,
+     "hex": "#d8ab7c",
+     "osa": 0
+    },
+    {
+     "nazev": "Přírodní jasan",
+     "ral": null,
+     "hex": null,
+     "osa": 0
+    },
+    {
+     "nazev": "Černý jasan",
+     "ral": null,
+     "hex": null,
+     "osa": 0
+    }
+   ],
+   "rozmery": {},
+   "material": null,
+   "material_veta": "Nejsme továrna na sériovou výrobu, ale lidi kteří rádi pracují se dřevem, takže se určitě nějak domluvíme.",
+   "doba_vyroby": "6-12 týdnů",
+   "umisteni": "zem",
+   "na_miru": true,
+   "fotky": [
+    "img/knihovna-hektor-0.webp",
+    "img/knihovna-hektor-1.webp",
+    "img/knihovna-hektor-2.webp",
+    "img/knihovna-hektor-3.webp",
+    "img/knihovna-hektor-4.webp",
+    "img/knihovna-hektor-5.webp",
+    "img/knihovna-hektor-6.webp",
+    "img/knihovna-hektor-7.webp",
+    "img/knihovna-hektor-8.webp"
+   ],
+   "model": null
+  },
+  {
+   "handle": "odkladaci-stolek-pierluigi",
+   "nazev": "Odkládací stolek Pierluigi",
+   "typ": "side table",
+   "podtitulek": "Odkládací stolek z recyklovaného betonu, ručně vyráběný v Ivančicích.",
+   "url": "https://karlenfurniture.com/products/odkladaci-stolek-pierluigi",
+   "cena_od": 14500,
+   "moznosti": [
+    {
+     "nazev": "barva",
+     "hodnoty": [
+      "cihlová terrazzo",
+      "bílá"
+     ],
+     "druh": "barva"
+    }
+   ],
+   "varianty": [
+    {
+     "id": 48631423271256,
+     "hodnoty": [
+      "cihlová terrazzo"
+     ],
+     "cena": 14500,
+     "fotka": "img/odkladaci-stolek-pierluigi-5.webp",
+     "skladem": true
+    },
+    {
+     "id": 48631423304024,
+     "hodnoty": [
+      "bílá"
+     ],
+     "cena": 14500,
+     "fotka": "img/odkladaci-stolek-pierluigi-1.webp",
+     "skladem": true
+    }
+   ],
+   "barvy": [
+    {
+     "nazev": "cihlová terrazzo",
+     "ral": null,
+     "hex": "#93573e",
+     "osa": 0
+    },
+    {
+     "nazev": "bílá",
+     "ral": null,
+     "hex": "#efeee9",
+     "osa": 0
+    }
+   ],
+   "rozmery": {
+    "*": {
+     "w": 280,
+     "d": 300,
+     "h": 400
+    }
+   },
+   "material": "recyklovaný beton",
+   "material_veta": "Pierluigi je vyrobený z betonu.",
+   "doba_vyroby": "2 až 3 týdny (v zimě 3-5 týdnů)",
+   "umisteni": "zem",
+   "na_miru": true,
+   "fotky": [
+    "img/odkladaci-stolek-pierluigi-0.webp",
+    "img/odkladaci-stolek-pierluigi-1.webp",
+    "img/odkladaci-stolek-pierluigi-2.webp",
+    "img/odkladaci-stolek-pierluigi-3.webp",
+    "img/odkladaci-stolek-pierluigi-4.webp",
+    "img/odkladaci-stolek-pierluigi-5.webp",
+    "img/odkladaci-stolek-pierluigi-6.webp",
+    "img/odkladaci-stolek-pierluigi-7.webp",
+    "img/odkladaci-stolek-pierluigi-8.webp",
+    "img/odkladaci-stolek-pierluigi-9.webp"
+   ],
+   "model": {
+    "pc": "modely/odkladaci-stolek-pierluigi.glb",
+    "mobil": "modely/odkladaci-stolek-pierluigi-m.glb",
+    "rozmery_mm": {
+     "sirka": 280,
+     "vyska": 393,
+     "hloubka": 297
+    },
+    "akcent": {
+     "barva": "#c18167",
+     "odstin": 17,
+     "podil": 1,
+     "vyrovnano": false
+    },
+    "zrcadlo": false,
+    "zdrojova_barva": "cihlová terrazzo"
+   }
+  },
+  {
+   "handle": "zrcadlo-s-polickou-oskar-recyklovany-plast",
+   "nazev": "Zrcadlo s poličkou Oskar - recyklovaný plast",
+   "typ": "zrcadlo",
+   "podtitulek": "Nástěnné zrcadlo s poličkou z recyklovaného plastu.",
+   "url": "https://karlenfurniture.com/products/zrcadlo-s-polickou-oskar-recyklovany-plast",
+   "cena_od": 8900,
+   "moznosti": [
+    {
+     "nazev": "velikost",
+     "hodnoty": [
+      "malé",
+      "velké"
+     ],
+     "druh": "velikost"
+    },
+    {
+     "nazev": "barva",
+     "hodnoty": [
+      "White coffee",
+      "Fridge",
+      "Party",
+      "Confetti",
+      "Onyx"
+     ],
+     "druh": "barva"
+    }
+   ],
+   "varianty": [
+    {
+     "id": 48374481486168,
+     "hodnoty": [
+      "malé",
+      "White coffee"
+     ],
+     "cena": 8900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 56056032952664,
+     "hodnoty": [
+      "malé",
+      "Fridge"
+     ],
+     "cena": 8900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 56056254660952,
+     "hodnoty": [
+      "malé",
+      "Party"
+     ],
+     "cena": 8900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 56056254693720,
+     "hodnoty": [
+      "malé",
+      "Confetti"
+     ],
+     "cena": 8900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 56056254726488,
+     "hodnoty": [
+      "malé",
+      "Onyx"
+     ],
+     "cena": 8900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 48374481584472,
+     "hodnoty": [
+      "velké",
+      "White coffee"
+     ],
+     "cena": 9800,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 56056032985432,
+     "hodnoty": [
+      "velké",
+      "Fridge"
+     ],
+     "cena": 9800,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 56056254759256,
+     "hodnoty": [
+      "velké",
+      "Party"
+     ],
+     "cena": 9800,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 56056254792024,
+     "hodnoty": [
+      "velké",
+      "Confetti"
+     ],
+     "cena": 9800,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 56056254824792,
+     "hodnoty": [
+      "velké",
+      "Onyx"
+     ],
+     "cena": 9800,
+     "fotka": null,
+     "skladem": true
+    }
+   ],
+   "barvy": [
+    {
+     "nazev": "White coffee",
+     "ral": null,
+     "hex": "#efeee9",
+     "osa": 1
+    },
+    {
+     "nazev": "Fridge",
+     "ral": null,
+     "hex": null,
+     "osa": 1
+    },
+    {
+     "nazev": "Party",
+     "ral": null,
+     "hex": null,
+     "osa": 1
+    },
+    {
+     "nazev": "Confetti",
+     "ral": null,
+     "hex": null,
+     "osa": 1
+    },
+    {
+     "nazev": "Onyx",
+     "ral": null,
+     "hex": "#2b2b2b",
+     "osa": 1
+    }
+   ],
+   "rozmery": {},
+   "material": "recyklovaný plast",
+   "material_veta": "Design, který nekřičí o pozornost: Jednoduché, čisté tvary, které doplňuje jedinečný vzor recyklovaného plastu.",
+   "doba_vyroby": null,
+   "umisteni": "zed",
+   "na_miru": true,
+   "fotky": [
+    "img/zrcadlo-s-polickou-oskar-recyklovany-plast-0.webp",
+    "img/zrcadlo-s-polickou-oskar-recyklovany-plast-1.webp",
+    "img/zrcadlo-s-polickou-oskar-recyklovany-plast-2.webp",
+    "img/zrcadlo-s-polickou-oskar-recyklovany-plast-3.webp"
+   ],
+   "model": null
+  },
+  {
+   "handle": "kulate-zrcadlo-do-predsine",
+   "nazev": "Zrcadlo s poličkou Oskar",
+   "typ": "zrcadlo",
+   "podtitulek": "Kulaté zrcadlo s poličkou do předsíně.",
+   "url": "https://karlenfurniture.com/products/kulate-zrcadlo-do-predsine",
+   "cena_od": 7800,
+   "moznosti": [
+    {
+     "nazev": "velikost",
+     "hodnoty": [
+      "malé",
+      "velké"
+     ],
+     "druh": "velikost"
+    }
+   ],
+   "varianty": [
+    {
+     "id": 48367772664152,
+     "hodnoty": [
+      "malé"
+     ],
+     "cena": 7800,
+     "fotka": "img/kulate-zrcadlo-do-predsine-0.webp",
+     "skladem": true
+    },
+    {
+     "id": 48367772762456,
+     "hodnoty": [
+      "velké"
+     ],
+     "cena": 8800,
+     "fotka": "img/kulate-zrcadlo-do-predsine-2.webp",
+     "skladem": true
+    }
+   ],
+   "barvy": [],
+   "rozmery": {},
+   "material": "Poctivý dubový masiv",
+   "material_veta": "Poctivý základ: Všechno kromě zrcadla je vyrobené z masivního dubu a ošetřeno olejem.",
+   "doba_vyroby": null,
+   "umisteni": "zed",
+   "na_miru": true,
+   "fotky": [
+    "img/kulate-zrcadlo-do-predsine-0.webp",
+    "img/kulate-zrcadlo-do-predsine-1.webp",
+    "img/kulate-zrcadlo-do-predsine-2.webp",
+    "img/kulate-zrcadlo-do-predsine-3.webp",
+    "img/kulate-zrcadlo-do-predsine-4.webp"
+   ],
+   "model": null
+  },
+  {
+   "handle": "stojan-na-kvetinac-mario",
+   "nazev": "Stojan na květináč Mario",
+   "typ": "stojany na květiny",
+   "podtitulek": "Dubový stojánek na květináč ve třech velikostech.",
+   "url": "https://karlenfurniture.com/products/stojan-na-kvetinac-mario",
+   "cena_od": 880,
+   "moznosti": [
+    {
+     "nazev": "velikost",
+     "hodnoty": [
+      "⌀ 15.5",
+      "⌀ 21.5",
+      "tall ⌀21.5"
+     ],
+     "druh": "velikost"
+    },
+    {
+     "nazev": "barva",
+     "hodnoty": [
+      "modrá",
+      "dub",
+      "fialová",
+      "černá"
+     ],
+     "druh": "barva"
+    }
+   ],
+   "varianty": [
+    {
+     "id": 43574092759275,
+     "hodnoty": [
+      "⌀ 15.5",
+      "modrá"
+     ],
+     "cena": 880,
+     "fotka": "img/stojan-na-kvetinac-mario-11.webp",
+     "skladem": true
+    },
+    {
+     "id": 53569864532312,
+     "hodnoty": [
+      "⌀ 15.5",
+      "dub"
+     ],
+     "cena": 880,
+     "fotka": "img/stojan-na-kvetinac-mario-4.webp",
+     "skladem": true
+    },
+    {
+     "id": 53569864565080,
+     "hodnoty": [
+      "⌀ 15.5",
+      "fialová"
+     ],
+     "cena": 880,
+     "fotka": "img/stojan-na-kvetinac-mario-9.webp",
+     "skladem": true
+    },
+    {
+     "id": 53569864597848,
+     "hodnoty": [
+      "⌀ 15.5",
+      "černá"
+     ],
+     "cena": 880,
+     "fotka": "img/stojan-na-kvetinac-mario-5.webp",
+     "skladem": true
+    },
+    {
+     "id": 43574092792043,
+     "hodnoty": [
+      "⌀ 21.5",
+      "modrá"
+     ],
+     "cena": 930,
+     "fotka": "img/stojan-na-kvetinac-mario-10.webp",
+     "skladem": true
+    },
+    {
+     "id": 53569864630616,
+     "hodnoty": [
+      "⌀ 21.5",
+      "dub"
+     ],
+     "cena": 930,
+     "fotka": "img/stojan-na-kvetinac-mario-1.webp",
+     "skladem": true
+    },
+    {
+     "id": 53569864663384,
+     "hodnoty": [
+      "⌀ 21.5",
+      "fialová"
+     ],
+     "cena": 930,
+     "fotka": "img/stojan-na-kvetinac-mario-6.webp",
+     "skladem": true
+    },
+    {
+     "id": 53569864696152,
+     "hodnoty": [
+      "⌀ 21.5",
+      "černá"
+     ],
+     "cena": 930,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 53569730740568,
+     "hodnoty": [
+      "tall ⌀21.5",
+      "modrá"
+     ],
+     "cena": 980,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 53569864728920,
+     "hodnoty": [
+      "tall ⌀21.5",
+      "dub"
+     ],
+     "cena": 980,
+     "fotka": "img/stojan-na-kvetinac-mario-7.webp",
+     "skladem": false
+    },
+    {
+     "id": 53569864761688,
+     "hodnoty": [
+      "tall ⌀21.5",
+      "fialová"
+     ],
+     "cena": 980,
+     "fotka": "img/stojan-na-kvetinac-mario-8.webp",
+     "skladem": true
+    },
+    {
+     "id": 53569864794456,
+     "hodnoty": [
+      "tall ⌀21.5",
+      "černá"
+     ],
+     "cena": 980,
+     "fotka": null,
+     "skladem": true
+    }
+   ],
+   "barvy": [
+    {
+     "nazev": "modrá",
+     "ral": null,
+     "hex": "#15498a",
+     "osa": 1
+    },
+    {
+     "nazev": "dub",
+     "ral": null,
+     "hex": "#b99165",
+     "osa": 1
+    },
+    {
+     "nazev": "fialová",
+     "ral": null,
+     "hex": "#738dba",
+     "osa": 1
+    },
+    {
+     "nazev": "černá",
+     "ral": null,
+     "hex": "#1f1f1f",
+     "osa": 1
+    }
+   ],
+   "rozmery": {},
+   "material": "Olejovaný dub",
+   "material_veta": "Dubový stojánek na květináč Mario, ve třech velikostech pro malé a trošku větší květináče.",
+   "doba_vyroby": null,
+   "umisteni": "zem",
+   "na_miru": false,
+   "fotky": [
+    "img/stojan-na-kvetinac-mario-0.webp",
+    "img/stojan-na-kvetinac-mario-1.webp",
+    "img/stojan-na-kvetinac-mario-2.webp",
+    "img/stojan-na-kvetinac-mario-3.webp",
+    "img/stojan-na-kvetinac-mario-4.webp",
+    "img/stojan-na-kvetinac-mario-5.webp",
+    "img/stojan-na-kvetinac-mario-6.webp",
+    "img/stojan-na-kvetinac-mario-7.webp",
+    "img/stojan-na-kvetinac-mario-8.webp",
+    "img/stojan-na-kvetinac-mario-9.webp",
+    "img/stojan-na-kvetinac-mario-10.webp",
+    "img/stojan-na-kvetinac-mario-11.webp"
+   ],
+   "model": null
+  },
+  {
+   "handle": "komoda-vincent",
+   "nazev": "Komoda Vincent",
+   "typ": "TV stolky",
+   "podtitulek": "Nízká skříňka, komoda nebo televizní stolek z olejované překližky.",
+   "url": "https://karlenfurniture.com/products/komoda-vincent",
+   "cena_od": 16600,
+   "moznosti": [
+    {
+     "nazev": "velikost",
+     "hodnoty": [
+      "1200 x 380 x 500",
+      "1600 x 420 x 520",
+      "1800 x 420 x 440"
+     ],
+     "druh": "velikost"
+    },
+    {
+     "nazev": "barva",
+     "hodnoty": [
+      "bílá",
+      "hořčicová",
+      "modrá",
+      "tmavě zelená",
+      "červená",
+      "Blue"
+     ],
+     "druh": "barva"
+    }
+   ],
+   "varianty": [
+    {
+     "id": 43528534032619,
+     "hodnoty": [
+      "1200 x 380 x 500",
+      "bílá"
+     ],
+     "cena": 16600,
+     "fotka": "img/komoda-vincent-1.webp",
+     "skladem": true
+    },
+    {
+     "id": 53674166026584,
+     "hodnoty": [
+      "1200 x 380 x 500",
+      "hořčicová"
+     ],
+     "cena": 16600,
+     "fotka": "img/komoda-vincent-2.webp",
+     "skladem": true
+    },
+    {
+     "id": 53674166059352,
+     "hodnoty": [
+      "1200 x 380 x 500",
+      "modrá"
+     ],
+     "cena": 16600,
+     "fotka": "img/komoda-vincent-3.webp",
+     "skladem": true
+    },
+    {
+     "id": 53674166092120,
+     "hodnoty": [
+      "1200 x 380 x 500",
+      "tmavě zelená"
+     ],
+     "cena": 16600,
+     "fotka": "img/komoda-vincent-4.webp",
+     "skladem": true
+    },
+    {
+     "id": 54727253950808,
+     "hodnoty": [
+      "1200 x 380 x 500",
+      "červená"
+     ],
+     "cena": 16600,
+     "fotka": "img/komoda-vincent-5.webp",
+     "skladem": true
+    },
+    {
+     "id": 43531147509995,
+     "hodnoty": [
+      "1600 x 420 x 520",
+      "bílá"
+     ],
+     "cena": 17800,
+     "fotka": "img/komoda-vincent-6.webp",
+     "skladem": true
+    },
+    {
+     "id": 53674166124888,
+     "hodnoty": [
+      "1600 x 420 x 520",
+      "hořčicová"
+     ],
+     "cena": 17800,
+     "fotka": "img/komoda-vincent-7.webp",
+     "skladem": true
+    },
+    {
+     "id": 53674166157656,
+     "hodnoty": [
+      "1600 x 420 x 520",
+      "modrá"
+     ],
+     "cena": 17800,
+     "fotka": "img/komoda-vincent-8.webp",
+     "skladem": true
+    },
+    {
+     "id": 53674166190424,
+     "hodnoty": [
+      "1600 x 420 x 520",
+      "tmavě zelená"
+     ],
+     "cena": 17800,
+     "fotka": "img/komoda-vincent-9.webp",
+     "skladem": true
+    },
+    {
+     "id": 54727253983576,
+     "hodnoty": [
+      "1600 x 420 x 520",
+      "červená"
+     ],
+     "cena": 17800,
+     "fotka": "img/komoda-vincent-10.webp",
+     "skladem": true
+    },
+    {
+     "id": 59277694370136,
+     "hodnoty": [
+      "1800 x 420 x 440",
+      "Blue"
+     ],
+     "cena": 20750,
+     "fotka": null,
+     "skladem": true
+    }
+   ],
+   "barvy": [
+    {
+     "nazev": "bílá",
+     "ral": null,
+     "hex": "#efeee9",
+     "osa": 1
+    },
+    {
+     "nazev": "hořčicová",
+     "ral": "1005",
+     "hex": "#c08c01",
+     "osa": 1
+    },
+    {
+     "nazev": "modrá",
+     "ral": "5002",
+     "hex": "#153586",
+     "osa": 1
+    },
+    {
+     "nazev": "tmavě zelená",
+     "ral": "6009",
+     "hex": "#233e2b",
+     "osa": 1
+    },
+    {
+     "nazev": "červená",
+     "ral": "3003",
+     "hex": "#932224",
+     "osa": 1
+    },
+    {
+     "nazev": "Blue",
+     "ral": null,
+     "hex": null,
+     "osa": 1
+    }
+   ],
+   "rozmery": {
+    "1200 x 380 x 500": {
+     "w": 1200,
+     "d": 380,
+     "h": 500
+    },
+    "1600 x 420 x 520": {
+     "w": 1600,
+     "d": 420,
+     "h": 520
+    },
+    "1800 x 420 x 440": {
+     "w": 1800,
+     "d": 420,
+     "h": 440
+    }
+   },
+   "material": "olejovaná překližka",
+   "material_veta": "Překližku necháváme překližkou a je olejovaná.",
+   "doba_vyroby": "3 až 6 týdnů",
+   "umisteni": "zem",
+   "na_miru": true,
+   "fotky": [
+    "img/komoda-vincent-0.webp",
+    "img/komoda-vincent-1.webp",
+    "img/komoda-vincent-2.webp",
+    "img/komoda-vincent-3.webp",
+    "img/komoda-vincent-4.webp",
+    "img/komoda-vincent-5.webp",
+    "img/komoda-vincent-6.webp",
+    "img/komoda-vincent-7.webp",
+    "img/komoda-vincent-8.webp",
+    "img/komoda-vincent-9.webp",
+    "img/komoda-vincent-10.webp",
+    "img/komoda-vincent-11.webp",
+    "img/komoda-vincent-12.webp",
+    "img/komoda-vincent-13.webp",
+    "img/komoda-vincent-14.webp",
+    "img/komoda-vincent-15.webp",
+    "img/komoda-vincent-16.webp"
+   ],
+   "model": {
+    "pc": "modely/komoda-vincent.glb",
+    "mobil": "modely/komoda-vincent-m.glb",
+    "rozmery_mm": {
+     "sirka": 1200,
+     "vyska": 517,
+     "hloubka": 380
+    },
+    "akcent": {
+     "barva": "#b89709",
+     "odstin": 48,
+     "podil": 0.122,
+     "vyrovnano": true
+    },
+    "zrcadlo": false,
+    "zdrojova_barva": "hořčicová"
+   }
+  },
+  {
+   "handle": "jidelni-stul-ernie",
+   "nazev": "Jídelní stůl Ernie",
+   "typ": "jídelní stoly",
+   "podtitulek": "Jídelní stůl z dubu nebo jasanu, složený ze tří kusů.",
+   "url": "https://karlenfurniture.com/products/jidelni-stul-ernie",
+   "cena_od": 32900,
+   "moznosti": [
+    {
+     "nazev": "velikost",
+     "hodnoty": [
+      "1200x750",
+      "1700x900",
+      "1980x900",
+      "2450x900"
+     ],
+     "druh": "velikost"
+    },
+    {
+     "nazev": "materiál",
+     "hodnoty": [
+      "dub",
+      "jasan"
+     ],
+     "druh": "jine"
+    },
+    {
+     "nazev": "barva",
+     "hodnoty": [
+      "světlý dub",
+      "přírodní dub",
+      "tmavý dub",
+      "jasan přírodní"
+     ],
+     "druh": "barva"
+    }
+   ],
+   "varianty": [
+    {
+     "id": 42301026435307,
+     "hodnoty": [
+      "1200x750",
+      "dub",
+      "světlý dub"
+     ],
+     "cena": 37900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 42301026468075,
+     "hodnoty": [
+      "1200x750",
+      "dub",
+      "přírodní dub"
+     ],
+     "cena": 37900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984160145752,
+     "hodnoty": [
+      "1200x750",
+      "dub",
+      "tmavý dub"
+     ],
+     "cena": 37900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984228401496,
+     "hodnoty": [
+      "1200x750",
+      "dub",
+      "jasan přírodní"
+     ],
+     "cena": 37900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 42301040197867,
+     "hodnoty": [
+      "1200x750",
+      "jasan",
+      "přírodní dub"
+     ],
+     "cena": 32900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984160178520,
+     "hodnoty": [
+      "1200x750",
+      "jasan",
+      "tmavý dub"
+     ],
+     "cena": 32900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984228434264,
+     "hodnoty": [
+      "1200x750",
+      "jasan",
+      "jasan přírodní"
+     ],
+     "cena": 32900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 42309918654699,
+     "hodnoty": [
+      "1700x900",
+      "dub",
+      "světlý dub"
+     ],
+     "cena": 46900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 42309918753003,
+     "hodnoty": [
+      "1700x900",
+      "dub",
+      "přírodní dub"
+     ],
+     "cena": 46900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984160211288,
+     "hodnoty": [
+      "1700x900",
+      "dub",
+      "tmavý dub"
+     ],
+     "cena": 46900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984228467032,
+     "hodnoty": [
+      "1700x900",
+      "dub",
+      "jasan přírodní"
+     ],
+     "cena": 46900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 42309918949611,
+     "hodnoty": [
+      "1700x900",
+      "jasan",
+      "přírodní dub"
+     ],
+     "cena": 41900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984160244056,
+     "hodnoty": [
+      "1700x900",
+      "jasan",
+      "tmavý dub"
+     ],
+     "cena": 41900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984228499800,
+     "hodnoty": [
+      "1700x900",
+      "jasan",
+      "jasan přírodní"
+     ],
+     "cena": 41900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 42309918687467,
+     "hodnoty": [
+      "1980x900",
+      "dub",
+      "světlý dub"
+     ],
+     "cena": 49900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 42309918785771,
+     "hodnoty": [
+      "1980x900",
+      "dub",
+      "přírodní dub"
+     ],
+     "cena": 49900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984160276824,
+     "hodnoty": [
+      "1980x900",
+      "dub",
+      "tmavý dub"
+     ],
+     "cena": 49900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984228532568,
+     "hodnoty": [
+      "1980x900",
+      "dub",
+      "jasan přírodní"
+     ],
+     "cena": 49900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 42309918982379,
+     "hodnoty": [
+      "1980x900",
+      "jasan",
+      "přírodní dub"
+     ],
+     "cena": 42900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984160309592,
+     "hodnoty": [
+      "1980x900",
+      "jasan",
+      "tmavý dub"
+     ],
+     "cena": 42900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984228565336,
+     "hodnoty": [
+      "1980x900",
+      "jasan",
+      "jasan přírodní"
+     ],
+     "cena": 42900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 42309918720235,
+     "hodnoty": [
+      "2450x900",
+      "dub",
+      "světlý dub"
+     ],
+     "cena": 56900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 42309918818539,
+     "hodnoty": [
+      "2450x900",
+      "dub",
+      "přírodní dub"
+     ],
+     "cena": 56900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984160342360,
+     "hodnoty": [
+      "2450x900",
+      "dub",
+      "tmavý dub"
+     ],
+     "cena": 56900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984228598104,
+     "hodnoty": [
+      "2450x900",
+      "dub",
+      "jasan přírodní"
+     ],
+     "cena": 56900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 42309919015147,
+     "hodnoty": [
+      "2450x900",
+      "jasan",
+      "přírodní dub"
+     ],
+     "cena": 47900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984160375128,
+     "hodnoty": [
+      "2450x900",
+      "jasan",
+      "tmavý dub"
+     ],
+     "cena": 47900,
+     "fotka": null,
+     "skladem": true
+    },
+    {
+     "id": 55984228630872,
+     "hodnoty": [
+      "2450x900",
+      "jasan",
+      "jasan přírodní"
+     ],
+     "cena": 47900,
+     "fotka": null,
+     "skladem": true
+    }
+   ],
+   "barvy": [
+    {
+     "nazev": "světlý dub",
+     "ral": null,
+     "hex": null,
+     "osa": 2
+    },
+    {
+     "nazev": "přírodní dub",
+     "ral": null,
+     "hex": null,
+     "osa": 2
+    },
+    {
+     "nazev": "tmavý dub",
+     "ral": null,
+     "hex": null,
+     "osa": 2
+    },
+    {
+     "nazev": "jasan přírodní",
+     "ral": null,
+     "hex": null,
+     "osa": 2
+    }
+   ],
+   "rozmery": {
+    "1200x750": {
+     "w": 1200,
+     "d": 750
+    },
+    "1700x900": {
+     "w": 1700,
+     "d": 900
+    },
+    "1980x900": {
+     "w": 1980,
+     "d": 900
+    },
+    "2450x900": {
+     "w": 2450,
+     "d": 900
+    }
+   },
+   "material": null,
+   "material_veta": "Dub čistý - pouze to nejkvalitnější dřevo, bez suků, bez běle, čistý vzhled",
+   "doba_vyroby": "6-12 týdnů",
+   "umisteni": "zem",
+   "na_miru": true,
+   "fotky": [
+    "img/jidelni-stul-ernie-0.webp",
+    "img/jidelni-stul-ernie-1.webp",
+    "img/jidelni-stul-ernie-2.webp",
+    "img/jidelni-stul-ernie-3.webp",
+    "img/jidelni-stul-ernie-4.webp",
+    "img/jidelni-stul-ernie-5.webp",
+    "img/jidelni-stul-ernie-6.webp",
+    "img/jidelni-stul-ernie-7.webp"
+   ],
+   "model": null
+  },
+  {
+   "handle": "nemy-sluha-serz",
+   "nazev": "Němý sluha Serž",
+   "typ": "němý sluha",
+   "podtitulek": "Minimalistický němý sluha do ložnice nebo šatny.",
+   "url": "https://karlenfurniture.com/products/nemy-sluha-serz",
+   "cena_od": 8500,
+   "moznosti": [
+    {
+     "nazev": "barva",
+     "hodnoty": [
+      "černá, dřevěný podstavec",
+      "černá",
+      "bílá"
+     ],
+     "druh": "barva"
+    }
+   ],
+   "varianty": [
+    {
+     "id": 53642795647320,
+     "hodnoty": [
+      "černá, dřevěný podstavec"
+     ],
+     "cena": 8500,
+     "fotka": "img/nemy-sluha-serz-5.webp",
+     "skladem": false
+    },
+    {
+     "id": 48385241743704,
+     "hodnoty": [
+      "černá"
+     ],
+     "cena": 8500,
+     "fotka": "img/nemy-sluha-serz-8.webp",
+     "skladem": true
+    },
+    {
+     "id": 48385233715544,
+     "hodnoty": [
+      "bílá"
+     ],
+     "cena": 8500,
+     "fotka": "img/nemy-sluha-serz-0.webp",
+     "skladem": true
+    }
+   ],
+   "barvy": [
+    {
+     "nazev": "černá, dřevěný podstavec",
+     "ral": null,
+     "hex": "#1f1f1f",
+     "osa": 0
+    },
+    {
+     "nazev": "černá",
+     "ral": null,
+     "hex": "#1f1f1f",
+     "osa": 0
+    },
+    {
+     "nazev": "bílá",
+     "ral": null,
+     "hex": "#efeee9",
+     "osa": 0
+    }
+   ],
+   "rozmery": {},
+   "material": null,
+   "material_veta": null,
+   "doba_vyroby": null,
+   "umisteni": "zem",
+   "na_miru": true,
+   "fotky": [
+    "img/nemy-sluha-serz-0.webp",
+    "img/nemy-sluha-serz-1.webp",
+    "img/nemy-sluha-serz-2.webp",
+    "img/nemy-sluha-serz-3.webp",
+    "img/nemy-sluha-serz-4.webp",
+    "img/nemy-sluha-serz-5.webp",
+    "img/nemy-sluha-serz-6.webp",
+    "img/nemy-sluha-serz-7.webp",
+    "img/nemy-sluha-serz-8.webp",
+    "img/nemy-sluha-serz-9.webp",
+    "img/nemy-sluha-serz-10.webp",
+    "img/nemy-sluha-serz-11.webp"
+   ],
+   "model": null
+  }
+ ]
+}

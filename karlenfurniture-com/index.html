@@ -4,221 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Pierluigi, odkládací stolek z recyklovaného betonu | Karlen</title>
-<meta name="description" content="Odkládací stolek Pierluigi z recyklovaného betonu, ručně vyráběný v Ivančicích, navržený v Brně. Otočte si ho ve 3D. 14 500 Kč.">
-<meta property="og:title" content="Pierluigi ve 3D | Karlen">
-<meta property="og:description" content="Odkládací stolek z recyklovaného betonu. Navržený v Brně, vyráběný v Ivančicích.">
-<meta property="og:image" content="img/odkladaci-stolek-pierluigi-5.webp">
-<meta name="theme-color" content="#efe7dc">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8613f'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' text-anchor='middle' fill='%23fff'%3Ek%3C/text%3E%3C/svg%3E">
+<title>Karlen Furniture</title>
+<meta name="description" content="Nábytek vyráběný v Česku, po kusech a po malých sériích. Každý kus si otočíte ve 3D.">
+<meta property="og:title" content="Karlen Furniture">
+<meta property="og:image" content="img/komoda-vincent-2.webp">
+<meta name="theme-color" content="#f5f4f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161514'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' text-anchor='middle' fill='%23fff'%3Ek%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
+<!-- Jedna šablona pro každý produkt. Texty, ceny, varianty, rozměry, barvy a 3D model bere app.js z katalog.json
+     (v Shopify: objekt product, jeho varianty, metapole a 3D médium). Žádný produkt tu není napsaný ručně. -->
 <a class="skip" href="#obsah">Přejít na obsah</a>
 <div class="nahled-pruh">Návrh nového webu pro karlenfurniture.com · připravil Castable</div>
 
 <header class="top">
-  <a class="logo" href="#pierluigi" aria-label="Karlen, na začátek"><img src="img/logo.png" width="300" height="94" alt="Karlen"></a>
+  <a class="logo" href="./" aria-label="Karlen, úvod"><img src="img/logo.png" width="300" height="94" alt="Karlen"></a>
   <nav aria-label="Hlavní">
-    <a href="#pierluigi">Pierluigi</a>
+    <a href="#pribeh" data-k="nav-produkt">Produkt</a>
+    <a href="#koupit">Provedení</a>
     <a href="#kolekce">Kolekce</a>
-    <a href="#karlen">O nás</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
-  <a class="btn btn--ghost top-shop" href="https://karlenfurniture.com/collections/all" target="_blank" rel="noopener">E-shop</a>
+  <button class="kosik" type="button" data-akce="kosik" aria-label="Košík">Košík <span data-k="kosik-pocet">0</span></button>
 </header>
 
 <main id="obsah">
-<section class="story" id="pierluigi" aria-label="Odkládací stolek Pierluigi ve 3D">
-  <div class="stage" aria-hidden="true">
-    <img class="poster" src="img/odkladaci-stolek-pierluigi-5.webp" width="1326" height="1326" alt="">
-    <canvas id="gl"></canvas>
-    <div class="dims"><span data-dim="w">280 mm</span><span data-dim="d">300 mm</span><span data-dim="h">400 mm</span></div>
-    <p class="hint"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h30M6 3 2 7l4 4M28 3l4 4-4 4"/></svg><span class="hint-m">Táhněte do strany a otočte si ho</span><span class="hint-d">Chytněte ho myší a otočte si ho</span></p>
-  </div>
-
-  <div class="chapters">
-    <article class="ch ch--hero">
-      <div class="card">
-        <p class="eyebrow">Odkládací stolek Pierluigi · recyklovaný beton</p>
-        <h1>Stejně tvrdý jako vaše hlava.</h1>
-        <p class="lead">Ručně odlitý z recyklovaného betonu. Navržený v Brně, vyráběný v Ivančicích. Žádné kudrlinky ani žádné drama.</p>
-        <div class="buy">
-          <p class="price">14 500 Kč</p>
-          <div class="swatches" role="group" aria-label="Barva">
-            <button type="button" class="sw" data-color="cihla" aria-pressed="true"><i style="background:#c27a5e"></i>cihlová terrazzo</button>
-            <button type="button" class="sw" data-color="bila" aria-pressed="false"><i style="background:#e7e4de"></i>bílá</button>
-          </div>
-        </div>
-        <div class="ctas">
-          <a class="btn" href="https://karlenfurniture.com/products/odkladaci-stolek-pierluigi" target="_blank" rel="noopener">Koupit Pierluigiho</a>
-          <a class="btn btn--ghost" href="#kolekce">Celá kolekce</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="ch">
-      <div class="card">
-        <p class="eyebrow">01 · Materiál</p>
-        <h2>Beton, ale ne ledajaký.</h2>
-        <p>Pierluigi je z recyklovaného betonu, takže v něm najdete kusy stavební sutě ze zdemolovaných domů nebo zbytky skla ze sklářské výroby.</p>
-        <p>Zachraňuje planetu a ještě u toho vypadá zatraceně dobře.</p>
-      </div>
-    </article>
-
-    <article class="ch">
-      <div class="card">
-        <p class="eyebrow">02 · Tvar</p>
-        <h2>Minimalista se zářezem v boku.</h2>
-        <p>Do šikmého zářezu zastrčíte časopis, na desku postavíte vázu nebo hrnek. Bude stát pevně a klidně vedle gauče, křesla, na balkoně nebo vedle bazénu.</p>
-      </div>
-    </article>
-
-    <article class="ch">
-      <div class="card">
-        <p class="eyebrow">03 · Rozměry</p>
-        <h2>28 × 30 × 40 centimetrů.</h2>
-        <p>Šířka 280 mm, hloubka 300 mm, výška 400 mm. Tak akorát k sedačce i do malého bytu.</p>
-      </div>
-    </article>
-
-    <article class="ch">
-      <div class="card">
-        <p class="eyebrow">04 · Ruční výroba</p>
-        <h2>Dva stejné nenajdete.</h2>
-        <p>Pierluigi se vyrábí ručně, takže každý kus je originál. Barvy jsou dvě, cihlová terrazzo a bílá. A když máte rádi něco extra, hodí do směsi trošku pigmentu a vykouzlí barvu na přání.</p>
-        <div class="swatches" role="group" aria-label="Barva">
-          <button type="button" class="sw" data-color="cihla" aria-pressed="true"><i style="background:#c27a5e"></i>cihlová terrazzo</button>
-          <button type="button" class="sw" data-color="bila" aria-pressed="false"><i style="background:#e7e4de"></i>bílá</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="ch ch--end">
-      <div class="card">
-        <p class="eyebrow">05 · Objednávka</p>
-        <h2>100% moravák za 14 500 Kč.</h2>
-        <ul class="facts">
-          <li><b>Výroba</b><span>2 až 3 týdny, v zimě 3 až 5 týdnů</span></li>
-          <li><b>Doprava po Česku</b><span>750 Kč</span></li>
-          <li><b>Barva na přání</b><span>napište na hello@karlenfurniture.com</span></li>
-        </ul>
-        <div class="ctas">
-          <a class="btn" href="https://karlenfurniture.com/products/odkladaci-stolek-pierluigi" target="_blank" rel="noopener">Koupit Pierluigiho</a>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="doma" aria-labelledby="doma-h">
-  <div class="wrap">
-    <h2 id="doma-h">Vedle gauče, na balkoně, u bazénu.</h2>
-    <div class="doma-grid">
-      <figure><img src="img/odkladaci-stolek-pierluigi-4.webp" width="1400" height="1400" loading="lazy" alt="Bílý Pierluigi vedle cihlové sedačky"></figure>
-      <figure><img src="img/odkladaci-stolek-pierluigi-3.webp" width="1400" height="1400" loading="lazy" alt="Dva stolky Pierluigi na balkoně s výhledem na moře"></figure>
+  <!-- 3D příběh: plátno se drží na místě a kapitoly pod ním vedou kameru -->
+  <section class="pribeh" id="pribeh" aria-labelledby="nazev">
+    <div class="jeviste" aria-hidden="true">
+      <img class="plakat" data-k="plakat" alt="">
+      <canvas id="gl"></canvas>
+      <svg class="koty" data-k="koty"></svg>
+      <p class="napoveda" data-k="napoveda">Táhnutím produkt otočíte</p>
     </div>
-  </div>
-</section>
-
-<section class="kolekce" id="kolekce" aria-labelledby="kolekce-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="kolekce-h">Další nebezpečně skvělé kousky.</h2>
-      <p>Vyrábí se v Česku, po kusech a po malých sériích. Kde to jde, přijedou naplocho v krabici.</p>
-    </div>
-    <ul class="grid">
-      <li class="item item--oskar">
-        <a href="https://karlenfurniture.com/products/zrcadlo-s-polickou-oskar" target="_blank" rel="noopener">
-          <span class="pic"><img data-oskar src="img/zrcadlo-s-polickou-oskar-2.webp" width="1400" height="1400" loading="lazy" alt="Zrcadlo s poličkou Oskar v modré"></span>
-          <span class="name">Zrcadlo s poličkou Oskar</span>
-          <span class="meta">překližka · od 7 800 Kč</span>
-        </a>
-        <div class="dots" role="group" aria-label="Barva zrcadla Oskar">
-          <button type="button" aria-pressed="true" data-src="img/zrcadlo-s-polickou-oskar-2.webp" data-alt="modrá" style="--c:#1f3a93"><span class="vh">modrá</span></button>
-          <button type="button" aria-pressed="false" data-src="img/zrcadlo-s-polickou-oskar-0.webp" data-alt="červená" style="--c:#8e1f25"><span class="vh">červená</span></button>
-          <button type="button" aria-pressed="false" data-src="img/zrcadlo-s-polickou-oskar-3.webp" data-alt="tmavě zelená" style="--c:#2f4a35"><span class="vh">tmavě zelená</span></button>
+    <div class="kapitoly" data-k="kapitoly">
+      <article class="kap kap--uvod" data-kap="uvod">
+        <p class="nadpis-mal">Vyrobeno v Česku</p>
+        <h1 id="nazev" data-k="nazev"></h1>
+        <p class="podtitulek" data-k="podtitulek"></p>
+        <p class="cena" data-k="cena"></p>
+        <div class="barvy" data-k="barvy-uvod" role="radiogroup" aria-label="Barva"></div>
+        <div class="akce">
+          <a class="btn" href="#koupit">Vybrat provedení</a>
+          <a class="odkaz" href="#rozmery" data-k="odkaz-rozmery">Rozměry</a>
         </div>
-      </li>
-      <li class="item"><a href="https://karlenfurniture.com/products/komoda-vincent" target="_blank" rel="noopener">
-        <span class="pic"><img src="img/komoda-vincent-7.webp" width="1400" height="1400" loading="lazy" alt="Komoda Vincent s hořčicovými dvířky"></span>
-        <span class="name">Komoda Vincent</span><span class="meta">překližka · od 16 600 Kč</span></a></li>
-      <li class="item"><a href="https://karlenfurniture.com/products/nemy-sluha-serz" target="_blank" rel="noopener">
-        <span class="pic"><img src="img/nemy-sluha-serz-9.webp" width="1400" height="1400" loading="lazy" alt="Němý sluha Serž v černé a bílé"></span>
-        <span class="name">Němý sluha Serž</span><span class="meta">dub a práškově lakovaný kov · 8 500 Kč</span></a></li>
-      <li class="item"><a href="https://karlenfurniture.com/products/knihovna-hektor" target="_blank" rel="noopener">
-        <span class="pic"><img src="img/knihovna-hektor-0.webp" width="1400" height="1400" loading="lazy" alt="Dubová knihovna Hektor"></span>
-        <span class="name">Knihovna Hektor</span><span class="meta">dub · od 32 500 Kč</span></a></li>
-      <li class="item"><a href="https://karlenfurniture.com/products/jidelni-stul-ernie" target="_blank" rel="noopener">
-        <span class="pic"><img src="img/jidelni-stul-ernie-6.webp" width="1400" height="1400" loading="lazy" alt="Jídelní stůl Ernie z dubu"></span>
-        <span class="name">Jídelní stůl Ernie</span><span class="meta">dub · od 32 900 Kč</span></a></li>
-      <li class="item"><a href="https://karlenfurniture.com/products/zrcadlo-s-polickou-oskar-recyklovany-plast" target="_blank" rel="noopener">
-        <span class="pic"><img src="img/zrcadlo-s-polickou-oskar-recyklovany-plast-1.webp" width="1400" height="1400" loading="lazy" alt="Zrcadlo Oskar z recyklovaného plastu"></span>
-        <span class="name">Oskar z recyklovaného plastu</span><span class="meta">recyklované plastové panely · od 8 900 Kč</span></a></li>
-      <li class="item"><a href="https://karlenfurniture.com/products/kulate-zrcadlo-do-predsine" target="_blank" rel="noopener">
-        <span class="pic"><img src="img/kulate-zrcadlo-do-predsine-0.webp" width="1400" height="1400" loading="lazy" alt="Zrcadlo s poličkou Oskar z dubu"></span>
-        <span class="name">Oskar z dubu</span><span class="meta">dub · od 7 800 Kč</span></a></li>
-      <li class="item"><a href="https://karlenfurniture.com/products/stojan-na-kvetinac-mario" target="_blank" rel="noopener">
-        <span class="pic"><img src="img/stojan-na-kvetinac-mario-6.webp" width="1400" height="1400" loading="lazy" alt="Stojan na květináč Mario v modré"></span>
-        <span class="name">Stojan na květináč Mario</span><span class="meta">dub · od 880 Kč</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="zasady" aria-label="Jak Karlen dělá nábytek">
-  <div class="wrap cols">
-    <div><h3>Materiály</h3><p>Dřevo, kov a odvaha experimentovat s recyklovanými materiály. Jedna věc, kterou opravdu nemusí, je dřevotříska. Z dřevotřísky u nich nic nenajdete.</p></div>
-    <div><h3>Design</h3><p>Inspirace z každodenního života a opravdových domovů. Kde to jde, nábytek se balí naplocho. Šetří se tím místo i emise při dopravě.</p></div>
-    <div><h3>Doba dodání</h3><p>Některé menší věci jsou skladem a odcházejí do týdne. Větší se začínají vyrábět až po objednávce, takže si je můžete přizpůsobit.</p></div>
-  </div>
-</section>
-
-<section class="karlen" id="karlen" aria-labelledby="karlen-h">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Proč Karlen</p>
-      <h2 id="karlen-h">Karlen založila Petra. Ale kdyby si mohla vybrat, asi by se jmenovala Karla.</h2>
+      </article>
     </div>
-    <div class="prose">
-      <p>Petra Mlejnková založila Karlen v roce 2022 v Brně. Nábytek navrhuje většinou hezky zaoblený, z kvalitních materiálů a tak, aby se dal složit do krabice. Karlen jste mohli vidět na domácích i zahraničních výstavách včetně Salone del Mobile.</p>
-      <ul class="makers">
-        <li><b>Daniel Šín, Sinfu</b><span>zkušený truhlář, který zvládne klasické techniky i moderní stroje</span></li>
-        <li><b>Cementum</b><span>specialisti na recyklovaný beton, vyrábějí i Pierluigiho</span></li>
-        <li><b>Truhlárna Návrat</b><span>Honza z Prahy, milovník dřeva, nábytek na zakázku</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="studio" aria-labelledby="studio-h">
-  <div class="wrap split">
-    <h2 id="studio-h">Nábytek na zakázku a vizualizace.</h2>
-    <div class="prose">
-      <p>Jako studio Karlen navrhuje produkty na zakázku, od doplňků do interiéru po osvětlení a nábytek. Pro lidi, kteří chtějí doma něco jedinečného, i pro firmy, které potřebují návrh pro sériovou výrobu. Od koncepčního návrhu po technický výkres, a když je potřeba, i prototyp.</p>
-      <p>Umí taky produktové vizualizace na bílém pozadí nebo zasazené do interiéru.</p>
+  <section class="koupit" id="koupit" aria-labelledby="koupit-h">
+    <div class="koupit-foto"><img data-k="foto-varianty" alt="" width="1400" height="1400"></div>
+    <div class="koupit-panel">
+      <p class="nadpis-mal">Provedení</p>
+      <h2 id="koupit-h" data-k="nazev2"></h2>
+      <p class="cena cena--velka" data-k="cena-varianty"></p>
+      <div data-k="moznosti"></div>
+      <button class="btn btn--plna" type="button" data-akce="do-kosiku">Přidat do košíku</button>
+      <dl class="parametry" data-k="parametry"></dl>
+      <p class="na-miru" data-k="na-miru"></p>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="galerie" id="galerie" aria-labelledby="galerie-h">
+    <h2 id="galerie-h" class="vh" data-k="galerie-h">Fotky</h2>
+    <div class="galerie-mrizka" data-k="galerie"></div>
+  </section>
+
+  <section class="kolekce" id="kolekce" aria-labelledby="kolekce-h">
+    <div class="kolekce-hlava">
+      <h2 id="kolekce-h">Další kousky</h2>
+      <p>Všechno vyrábíme v Česku, po kusech a po malých sériích. U kusů se značkou 3D si produkt otočíte.</p>
+    </div>
+    <div class="kolekce-mrizka" data-k="kolekce"></div>
+  </section>
 </main>
 
-<footer class="foot" id="kontakt">
-  <div class="wrap">
-    <p class="foot-big">Napište nebo zavolejte.</p>
-    <div class="foot-grid">
-      <div><b>E-mail</b><a href="mailto:hello@karlenfurniture.com">hello@karlenfurniture.com</a></div>
-      <div><b>Telefon</b><a href="tel:+420777297235">+420 777 297 235</a></div>
-      <div><b>Kde</b><span>Brno, Praha, Vicenza</span></div>
-      <div><b>E-shop</b><a href="https://karlenfurniture.com/collections/all" target="_blank" rel="noopener">karlenfurniture.com</a></div>
-    </div>
-    <p class="foot-fine">© 2026 Karlen · Petra Mlejnková · Brožíkova, Brno · 3D model stolku vytvořený z produktové fotky</p>
+<footer class="pata" id="kontakt">
+  <div class="pata-vlevo">
+    <img src="img/logo.png" width="300" height="94" alt="Karlen">
+    <p>Výjimečně úžasný nábytek vyráběný v Česku, po kusech a po malých sériích.</p>
   </div>
+  <dl class="pata-kontakt">
+    <div><dt>E-mail</dt><dd><a href="mailto:hello@karlenfurniture.com">hello@karlenfurniture.com</a></dd></div>
+    <div><dt>Telefon</dt><dd><a href="tel:+420777297235">+420 777 297 235</a></dd></div>
+    <div><dt>Kde</dt><dd>Brno, Praha, Vicenza</dd></div>
+  </dl>
+  <p class="pata-spodek">© 2026 Karlen · Petra Mlejnková · Brožíkova, Brno · 3D modely vytvořené z produktových fotek</p>
 </footer>
 
-<div id="toast" role="status" aria-live="polite"></div>
+<div class="toast" role="status" aria-live="polite" data-k="toast"></div>
 <script type="module" src="app.js"></script>
 </body>
 </html>
