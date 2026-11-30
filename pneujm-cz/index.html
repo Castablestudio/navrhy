@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pneuservis JM | Přezutí a pneumatiky, Stará Boleslav</title>
+<script>document.documentElement.classList.add('js')</script>
 <meta name="robots" content="noindex, nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>/* Hallmark · shape: návrh firmy (celynavrh v2) · genre: editorial · theme: Sport (sablona garaz) · job: hire
@@ -448,9 +449,13 @@ const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(t);t=se
 const burger=()=>{const b=root.querySelector('.burger'),n=root.querySelector('#menu');if(!b||!n)return;
  const set=o=>{b.setAttribute('aria-expanded',o);document.body.classList.toggle('menu-open',o);b.querySelector('.burger-t').textContent=o?'Zavřít':'Menu'};
  b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));set(false)};
+// dny v objednávce: stavba je zapéká v den stavby, náhled se ukazuje i o týden později (30. 11. 2026), tak se počítají od dneška
+const dny=()=>root.querySelectorAll('[data-dny]').forEach(box=>{const N=['Ne','Po','Út','St','Čt','Pá','So'],out=[],d=new Date();
+ while(out.length<5){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6)out.push(new Date(d))}
+ box.innerHTML=out.map((x,i)=>'<input type="radio" name="den" id="o-d'+i+'" value="'+x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()+'"'+(i?'':' checked')+'><label for="o-d'+i+'">'+N[x.getDay()]+' '+x.getDate()+'.&nbsp;'+(x.getMonth()+1)+'.</label>').join('')});
 const show=(slug,hash)=>{const tp=document.getElementById('p-'+slug);if(!tp)return;
  root.innerHTML='';root.appendChild(tp.content.cloneNode(true));
- document.body.className=tp.dataset.cls;document.title=tp.dataset.title;burger();
+ document.body.className=tp.dataset.cls;document.title=tp.dataset.title;burger();dny();
  const el=hash&&root.querySelector(hash);(el?el.scrollIntoView():window.scrollTo(0,0))};
 const desc=h=>{const d=decodeURIComponent(h);
  if(d.startsWith('https://wa.me/'))return'WhatsApp: otevře chat s číslem +'+d.slice(14);
