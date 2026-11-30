@@ -348,7 +348,7 @@ async function spust3d() {
     if (zed) plocha.visible = Math.cos(az) > 0.25; // stěna jen zepředu, při otočení dozadu zmizí
     if (mixer) { const w = iUvn < 0 ? 0 : Math.max(0, Math.min(1, 1 - Math.abs(f - iUvn) * 1.4)); akce.forEach((x) => { x.time = hladce(w) * x.getClip().duration; }); mixer.update(0); K.otevreno = +w.toFixed(2); }
     r.render(scene, cam);
-    kreslikoty(iRoz < 0 || Math.abs(yaw) > 20 ? 0 : Math.max(0, 1 - Math.abs(f - iRoz) * 2.2));
+    kreslikoty(iRoz < 0 || Math.abs((((yaw % 360) + 540) % 360) - 180) > 20 ? 0 : Math.max(0, 1 - Math.abs(f - iRoz) * 2.2));
     $('napoveda').style.opacity = f < 0.3 && !K.otaceno ? '' : 0;
     if (++K.frames === 2) { canvas.classList.add('ready'); plakat.classList.add('pryc'); K.ready = true; }
   }
