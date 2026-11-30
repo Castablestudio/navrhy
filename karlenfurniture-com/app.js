@@ -260,7 +260,7 @@ async function spust3d() {
   const cam = new THREE.PerspectiveCamera(mobil ? 30 : 26, 1, 0.01, 50);
   const Z = zed
     ? { uvod: [16, 4, 1, 0, 0.5, 0], material: [26, 8, 0.8, 0.08, 0.5, 0.5], rozmery: [12, 4, 1.12, 0, 0.5, 0], barvy: [-22, 6, 0.96, 0, 0.5, 0], vyroba: [8, 3, 1.02, 0, 0.5, 0], uvnitr: [14, 6, 0.9, 0, 0.5, 0] }
-    : { uvod: [28, 13, 1, 0, 0.5, 0], material: [32, 22, 0.8, -0.16, 0.72, 0.3], rozmery: [24, 16, 1.1, 0, 0.45, 0], uvnitr: [14, 12, 0.86, 0.1, 0.5, 0.2], barvy: [-30, 11, 0.95, 0, 0.5, 0], vyroba: [10, 7, 1.02, 0, 0.5, 0] };
+    : { uvod: [28, 13, 1, 0, 0.5, 0], material: [32, 22, 0.8, -0.16, 0.72, 0.3], rozmery: [24, 16, mobil ? 1.34 : 1.1, 0, 0.45, 0], uvnitr: [14, 12, 0.86, 0.1, 0.5, 0.2], barvy: [-30, 11, 0.95, 0, 0.5, 0], vyroba: [10, 7, 1.02, 0, 0.5, 0] };
   const poradi = ['uvod', ...kap.map((k) => k[0])];
   const kapEls = poradi.map((id) => kapEl.querySelector(`[data-kap="${id}"]`));
   const koty = $('koty');
