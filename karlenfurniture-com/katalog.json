@@ -149,6 +149,7 @@
    },
    "material": "překližka",
    "material_veta": "Vyměnili jsme přírodní dřevo za překližku a oblékli ji do výrazných barev.",
+   "veta_uvnitr": null,
    "doba_vyroby": null,
    "umisteni": "zed",
    "na_miru": true,
@@ -167,17 +168,17 @@
     "mobil": "modely/zrcadlo-s-polickou-oskar-m.glb",
     "rozmery_mm": {
      "sirka": 630,
-     "vyska": 700,
-     "hloubka": 76
+     "vyska": 720,
+     "hloubka": 128
     },
     "akcent": {
-     "barva": "#2e3fa7",
-     "odstin": 232,
-     "podil": 0.552,
-     "vyrovnano": true
+     "material": "lak",
+     "barva": "#3b44a8"
     },
-    "zrcadlo": true,
-    "zdrojova_barva": "modrá"
+    "zrcadlo": false,
+    "zdrojova_barva": "modrá",
+    "zdroj": "vykres",
+    "animace": []
    }
   },
   {
@@ -308,6 +309,7 @@
    "rozmery": {},
    "material": null,
    "material_veta": "Nejsme továrna na sériovou výrobu, ale lidi kteří rádi pracují se dřevem, takže se určitě nějak domluvíme.",
+   "veta_uvnitr": null,
    "doba_vyroby": "6-12 týdnů",
    "umisteni": "zem",
    "na_miru": true,
@@ -384,6 +386,7 @@
    },
    "material": "recyklovaný beton",
    "material_veta": "Pierluigi je vyrobený z betonu.",
+   "veta_uvnitr": null,
    "doba_vyroby": "2 až 3 týdny (v zimě 3-5 týdnů)",
    "umisteni": "zem",
    "na_miru": true,
@@ -404,17 +407,18 @@
     "mobil": "modely/odkladaci-stolek-pierluigi-m.glb",
     "rozmery_mm": {
      "sirka": 280,
-     "vyska": 393,
-     "hloubka": 297
+     "vyska": 400,
+     "hloubka": 300
     },
     "akcent": {
-     "barva": "#c18167",
-     "odstin": 17,
-     "podil": 1,
+     "barva": "#9e5b47",
+     "odstin": 14,
      "vyrovnano": false
     },
     "zrcadlo": false,
-    "zdrojova_barva": "cihlová terrazzo"
+    "zdrojova_barva": "cihlová terrazzo",
+    "zdroj": "vykres",
+    "animace": []
    }
   },
   {
@@ -582,6 +586,7 @@
    "rozmery": {},
    "material": "recyklovaný plast",
    "material_veta": "Design, který nekřičí o pozornost: Jednoduché, čisté tvary, které doplňuje jedinečný vzor recyklovaného plastu.",
+   "veta_uvnitr": null,
    "doba_vyroby": null,
    "umisteni": "zed",
    "na_miru": true,
@@ -634,6 +639,7 @@
    "rozmery": {},
    "material": "Poctivý dubový masiv",
    "material_veta": "Poctivý základ: Všechno kromě zrcadla je vyrobené z masivního dubu a ošetřeno olejem.",
+   "veta_uvnitr": null,
    "doba_vyroby": null,
    "umisteni": "zed",
    "na_miru": true,
@@ -825,6 +831,7 @@
    "rozmery": {},
    "material": "Olejovaný dub",
    "material_veta": "Dubový stojánek na květináč Mario, ve třech velikostech pro malé a trošku větší květináče.",
+   "veta_uvnitr": null,
    "doba_vyroby": null,
    "umisteni": "zem",
    "na_miru": false,
@@ -1043,6 +1050,7 @@
    },
    "material": "olejovaná překližka",
    "material_veta": "Překližku necháváme překližkou a je olejovaná.",
+   "veta_uvnitr": "Dovnitř schováte všechno, co nechcete aby nezvané návštěvy viděly.",
    "doba_vyroby": "3 až 6 týdnů",
    "umisteni": "zem",
    "na_miru": true,
@@ -1070,17 +1078,19 @@
     "mobil": "modely/komoda-vincent-m.glb",
     "rozmery_mm": {
      "sirka": 1200,
-     "vyska": 517,
+     "vyska": 500,
      "hloubka": 380
     },
     "akcent": {
-     "barva": "#b89709",
-     "odstin": 48,
-     "podil": 0.122,
-     "vyrovnano": true
+     "material": "lak",
+     "barva": "#c08c01"
     },
     "zrcadlo": false,
-    "zdrojova_barva": "hořčicová"
+    "zdrojova_barva": "hořčicová",
+    "zdroj": "vykres",
+    "animace": [
+     "otevrit"
+    ]
    }
   },
   {
@@ -1476,6 +1486,7 @@
    },
    "material": null,
    "material_veta": "Dub čistý - pouze to nejkvalitnější dřevo, bez suků, bez běle, čistý vzhled",
+   "veta_uvnitr": null,
    "doba_vyroby": "6-12 týdnů",
    "umisteni": "zem",
    "na_miru": true,
@@ -1561,6 +1572,7 @@
    "rozmery": {},
    "material": null,
    "material_veta": null,
+   "veta_uvnitr": null,
    "doba_vyroby": null,
    "umisteni": "zem",
    "na_miru": true,

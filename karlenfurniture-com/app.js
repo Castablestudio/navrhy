@@ -58,6 +58,7 @@ if (P.model) {
     const vel = iVel >= 0 ? P.moznosti[iVel].hodnoty.filter((h) => P.rozmery[h]) : [];
     kap.push(['rozmery', 'Rozměry', `<h2>Rozměry</h2><dl class="rozmery-cisla" data-k="rozmery-cisla"></dl>${vel.length > 1 ? `<div class="tlacitka" role="radiogroup" aria-label="Velikost">${vel.map((h) => `<button type="button" class="tl" role="radio" data-velikost="${esc(h)}">${esc(h)}</button>`).join('')}</div>` : ''}`]);
   }
+  if (P.model.animace?.length) kap.push(['uvnitr', 'Uvnitř', `<h2>Uvnitř</h2>${P.veta_uvnitr ? `<p>${esc(P.veta_uvnitr)}</p>` : ''}`]);
   if (P.barvy.filter((b) => b.hex).length > 1) kap.push(['barvy', 'Barvy', `<h2>Barvy</h2><div class="barvy" data-k="barvy-kap" role="radiogroup" aria-label="Barva"></div><p class="barvy-legenda" data-k="barvy-legenda"></p>`]);
   if (P.doba_vyroby) kap.push(['vyroba', 'Výroba', `<h2>Vyrobeno v Česku</h2><p>Po kusech a po malých sériích. Doba výroby: ${esc(P.doba_vyroby)}.</p>`]);
 }
@@ -141,28 +142,50 @@ if (!P.model) {
 }
 
 // ── 3D ──────────────────────────────────────────────────────────────────
+// Studiové světlo: světlý strop, šedý horizont, tmavší podlaha a tři softboxy. Zrcadla a lak v něm vypadají jako na produktové fotce.
+function studio(r) {
+  const sc = new THREE.Scene();
+  sc.add(new THREE.Mesh(new THREE.SphereGeometry(20, 48, 24), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    vertexShader: 'varying vec3 v; void main(){ v = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: 'varying vec3 v; void main(){ float y = v.y; vec3 h = vec3(.80,.79,.77); vec3 c = y > 0. ? mix(h, vec3(1.), pow(y, .55)) : mix(h, vec3(.42,.40,.38), pow(-y, .45)); gl_FragColor = vec4(c, 1.); }',
+  })));
+  const box = (w, h, p, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); sc.add(m); };
+  box(7, 4, [-6, 7, 5], 3.4); box(4, 7, [8, 3, 3], 2.2); box(9, 2.5, [0, 3, -10], 1.4);
+  return new THREE.PMREMGenerator(r).fromScene(sc, 0.02).texture;
+}
+
 async function spust3d() {
   const M = P.model, zed = P.umisteni === 'zed';
   const plakat = $('plakat'); plakat.src = varianta().fotka || P.fotky[0];
   const canvas = document.getElementById('gl');
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   r.setPixelRatio(Math.min(devicePixelRatio, mobil ? 2 : 1.75));
-  r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 0.94; r.outputColorSpace = THREE.SRGBColorSpace;
+  r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 0.98; r.outputColorSpace = THREE.SRGBColorSpace;
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
-  scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.62;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d6d0, 0.32));
+  scene.environment = studio(r); scene.environmentIntensity = 0.9;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d6d0, 0.25));
 
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(mobil ? M.mobil : M.pc);
-  const model = gltf.scene; let mat = null;
-  model.traverse((o) => { if (o.isMesh) { o.castShadow = true; if (o.material.map) { mat = o.material; o.material.map.anisotropy = r.capabilities.getMaxAnisotropy(); } } });
+  const model = gltf.scene; let mat = null; const lak = [];
+  model.traverse((o) => {
+    if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = true;
+    for (const m of [].concat(o.material)) {
+      if (m.map) { m.map.anisotropy = r.capabilities.getMaxAnisotropy(); if (!mat) mat = m; }
+      if (M.akcent?.material && m.name === M.akcent.material) lak.push(m);
+      if (m.name === 'zrcadlo') m.envMapIntensity = 1.5; // zrcadlo odráží světlé studio
+    }
+  });
   const skup = new THREE.Group(); skup.add(model); scene.add(skup);
   const W = M.rozmery_mm.sirka / 1000, H = M.rozmery_mm.vyska / 1000, D = M.rozmery_mm.hloubka / 1000;
   const R = Math.hypot(W, H, D) / 2;
+  // animace z modelu (posuvná dvířka apod.) se přehrává posouváním v kapitole Uvnitř
+  const mixer = gltf.animations.length ? new THREE.AnimationMixer(model) : null;
+  const akce = mixer ? gltf.animations.map((c) => { const a = mixer.clipAction(c); a.play(); a.paused = true; return a; }) : [];
 
   // stín: podlaha, nebo stěna za zrcadlem
-  const sun = new THREE.DirectionalLight(0xfffdf8, 1.25);
+  const sun = new THREE.DirectionalLight(0xfffdf8, 1.1);
   sun.castShadow = true; sun.shadow.mapSize.set(mobil ? 1024 : 2048, mobil ? 1024 : 2048);
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.01;
   Object.assign(sun.shadow.camera, { left: -R * 3, right: R * 3, top: R * 3, bottom: -R * 3, near: 0.01, far: R * 14 });
@@ -172,7 +195,7 @@ async function spust3d() {
   plocha.receiveShadow = true;
   if (zed) plocha.position.set(0, H / 2, -D / 2 - 0.002); else plocha.rotation.x = -Math.PI / 2;
   scene.add(plocha);
-  if (!zed) { // kontaktní stín: rozmazaný obrys půdorysu, tmavý přímo pod nábytkem (schová i nerovnou spodní hranu soklu)
+  if (!zed) { // kontaktní stín: rozmazaný obrys půdorysu
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
     const rozmaz = (x, y, w, h, blur, barva) => { g.shadowColor = barva; g.shadowBlur = blur; g.shadowOffsetX = 1000; g.fillStyle = '#000'; g.fillRect(x - 1000, y, w, h); };
     rozmaz(28, 28, 200, 200, 40, 'rgba(20,18,16,.3)'); rozmaz(44, 44, 168, 168, 16, 'rgba(20,18,16,.85)');
@@ -180,13 +203,13 @@ async function spust3d() {
     ao.rotation.x = -Math.PI / 2; ao.position.y = 0.0015; skup.add(ao);
   }
 
-  // přebarvení podle akcentu modelu (lakovaná plocha jednou barvou, nebo odstín přírodního materiálu)
+  // barvy variant: lakovaný materiál dostane barvu varianty; materiál s texturou (terrazzo) se přebarví v textuře
   const ak = M.akcent, zdroj = M.zdrojova_barva;
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-  let puvodni = null, mezi = null; const cache = new Map();
-  if (mat && ak) {
-    const im = mat.map.image; mezi = document.createElement('canvas'); mezi.width = im.width; mezi.height = im.height;
+  let puvodni = null; const cache = new Map();
+  if (mat && ak && !ak.material) {
+    const im = mat.map.image, mezi = document.createElement('canvas'); mezi.width = im.width; mezi.height = im.height;
     const g = mezi.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); puvodni = g.getImageData(0, 0, im.width, im.height);
     cache.set(zdroj, mat.map);
   }
@@ -212,10 +235,16 @@ async function spust3d() {
       p[i] = Math.min(255, T[0] * f); p[i + 1] = Math.min(255, T[1] * f); p[i + 2] = Math.min(255, T[2] * f);
     }
     const c = document.createElement('canvas'); c.width = d.width; c.height = d.height; c.getContext('2d').putImageData(d, 0, 0);
-    const t = new THREE.CanvasTexture(c); t.flipY = mat.map.flipY; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = mat.map.anisotropy; t.wrapS = mat.map.wrapS; t.wrapT = mat.map.wrapT;
+    const t = new THREE.CanvasTexture(c);
+    for (const k2 of ['flipY', 'colorSpace', 'anisotropy', 'wrapS', 'wrapT', 'channel']) t[k2] = mat.map[k2];
+    t.repeat.copy(mat.map.repeat); t.offset.copy(mat.map.offset); t.rotation = mat.map.rotation; t.center.copy(mat.map.center);
     cache.set(nazev, t); return t;
   }
-  naBarvu = () => { const t = textura(K.barva); if (t && mat) { mat.map = t; mat.needsUpdate = true; } };
+  naBarvu = () => {
+    const b = barvaInfo(K.barva);
+    if (lak.length) { if (b?.hex) lak.forEach((m) => m.color.set(b.hex)); return; }
+    const t = textura(K.barva); if (t && mat) { mat.map = t; mat.needsUpdate = true; }
+  };
   naBarvu();
 
   // velikost: model se natáhne na rozměry vybrané velikosti
@@ -227,34 +256,38 @@ async function spust3d() {
   };
   naVelikost(); skup.scale.copy(cil);
 
-  // kamera: záběry kapitol z rozměrů a umístění
+  // kamera: záběry kapitol z rozměrů a umístění [azimut, výška, vzdálenost, cíl x/y/z jako podíl rozměrů]
   const cam = new THREE.PerspectiveCamera(mobil ? 30 : 26, 1, 0.01, 50);
   const Z = zed
-    ? { uvod: [14, 4, 1, 0, 0.5, 0], material: [26, 8, 0.8, 0.08, 0.5, 0.5], rozmery: [12, 4, 1.12, 0, 0.5, 0], barvy: [-22, 6, 0.96, 0, 0.5, 0], vyroba: [6, 3, 1.04, 0, 0.5, 0] }
-    : { uvod: [26, 13, 1, 0, 0.5, 0], material: [32, 22, 0.86, -0.16, 0.72, 0.3], rozmery: [24, 16, 1.12, 0, 0.45, 0], barvy: [-30, 11, 0.95, 0, 0.5, 0], vyroba: [10, 7, 1.04, 0, 0.5, 0] };
+    ? { uvod: [16, 4, 1, 0, 0.5, 0], material: [26, 8, 0.8, 0.08, 0.5, 0.5], rozmery: [12, 4, 1.12, 0, 0.5, 0], barvy: [-22, 6, 0.96, 0, 0.5, 0], vyroba: [8, 3, 1.02, 0, 0.5, 0], uvnitr: [14, 6, 0.9, 0, 0.5, 0] }
+    : { uvod: [28, 13, 1, 0, 0.5, 0], material: [32, 22, 0.8, -0.16, 0.72, 0.3], rozmery: [24, 16, 1.1, 0, 0.45, 0], uvnitr: [14, 12, 0.86, 0.1, 0.5, 0.2], barvy: [-30, 11, 0.95, 0, 0.5, 0], vyroba: [10, 7, 1.02, 0, 0.5, 0] };
   const poradi = ['uvod', ...kap.map((k) => k[0])];
   const kapEls = poradi.map((id) => kapEl.querySelector(`[data-kap="${id}"]`));
+  const koty = $('koty');
   let vw = 1, vh = 1;
   function velikost() {
     vw = canvas.clientWidth; vh = canvas.clientHeight; r.setSize(vw, vh, false); cam.aspect = vw / vh;
-    // produkt vpravo od textu (počítač), nebo v horní části nad kartou (telefon)
-    cam.setViewOffset(vw, vh, mobil ? 0 : -vw * 0.15, mobil ? vh * 0.17 : 0, vw, vh); cam.updateProjectionMatrix();
+    cam.setViewOffset(vw, vh, mobil ? 0 : -vw * 0.14, mobil ? vh * 0.16 : 0, vw, vh); cam.updateProjectionMatrix();
     koty.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
   }
-  const koty = $('koty');
   addEventListener('resize', velikost); velikost();
   const vzdalenost = () => { // koule kolem produktu se vejde do volné části obrazovky
-    const s = mobil ? Math.min(vw * 0.76, vh * 0.46) : Math.min(vw * 0.53, vh * 0.8);
-    const sc = Math.max(cil.x, cil.y, cil.z);
-    return (R * sc * vh) / (s * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)));
+    const s = mobil ? Math.min(vw * 0.82, vh * 0.5) : Math.min(vw * 0.58, vh * 0.86);
+    return (R * Math.max(cil.x, cil.y, cil.z) * vh) / (s * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)));
   };
 
-  // otáčení prstem / myší, po chvíli zpět do záběru
-  let tah = 0, tahCil = 0, tazeni = null, posledni = 0;
-  canvas.addEventListener('pointerdown', (e) => { tazeni = { x: e.clientX, t: tahCil }; posledni = performance.now(); canvas.setPointerCapture(e.pointerId); $('napoveda').style.opacity = 0; });
-  canvas.addEventListener('pointermove', (e) => { if (!tazeni) return; tahCil = tazeni.t + (e.clientX - tazeni.x) * 0.45; posledni = performance.now(); });
-  const pust = () => { tazeni = null; posledni = performance.now(); };
+  // 360°: tažením dokola i nahoru a dolů, se setrvačností; otočení zůstane, dokud se neposune na další kapitolu
+  let yaw = 0, yawCil = 0, pitch = 0, pitchCil = 0, rychlost = 0, tazeni = null, otocka = null, kapPosledni = 0;
+  canvas.addEventListener('pointerdown', (e) => { tazeni = { x: e.clientX, y: e.clientY, yaw: yawCil, pitch: pitchCil, t: performance.now(), px: e.clientX }; rychlost = 0; otocka = null; canvas.setPointerCapture(e.pointerId); K.otaceno = true; });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!tazeni) return; const now = performance.now();
+    yawCil = tazeni.yaw - (e.clientX - tazeni.x) * 0.45; pitchCil = Math.max(-8, Math.min(42, tazeni.pitch + (e.clientY - tazeni.y) * 0.25));
+    rychlost = -(e.clientX - tazeni.px) * 0.45 / Math.max(8, now - tazeni.t) * 16; tazeni.px = e.clientX; tazeni.t = now;
+  });
+  const pust = () => { tazeni = null; };
   canvas.addEventListener('pointerup', pust); canvas.addEventListener('pointercancel', pust);
+  const tl360 = $('otocit');
+  if (tl360) { tl360.hidden = false; tl360.addEventListener('click', () => { otocka = { od: yawCil, t: performance.now() }; K.otaceno = true; }); }
 
   const pozice = () => { // plovoucí index kapitoly podle posunu stránky
     const y = innerHeight * 0.5;
@@ -289,28 +322,34 @@ async function spust3d() {
     koty.innerHTML = s;
   }
 
+  let aktivni = -1; document.body.classList.add('ma-3d');
   const t0 = performance.now();
+  const iRoz = poradi.indexOf('rozmery'), iUvn = poradi.indexOf('uvnitr');
   function snimek(now) {
     requestAnimationFrame(snimek);
     if (!viditelne && K.frames > 2) return;
     const f = pozice(), i = Math.floor(f), t = hladce(f - i);
-    const a = Z[poradi[i]], b = Z[poradi[Math.min(i + 1, poradi.length - 1)]];
+    const a = Z[poradi[i]] || Z.uvod, b = Z[poradi[Math.min(i + 1, poradi.length - 1)]] || Z.uvod;
     const k = a.map((x, j) => lerp(x, b[j], t));
-    K.kapitola = poradi[Math.round(f)];
+    const kNyni = Math.round(f); K.kapitola = poradi[kNyni];
+    if (kNyni !== aktivni) { kapEls.forEach((e, j) => e.classList.toggle('aktivni', j === kNyni)); aktivni = kNyni; }
+    if (kNyni !== kapPosledni && !tazeni) { yawCil = Math.round(yawCil / 360) * 360; pitchCil = 0; rychlost = 0; otocka = null; kapPosledni = kNyni; } // nová kapitola: zpět do záběru nejkratší cestou
+    if (otocka) { const q = Math.min(1, (now - otocka.t) / 2600); yawCil = otocka.od + 360 * (q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2); if (q >= 1) otocka = null; }
+    else if (!tazeni && Math.abs(rychlost) > 0.01) { yawCil += rychlost; rychlost *= 0.94; }
+    yaw = lerp(yaw, yawCil, 0.14); pitch = lerp(pitch, pitchCil, 0.14);
     skup.scale.lerp(cil, 0.12);
-    if (!tazeni && now - posledni > 2500) tahCil *= 0.94;
-    tah = lerp(tah, tahCil, 0.15);
-    const vlneni = pomalu ? 0 : Math.sin((now - t0) / 1000 * 0.4) * 5 * Math.max(0, 1 - f);
-    const az = THREE.MathUtils.degToRad(k[0] + tah + vlneni), el = THREE.MathUtils.degToRad(k[1]);
+    const vlneni = pomalu || K.otaceno ? 0 : Math.sin((now - t0) / 1000 * 0.4) * 5 * Math.max(0, 1 - f);
+    const az = THREE.MathUtils.degToRad(k[0] + yaw + vlneni), el = THREE.MathUtils.degToRad(Math.max(-8, Math.min(60, k[1] + pitch)));
     const dist = vzdalenost() * k[2];
     cilV.set(k[3] * W * skup.scale.x, k[4] * H * skup.scale.y, k[5] * D * skup.scale.z);
     cam.position.set(cilV.x + Math.sin(az) * Math.cos(el) * dist, cilV.y + Math.sin(el) * dist, cilV.z + Math.cos(az) * Math.cos(el) * dist);
     cam.lookAt(cilV);
-    K.az = Math.round(k[0] + tah + vlneni);
+    K.az = Math.round(k[0] + yaw + vlneni);
+    if (zed) plocha.visible = Math.cos(az) > 0.25; // stěna jen zepředu, při otočení dozadu zmizí
+    if (mixer) { const w = iUvn < 0 ? 0 : Math.max(0, Math.min(1, 1 - Math.abs(f - iUvn) * 1.4)); akce.forEach((x) => { x.time = hladce(w) * x.getClip().duration; }); mixer.update(0); K.otevreno = +w.toFixed(2); }
     r.render(scene, cam);
-    const ir = poradi.indexOf('rozmery');
-    kreslikoty(ir < 0 ? 0 : Math.max(0, 1 - Math.abs(f - ir) * 2.2));
-    $('napoveda').style.opacity = f < 0.3 && !tazeni ? '' : 0;
+    kreslikoty(iRoz < 0 || Math.abs(yaw) > 20 ? 0 : Math.max(0, 1 - Math.abs(f - iRoz) * 2.2));
+    $('napoveda').style.opacity = f < 0.3 && !K.otaceno ? '' : 0;
     if (++K.frames === 2) { canvas.classList.add('ready'); plakat.classList.add('pryc'); K.ready = true; }
   }
   requestAnimationFrame(snimek);
