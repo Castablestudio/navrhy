@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dumrazdva · nízkoenergetické dřevostavby na klíč</title>
+<meta name="description" content="Nízkoenergetické dřevostavby na klíč technologií Two by Four. Projekt katalogového domu zdarma. Zdiby u Prahy.">
+<meta property="og:title" content="Dumrazdva · dřevostavby na klíč">
+<meta property="og:image" content="img/faze-4.webp">
+<meta name="theme-color" content="#f3f1ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171816'/%3E%3Cpath d='M8 21V14l8-6 8 6v7' fill='none' stroke='%23d9a066' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Návrh pro dumrazdva.cz (Castable, 1. 12. 2026). Všechna fakta, ceny, texty a kontakty jsou z jejich webu.
+     Stavba při posouvání: jejich skutečný dům Oldřichov v Hájích (fotka z jejich webu), fáze stavby jsou vizualizace ze stejného záběru. -->
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<div class="nahled-pruh">Návrh nového webu pro dumrazdva.cz · připravil Castable</div>
+
+<header class="top">
+  <a class="znacka" href="./" aria-label="Dumrazdva, úvod"><span class="znacka-dum" aria-hidden="true"></span>dumrazdva</a>
+  <nav aria-label="Hlavní">
+    <a href="#domy">Domy</a>
+    <a href="#jak">Jak stavíme</a>
+    <a href="#technologie">Technologie</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="btn btn--maly" href="#projekt">Projekt zdarma</a>
+</header>
+
+<main id="obsah">
+  <!-- STAVBA: plátno se drží na místě, posouvání vede dům od pozemku po hotovou stavbu -->
+  <section class="stavba" id="stavba" aria-label="Stavba domu od pozemku po klíče">
+    <div class="stavba-jeviste">
+      <canvas id="platno" aria-hidden="true"></canvas>
+      <img class="stavba-plakat" id="plakat" src="img/faze-0-video.webp" alt="Pozemek připravený na stavbu domu" fetchpriority="high">
+      <div class="stavba-zatmeni" aria-hidden="true"></div>
+
+      <div class="stavba-uvod" id="uvod">
+        <p class="nadpis-mal">Nízkoenergetické dřevostavby · Zdiby u Prahy</p>
+        <h1>Od pozemku<br>po <em>klíče</em>.</h1>
+        <p class="perex">Postavíme vám nízkoenergetický dům technologií Two by Four. Projekt katalogového domu dostanete zdarma.</p>
+        <div class="akce">
+          <a class="btn" href="#domy">Vybrat dům z katalogu</a>
+          <span class="napoveda-posun">Posouvejte a dům se postaví</span>
+        </div>
+      </div>
+
+      <ol class="faze" id="faze" aria-label="Fáze stavby">
+        <li data-faze="0"><b>01</b>Pozemek</li>
+        <li data-faze="1"><b>02</b>Deska</li>
+        <li data-faze="2"><b>03</b>Konstrukce</li>
+        <li data-faze="3"><b>04</b>Hrubá stavba</li>
+        <li data-faze="4"><b>05</b>Hotovo</li>
+      </ol>
+
+      <div class="titulky" aria-live="polite">
+        <div class="titulek" data-faze="0"><h2>Pozemek</h2><p>Stavba nového domu začíná vámi a vaší představou o tom, jak by měl vypadat.</p></div>
+        <div class="titulek" data-faze="1"><h2>Základová deska</h2><p>Desku a přípojky umíme zajistit, nebo si je zařídíte sami. Vše je na domluvě.</p></div>
+        <div class="titulek" data-faze="2"><h2>Konstrukce Two by Four</h2><p>Dům vzniká přímo na stavbě z jednotlivých dřevěných hranolů KVH. Bez nákladné prefabrikace.</p></div>
+        <div class="titulek" data-faze="3"><h2>Hrubá stavba</h2><p>Vedoucí projektu je s vámi po celou dobu stavby v kontaktu. Můžete se s ním potkat přímo na stavbě.</p></div>
+        <div class="titulek" data-faze="4"><h2>Váš dům</h2><p>Nastěhujte kuchyňskou linku a uvařte si první kávu v novém domě.</p></div>
+      </div>
+      <p class="stavba-popisek">Oldřichov v Hájích, nízkoenergetický přízemní dům uprostřed Jizerských hor. Fáze stavby jsou vizualizace.</p>
+    </div>
+  </section>
+
+  <!-- PŘED A PO -->
+  <section class="pred-po" aria-labelledby="pred-po-h">
+    <div class="wrap">
+      <div class="hlava">
+        <h2 id="pred-po-h">Pozemek.<br><em>Domov.</em></h2>
+        <p>Táhněte a porovnejte místo před stavbou a dům, který na něm stojí dnes.</p>
+      </div>
+      <div class="porovnani" id="porovnani" style="--x:50%">
+        <img src="img/faze-4.webp" alt="Hotový dům Oldřichov v Hájích" loading="lazy">
+        <div class="porovnani-pred"><img src="img/faze-0.webp" alt="Pozemek před stavbou (vizualizace)" loading="lazy"></div>
+        <span class="porovnani-stitek porovnani-stitek--l">Před</span>
+        <span class="porovnani-stitek porovnani-stitek--p">Po</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Posun porovnání před a po" id="porovnani-posuv">
+        <span class="porovnani-uchyt" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMY Z KATALOGU -->
+  <section class="domy" id="domy" aria-labelledby="domy-h">
+    <div class="wrap">
+      <div class="hlava">
+        <h2 id="domy-h">Vyberte si dům<br>z <em>katalogu</em>.</h2>
+        <p>Každý dům upravíme podle vás. Zvětšíme ho nebo zmenšíme, přesuneme okna, přidáme nebo odstraníme příčky.</p>
+      </div>
+
+      <article class="vybrany">
+        <div class="vybrany-foto"><img src="img/dum-bungalov-p.webp" alt="Bungalov P, vizualizace" loading="lazy"></div>
+        <div class="vybrany-text">
+          <p class="nadpis-mal">Novinka</p>
+          <h3>Bungalov P</h3>
+          <p>Více denního světla, více vzduchu, větší vestavěné skříně a větší lustry. To jsou hlavní výhody Bungalovu P se zvýšeným stropem.</p>
+          <dl class="parametry">
+            <div><dt>Dispozice</dt><dd>3+kk</dd></div>
+            <div><dt>Zastavěná plocha</dt><dd>101,4 m²</dd></div>
+            <div><dt>Užitná plocha</dt><dd>72,6 m²</dd></div>
+          </dl>
+          <div class="varianty" role="radiogroup" aria-label="Varianta dokončení">
+            <button type="button" role="radio" aria-checked="false" data-cena="1 986 200" data-popis="Hrubá stavba">Hrubá stavba</button>
+            <button type="button" role="radio" aria-checked="false" data-cena="3 464 500" data-popis="Stavba k dokončení">K dokončení</button>
+            <button type="button" role="radio" aria-checked="true" data-cena="3 679 000" data-popis="Stavba na klíč">Na klíč</button>
+          </div>
+          <p class="cena"><span id="cena-popis">Stavba na klíč</span> <b class="cislo" id="cena">3 679 000 Kč</b></p>
+          <p class="pozn">Ceny bez DPH, bez základové desky a hydroizolace, pro standardní provedení. Hrubá stavba od 1 986 200 Kč. Doprava do 50 km zdarma.</p>
+        </div>
+      </article>
+
+      <div class="karty">
+        <a class="karta" href="#domy"><div class="karta-foto"><img src="img/dum-bungalov-o.webp" alt="Bungalov O" loading="lazy"><span class="znacka-nove">Novinka</span></div><h3>Bungalov O</h3><p>4+kk · 118,8 m² · na klíč <span class="cislo">4 941 000 Kč</span></p></a>
+        <a class="karta" href="#domy"><div class="karta-foto"><img src="img/dum-bungalov-1.webp" alt="Bungalov 1" loading="lazy"></div><h3>Bungalov 1</h3><p>3+kk · 65,3 m² · na klíč <span class="cislo">2 652 500 Kč</span></p></a>
+        <a class="karta" href="#domy"><div class="karta-foto"><img src="img/dum-bungalov-7.webp" alt="Bungalov 7" loading="lazy"></div><h3>Bungalov 7</h3><p>4+kk · 93,9 m² · na klíč <span class="cislo">3 253 500 Kč</span></p></a>
+        <a class="karta" href="#domy"><div class="karta-foto"><img src="img/dum-dum-s-podkrovim-e.webp" alt="Dům s podkrovím E" loading="lazy"></div><h3>Dům s podkrovím E</h3><p>5+kk · 66,7 m² · na klíč <span class="cislo">4 466 400 Kč</span></p></a>
+        <a class="karta" href="#domy"><div class="karta-foto"><img src="img/dum-dum-mezonetov-r.webp" alt="Dům mezonetový R+" loading="lazy"><span class="znacka-nove">Novinka</span></div><h3>Dům mezonetový R+</h3><p>5+kk · 87,2 m² · na klíč <span class="cislo">5 022 200 Kč</span></p></a>
+      </div>
+      <p class="pozn pozn--stred">Plochy jsou zastavěné plochy domu. Ceny bez DPH, bez základové desky.</p>
+    </div>
+  </section>
+
+  <!-- JAK STAVÍME -->
+  <section class="jak" id="jak" aria-labelledby="jak-h">
+    <div class="wrap">
+      <div class="hlava">
+        <h2 id="jak-h">Jak to u nás<br><em>chodí</em>.</h2>
+        <p>Od první představy po první kávu v novém domě. Vy vymýšlíte a měníte, my připravujeme podklady a stavíme.</p>
+      </div>
+      <ol class="kroky">
+        <li><span class="cislo">01</span><h3>Studie a rozpočet</h3><p>Vyberete dům z katalogu nebo přinesete vlastní návrh. Popíšete změny a dostanete studii s cenovým návrhem stavby.</p></li>
+        <li><span class="cislo">02</span><h3>Smlouva o dílo</h3><p>Odsouhlasenou studii, rozpočet a standardy stavby zapracujeme do smlouvy.</p></li>
+        <li><span class="cislo">03</span><h3>Projekt pro stavební povolení</h3><p>Připravíme dokumentaci pro povolení stavby. Změny naceníme změnovým listem a zapracujeme.</p></li>
+        <li><span class="cislo">04</span><h3>Stavba</h3><p>Přidělíme vám termín stavby a vedoucího projektu, který vás celou stavbou provede.</p></li>
+        <li><span class="cislo">05</span><h3>Převzetí domu</h3><p>Nastěhujte kuchyňskou linku a uvařte si první kávu v novém domě.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGIE -->
+  <section class="technologie" id="technologie" aria-labelledby="tech-h">
+    <div class="tech-foto"><img src="img/faze-2.webp" alt="Dřevěná konstrukce domu Two by Four (vizualizace)" loading="lazy"></div>
+    <div class="tech-text">
+      <p class="nadpis-mal">Technologie</p>
+      <h2 id="tech-h">Two by Four.<br><em>Dřevo na stavbě.</em></h2>
+      <p>Konstrukce vzniká přímo na stavbě z jednotlivých dřevěných prvků, podobně jako u zděné stavby. Nepotřebujeme výrobní závod a nic nás nenutí stavět pořád stejné domy.</p>
+      <p>Hlavním prvkem je hranol KVH stejné tloušťky v několika šířkách a délkách. Obvodová stěna: konstrukce z hranolů KVH 40/140 s minerální izolací 140 mm, deska OSB a fasádní zateplovací systém.</p>
+      <a class="odkaz" href="#kontakt">Zeptat se na technologii</a>
+    </div>
+  </section>
+
+  <!-- PROJEKT ZDARMA -->
+  <section class="projekt" id="projekt" aria-labelledby="projekt-h">
+    <div class="wrap projekt-mrizka">
+      <div>
+        <h2 id="projekt-h">Projekt katalogového domu <em>zdarma</em>.</h2>
+        <p>Zpracujeme studii podle vašich požadavků včetně umístění domu na pozemek a cenového návrhu. V ceně dodávky je projektová dokumentace pro povolení stavby.</p>
+      </div>
+      <ul class="projekt-body">
+        <li>Studie a úpravy katalogového domu</li>
+        <li>Umístění domu na váš pozemek</li>
+        <li>Cenový návrh stavby</li>
+        <li>Dokumentace pro povolení stavby</li>
+      </ul>
+      <a class="btn btn--svetle" href="#kontakt">Chci projekt zdarma</a>
+    </div>
+  </section>
+
+  <!-- O NÁS -->
+  <section class="onas" aria-labelledby="onas-h">
+    <div class="wrap onas-mrizka">
+      <figure class="onas-foto"><img src="img/vzorovy-dum-1.webp" alt="Vzorový dům Dumrazdva" loading="lazy"></figure>
+      <div>
+        <p class="nadpis-mal">Kdo jsme</p>
+        <h2 id="onas-h">Architekti, spolužáci a&nbsp;<em>přátelé</em>.</h2>
+        <p>Značku dumrazdva.cz jsme založili před více než dvaceti lety. Tomáš Děták vystudoval Fakultu architektury ČVUT, Martin Tesařík architekturu a design na VŠUP v Praze.</p>
+        <p>Náš vzorový dům je kombinací upraveného katalogového Bungalovu 5+ a atypické patrové přístavby s pultovou střechou.</p>
+      </div>
+    </div>
+    <div class="wrap galerie">
+      <img src="img/vzorovy-dum-terasa.webp" alt="Vzorový dům, terasa" loading="lazy">
+      <img src="img/vzorovy-dum-jidelna.webp" alt="Vzorový dům, jídelna" loading="lazy">
+      <img src="img/zdiby.webp" alt="Atypický dům Zdiby" loading="lazy">
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="kontakt" id="kontakt" aria-labelledby="kontakt-h">
+    <div class="wrap kontakt-mrizka">
+      <div>
+        <h2 id="kontakt-h">Postavíme<br>i <em>ten váš</em>.</h2>
+        <p>Pošlete nám dům, který se vám líbí, nebo svůj vlastní návrh. Ozveme se s nezávaznou cenou.</p>
+      </div>
+      <dl class="lide">
+        <div><dt>Jednání se zákazníky, projekty</dt><dd>Ing. Michal Zídka<br><a href="tel:+420777611503">+420 777 611 503</a></dd></div>
+        <div><dt>Poptávky, cenové kalkulace</dt><dd>Zuzana Bendlová<br><a href="tel:+420737443334">+420 737 443 334</a></dd></div>
+        <div><dt>Kancelář</dt><dd><a href="tel:+420727983595">+420 727 983 595</a><br><a href="mailto:info@dumrazdva.cz">info@dumrazdva.cz</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="pata">
+  <div class="wrap pata-mrizka">
+    <span class="znacka"><span class="znacka-dum" aria-hidden="true"></span>dumrazdva</span>
+    <p>DUMRAZDVA s.r.o. · Přemyšlenská 326, 250 66 Zdiby · IČO 25781766</p>
+    <p class="pata-pozn">Vizualizace fází stavby: dům Oldřichov v Hájích. Fotografie a vizualizace domů: dumrazdva.cz.</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
