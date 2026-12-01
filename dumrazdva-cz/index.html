@@ -15,21 +15,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="uvod">
 <!-- Návrh pro dumrazdva.cz (Castable, 1. 12. 2026). Všechna fakta, ceny, texty a kontakty jsou z jejich webu.
      Stavba při posouvání: jejich skutečný dům Oldřichov v Hájích (fotka z jejich webu), fáze stavby jsou vizualizace ze stejného záběru. -->
 <a class="skip" href="#obsah">Přejít na obsah</a>
 <div class="nahled-pruh">Návrh nového webu pro dumrazdva.cz · připravil Castable</div>
-
 <header class="top">
   <a class="znacka" href="./" aria-label="Dumrazdva, úvod"><span class="znacka-dum" aria-hidden="true"></span>dumrazdva</a>
-  <nav aria-label="Hlavní">
-    <a href="#domy">Domy</a>
-    <a href="#jak">Jak stavíme</a>
-    <a href="#technologie">Technologie</a>
-    <a href="#kontakt">Kontakt</a>
-  </nav>
-  <a class="btn btn--maly" href="#projekt">Projekt zdarma</a>
+  <nav class="menu" id="menu" aria-label="Hlavní"><div class="skupina"><button type="button" class="skupina-tl" aria-expanded="false" aria-controls="pm0">Nabídka domů<span class="sipka" aria-hidden="true"></span></button><div class="podmenu" id="pm0"><a href="katalog-domu/">Katalog domů</a><a href="standardy-provedeni/">Standardy</a><a href="nadstandardy/">Nadstandardy</a><a href="varianty-dokonceni-stavby/">Varianty dokončení stavby</a><a href="projekt-katalogoveho-domu-zdarma/">Projekt domu zdarma</a><a href="reference/">Kvalita</a><a href="financovani/">Financování</a><a href="doprava-na-stavbu/">Doprava na stavbu</a></div></div><div class="skupina"><button type="button" class="skupina-tl" aria-expanded="false" aria-controls="pm1">Realizace<span class="sipka" aria-hidden="true"></span></button><div class="podmenu" id="pm1"><a href="portfolio-dle-kategorii/postaveno/">Postaveno</a><a href="portfolio-dle-kategorii/prave-stavime/">Právě stavíme</a><a href="vzorovy-dum/">Vzorový dům</a><a href="novy-vzorovy-dum/">Nový vzorový dům</a><a href="portfolio-dle-kategorii/oceneni/">Ocenění</a></div></div><div class="skupina"><button type="button" class="skupina-tl" aria-expanded="false" aria-controls="pm2">O nás<span class="sipka" aria-hidden="true"></span></button><div class="podmenu" id="pm2"><a href="lide-kdo-jsme/">Kdo jsme</a><a href="jak-to-u-nas-chodi/">Jak to u nás chodí</a><a href="napsali-o-nas/">Napsali o nás</a><a href="portfolio-dle-kategorii/oceneni/">Ocenění</a><a href="spolupracujici-firmy/">Spolupracující firmy</a></div></div><div class="skupina"><button type="button" class="skupina-tl" aria-expanded="false" aria-controls="pm3">O dřevostavbách<span class="sipka" aria-hidden="true"></span></button><div class="podmenu" id="pm3"><a href="proc-drevostavba/">Proč dřevostavba</a><a href="technologie/">Technologie</a><a href="historie/">Historie</a><a href="blog/">Blog</a></div></div><a class="hl-odkaz" href="blog/">Blog</a><a class="hl-odkaz" href="kontakt/">Kontakt</a></nav>
+  <div class="top-akce">
+    <a class="top-tel" href="tel:+420727983595">+420 727 983 595</a>
+    <a class="btn btn--maly" href="projekt-katalogoveho-domu-zdarma/">Projekt zdarma</a>
+    <button type="button" class="menu-tl" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+  </div>
 </header>
 
 <main id="obsah">
@@ -45,7 +43,7 @@
         <h1>Od pozemku<br>po <em>klíče</em>.</h1>
         <p class="perex">Postavíme vám nízkoenergetický dům technologií Two by Four. Projekt katalogového domu dostanete zdarma.</p>
         <div class="akce">
-          <a class="btn" href="#domy">Vybrat dům z katalogu</a>
+          <a class="btn" href="katalog-domu/">Vybrat dům z katalogu</a>
           <span class="napoveda-posun">Posouvejte a dům se postaví</span>
         </div>
       </div>
@@ -113,17 +111,24 @@
           </div>
           <p class="cena"><span id="cena-popis">Stavba na klíč</span> <b class="cislo" id="cena">3 679 000 Kč</b></p>
           <p class="pozn">Ceny bez DPH, bez základové desky a hydroizolace, pro standardní provedení. Hrubá stavba od 1 986 200 Kč. Doprava do 50 km zdarma.</p>
+          <a class="odkaz" id="vybrany-detail" href="domy/bungalov-p/">Detail domu Bungalov P</a>
         </div>
       </article>
 
       <div class="karty">
-        <a class="karta" href="#domy"><div class="karta-foto"><img src="img/dum-bungalov-o.webp" alt="Bungalov O" loading="lazy"><span class="znacka-nove">Novinka</span></div><h3>Bungalov O</h3><p>4+kk · 118,8 m² · na klíč <span class="cislo">4 941 000 Kč</span></p></a>
-        <a class="karta" href="#domy"><div class="karta-foto"><img src="img/dum-bungalov-1.webp" alt="Bungalov 1" loading="lazy"></div><h3>Bungalov 1</h3><p>3+kk · 65,3 m² · na klíč <span class="cislo">2 652 500 Kč</span></p></a>
-        <a class="karta" href="#domy"><div class="karta-foto"><img src="img/dum-bungalov-7.webp" alt="Bungalov 7" loading="lazy"></div><h3>Bungalov 7</h3><p>4+kk · 93,9 m² · na klíč <span class="cislo">3 253 500 Kč</span></p></a>
-        <a class="karta" href="#domy"><div class="karta-foto"><img src="img/dum-dum-s-podkrovim-e.webp" alt="Dům s podkrovím E" loading="lazy"></div><h3>Dům s podkrovím E</h3><p>5+kk · 66,7 m² · na klíč <span class="cislo">4 466 400 Kč</span></p></a>
-        <a class="karta" href="#domy"><div class="karta-foto"><img src="img/dum-dum-mezonetov-r.webp" alt="Dům mezonetový R+" loading="lazy"><span class="znacka-nove">Novinka</span></div><h3>Dům mezonetový R+</h3><p>5+kk · 87,2 m² · na klíč <span class="cislo">5 022 200 Kč</span></p></a>
+        <a class="karta" href="domy/bungalov-o/"><div class="karta-foto"><img src="img/dum-bungalov-o.webp" alt="Bungalov O" loading="lazy"><span class="znacka-nove">Novinka</span></div><h3>Bungalov O</h3><p>4+kk · 118,8 m² · na klíč <span class="cislo">4 941 000 Kč</span></p></a>
+        <a class="karta" href="domy/bungalov-1-3-kk/"><div class="karta-foto"><img src="img/dum-bungalov-1.webp" alt="Bungalov 1" loading="lazy"></div><h3>Bungalov 1</h3><p>3+kk · 65,3 m² · na klíč <span class="cislo">2 652 500 Kč</span></p></a>
+        <a class="karta" href="domy/bungalov-7-4-kk/"><div class="karta-foto"><img src="img/dum-bungalov-7.webp" alt="Bungalov 7" loading="lazy"></div><h3>Bungalov 7</h3><p>4+kk · 93,9 m² · na klíč <span class="cislo">3 253 500 Kč</span></p></a>
+        <a class="karta" href="domy/dum-s-podkrovim-e-5-kk/"><div class="karta-foto"><img src="img/dum-dum-s-podkrovim-e.webp" alt="Dům s podkrovím E" loading="lazy"></div><h3>Dům s podkrovím E</h3><p>5+kk · 66,7 m² · na klíč <span class="cislo">4 466 400 Kč</span></p></a>
+        <a class="karta" href="domy/dum-mezonetovy-r/"><div class="karta-foto"><img src="img/dum-dum-mezonetov-r.webp" alt="Dům mezonetový R+" loading="lazy"><span class="znacka-nove">Novinka</span></div><h3>Dům mezonetový R+</h3><p>5+kk · 87,2 m² · na klíč <span class="cislo">5 022 200 Kč</span></p></a>
       </div>
       <p class="pozn pozn--stred">Plochy jsou zastavěné plochy domu. Ceny bez DPH, bez základové desky.</p>
+      <div class="dalsi-wrap"><a class="btn btn--obrys" href="katalog-domu/">Celý katalog: 71 domů</a></div>
+      <div class="dalsi-wrap"><a class="btn btn--obrys" href="katalog-domu/">Celý katalog: 71 domů</a></div>
+      <div class="dalsi-wrap"><a class="btn btn--obrys" href="katalog-domu/">Celý katalog: 71 domů</a></div>
+      <div class="dalsi-wrap"><a class="btn btn--obrys" href="katalog-domu/">Celý katalog: 71 domů</a></div>
+      <div class="dalsi-wrap"><a class="btn btn--obrys" href="katalog-domu/">Celý katalog: 71 domů</a></div>
+      <div class="dalsi-wrap"><a class="btn btn--obrys" href="katalog-domu/">Celý katalog: 71 domů</a></div>
     </div>
   </section>
 
@@ -152,7 +157,7 @@
       <h2 id="tech-h">Two by Four.<br><em>Dřevo na stavbě.</em></h2>
       <p>Konstrukce vzniká přímo na stavbě z jednotlivých dřevěných prvků, podobně jako u zděné stavby. Nepotřebujeme výrobní závod a nic nás nenutí stavět pořád stejné domy.</p>
       <p>Hlavním prvkem je hranol KVH stejné tloušťky v několika šířkách a délkách. Obvodová stěna: konstrukce z hranolů KVH 40/140 s minerální izolací 140 mm, deska OSB a fasádní zateplovací systém.</p>
-      <a class="odkaz" href="#kontakt">Zeptat se na technologii</a>
+      <a class="odkaz" href="technologie/">Více o technologii</a>
     </div>
   </section>
 
@@ -169,7 +174,7 @@
         <li>Cenový návrh stavby</li>
         <li>Dokumentace pro povolení stavby</li>
       </ul>
-      <a class="btn btn--svetle" href="#kontakt">Chci projekt zdarma</a>
+      <a class="btn btn--svetle" href="projekt-katalogoveho-domu-zdarma/">Chci projekt zdarma</a>
     </div>
   </section>
 
@@ -191,6 +196,32 @@
     </div>
   </section>
 
+
+  <!-- GEN:sekce -->
+  <section class="sekce realizace-uvod" aria-labelledby="real-h">
+    <div class="wrap">
+      <div class="hlava">
+        <h2 id="real-h">Postavili jsme<br><em>508 staveb</em>.</h2>
+        <p>Podívejte se na domy, které už stojí, a najděte stavbu ve svém okolí. Právě stavíme dalších 18 domů.</p>
+      </div>
+      <div class="mrizka-real"><a class="kr" href="portfolio/atypicky-dum-brnky-2026/" data-skup="Atypické a rodinné domy" data-rok="2026" data-hledat="atypický dům – brnky – 2026"><div class="kr-foto"><img src="https://www.dumrazdva.cz/content/uploads/a-brnky-9-570x340.jpg" alt="Atypický dům – Brnky – 2026" loading="lazy" decoding="async"></div><h3>Atypický dům – Brnky – 2026</h3><p>Dispozice domu je 4+kk na zastavěné ploše 59,8 m².</p></a><a class="kr" href="portfolio/bungalov-1-ludslavice-2026/" data-skup="Bungalovy" data-rok="2026" data-hledat="bungalov 1+ – ludslavice – 2026"><div class="kr-foto"><img src="https://www.dumrazdva.cz/content/uploads/ludslavice-8-570x340.jpg" alt="Bungalov 1+ – Ludslavice – 2026" loading="lazy" decoding="async"></div><h3>Bungalov 1+ – Ludslavice – 2026</h3><p>Dispozice domu je 3+kk na zastavěné ploše 84,1 m².</p></a><a class="kr" href="portfolio/bungalov-5-vejprty-2026/" data-skup="Bungalovy" data-rok="2026" data-hledat="bungalov 5 – vejprty – 2026"><div class="kr-foto"><img src="https://www.dumrazdva.cz/content/uploads/vejprty-15-570x340.jpg" alt="Bungalov 5 – Vejprty – 2026" loading="lazy" decoding="async"></div><h3>Bungalov 5 – Vejprty – 2026</h3><p>Dispozice domu je 5+kk na zastavěné ploše 106,7 m².</p></a><a class="kr" href="portfolio/dum-s-podkrovim-d-zdarek-u-sychrova-2026/" data-skup="S podkrovím" data-rok="2026" data-hledat="dům s podkrovím d+ – žďárek u sychrova – 2026"><div class="kr-foto"><img src="https://www.dumrazdva.cz/content/uploads/zdarek-18-570x340.jpg" alt="Dům s podkrovím D+ – Žďárek u Sychrova – 2026" loading="lazy" decoding="async"></div><h3>Dům s podkrovím D+ – Žďárek u Sychrova – 2026</h3><p>Dispozice domu je 5+kk na zastavěné ploše 114,7 m².</p></a><a class="kr" href="portfolio/bungalov-1-stribro-2026/" data-skup="Bungalovy" data-rok="2026" data-hledat="bungalov 1 – stříbro – 2026"><div class="kr-foto"><img src="https://www.dumrazdva.cz/content/uploads/stribro-10-570x340.jpg" alt="Bungalov 1 – Stříbro – 2026" loading="lazy" decoding="async"></div><h3>Bungalov 1 – Stříbro – 2026</h3><p>Dispozice domu je 3+kk na zastavěné ploše 65,3 m².</p></a><a class="kr" href="portfolio/bungalov-11-benesov-2026/" data-skup="Bungalovy" data-rok="2026" data-hledat="bungalov 11 – benešov – 2026"><div class="kr-foto"><img src="https://www.dumrazdva.cz/content/uploads/benesov-7-570x340.jpg" alt="Bungalov 11 – Benešov – 2026" loading="lazy" decoding="async"></div><h3>Bungalov 11 – Benešov – 2026</h3><p>Dispozice domu je 4+kk na zastavěné ploše 117,4 m².</p></a><a class="kr" href="portfolio/bungalov-8-hostin-u-vojkovic-2026/" data-skup="Bungalovy" data-rok="2026" data-hledat="bungalov 8 – hostín u vojkovic – 2026"><div class="kr-foto"><img src="https://www.dumrazdva.cz/content/uploads/hostin-11-570x340.jpg" alt="Bungalov 8 – Hostín u Vojkovic – 2026" loading="lazy" decoding="async"></div><h3>Bungalov 8 – Hostín u Vojkovic – 2026</h3><p>Dispozice domu je 5+kk na zastavěné ploše 97,6 m².</p></a><a class="kr" href="portfolio/bungalov-1-krasny-les-2026/" data-skup="Bungalovy" data-rok="2026" data-hledat="bungalov 1++ – krásný les – 2026"><div class="kr-foto"><img src="https://www.dumrazdva.cz/content/uploads/krasny-les-12-570x340.jpg" alt="Bungalov 1++ – Krásný Les – 2026" loading="lazy" decoding="async"></div><h3>Bungalov 1++ – Krásný Les – 2026</h3><p>Dispozice domu je 3+kk na zastavěné ploše 87,8 m².</p></a></div>
+      <div class="dalsi-wrap"><a class="btn btn--obrys" href="portfolio-dle-kategorii/postaveno/">Všechny realizace</a><a class="odkaz" href="portfolio-dle-kategorii/prave-stavime/">Právě stavíme</a></div>
+    </div>
+  </section>
+  <section class="sekce sekce--tmava oceneni-uvod" aria-labelledby="oc-h">
+    <div class="wrap">
+      <div class="hlava"><h2 id="oc-h">Ocenění a <em>certifikáty</em>.</h2><p>V 13. ročníku soutěžní přehlídky TOP DOMY 2015 časopisu DŮM A ZAHRADA v kategorii domů s podlahovou plochou do 130m2 zvítězila naše společnost Důmrazdva ve veřejném hlasování s katalogovým domem Bungalov 6 a jeho realizací v Záhorčicích.</p></div>
+      <div class="oceneni-pas"><a href="portfolio/certifikat-2020/"><img src="https://www.dumrazdva.cz/content/uploads/tilt-cs_2020_cert-340x340.jpg" alt="" loading="lazy"><span>Certifikát 2020</span></a><a href="portfolio/certifikat-2019/"><img src="https://www.dumrazdva.cz/content/uploads/tilt1-cs_2019_cert-340x340.jpg" alt="" loading="lazy"><span>Certifikát 2019</span></a><a href="portfolio/czech-stability-award/"><img src="https://www.dumrazdva.cz/content/uploads/csa-titl-1-340x340.jpg" alt="" loading="lazy"><span>Czech Stability Award</span></a><a href="portfolio/vitez-ankety-top-domy-2017/"><img src="https://www.dumrazdva.cz/content/uploads/top-2016-vypis-hl.jpg" alt="" loading="lazy"><span>Vítěz ankety TOP DOMY 2017</span></a><a href="portfolio/oceneni-top-domy-2015/"><img src="https://www.dumrazdva.cz/content/uploads/oceneni_vypis_top2015.jpg" alt="" loading="lazy"><span>Ocenění TOP DOMY 2015</span></a><a href="portfolio/oceneni-drevena-stavba-roku-2014/"><img src="https://www.dumrazdva.cz/content/uploads/oceneni_vypis_topDs2014.jpg" alt="" loading="lazy"><span>Ocenění DŘEVĚNÁ STAVBA ROKU – 2014</span></a><a href="portfolio/oceneni-drevena-stavba-roku-2013/"><img src="https://www.dumrazdva.cz/content/uploads/oceneni_2013-570x340.jpg" alt="" loading="lazy"><span>Ocenění DŘEVĚNÁ STAVBA ROKU 2013</span></a><a href="portfolio/jsme-proverena-spolecnost/"><img src="https://www.dumrazdva.cz/content/uploads/oceneni_vypis_proverena.jpg" alt="" loading="lazy"><span>Jsme PROVĚŘENÁ SPOLEČNOST</span></a><a href="portfolio/oceneni-oblibena-firma-magazinu-drevo-stavby/"><img src="https://www.dumrazdva.cz/content/uploads/oceneni_vypis_oblibena.jpg" alt="" loading="lazy"><span>Ocenění OBLÍBENÁ FIRMA – magazínu Dřevo &amp; stavby</span></a><a href="portfolio/overeny-dodavatel-modernich-drevostaveb/"><img src="https://www.dumrazdva.cz/content/uploads/logo_overeny-uprava-400x340.png" alt="" loading="lazy"><span>Ověřený dodavatel moderních dřevostaveb</span></a></div>
+    </div>
+  </section>
+  <section class="sekce" aria-labelledby="blog-h">
+    <div class="wrap">
+      <div class="hlava hlava--mala"><h2 id="blog-h">Z <em>blogu</em>.</h2><a class="odkaz" href="blog/">Všechny články</a></div>
+      <div class="mrizka-blog mrizka-blog--3"><a class="kb" href="novostavba-na-klic-nebo-novostavba-na-prodej-rozhoduje-vic-nez-jen-cena/"><div class="kb-foto"><img src="https://www.dumrazdva.cz/content/uploads/10-na-prodej-nebo-na-klic-570x340.jpg" alt="" loading="lazy" decoding="async"></div><p class="kb-mesic">listopad 2026</p><h3>Novostavba na klíč, nebo novostavba na prodej? Rozhoduje víc než jen cena</h3><p>Hledáte nové bydlení a váháte mezi dvěma možnostmi: koupit hotovou novostavbu od realitky, nebo koupit pozemek a nechat si postavit dům na klíč? Na první pohled je to skoro totéž – v obou případech získáte nový dům. …</p></a><a class="kb" href="hlodavci-v-zime-jak-chranit-dum-pred-nezadoucimi-navstevniky/"><div class="kb-foto"><img src="https://www.dumrazdva.cz/content/uploads/12-mysi-2-570x340.jpg" alt="" loading="lazy" decoding="async"></div><p class="kb-mesic">říjen 2026</p><h3>Hlodavci v zimě: Jak chránit dům před nežádoucími návštěvníky?</h3><p>Podzim je období, kdy se hlodavci začínají stahovat do tepla. Domy je lákají bez ohledu na typ konstrukce nebo stáří. Před zimou proto stojí za to zkontrolovat místa, která by jim mohla nabídnout úkryt nebo cestu …</p></a><a class="kb" href="novostavba-na-klic-do-3-milionu-bez-dph-ano-je-to-mozne/"><div class="kb-foto"><img src="https://www.dumrazdva.cz/content/uploads/B-1-VIZUALIZACE-WEB-570x340.jpg" alt="" loading="lazy" decoding="async"></div><p class="kb-mesic">září 2026</p><h3>Novostavba na klíč do 3 milionů bez DPH? Ano, je to možné</h3><p>Chcete postavit rodinný dům hned připravený k nastěhování, ale máte omezený rozpočet? Vyberte si z nabídky menších nízkoenergetických dřevostaveb. Po předání nevyžadují žádnou další investici, na rozdíl třeba od …</p></a></div>
+    </div>
+  </section>
+  <!-- /GEN:sekce -->
+
   <!-- KONTAKT -->
   <section class="kontakt" id="kontakt" aria-labelledby="kontakt-h">
     <div class="wrap kontakt-mrizka">
@@ -207,13 +238,28 @@
   </section>
 </main>
 
-<footer class="pata">
-  <div class="wrap pata-mrizka">
-    <span class="znacka"><span class="znacka-dum" aria-hidden="true"></span>dumrazdva</span>
-    <p>DUMRAZDVA s.r.o. · Přemyšlenská 326, 250 66 Zdiby · IČO 25781766</p>
-    <p class="pata-pozn">Vizualizace fází stavby: dům Oldřichov v Hájích. Fotografie a vizualizace domů: dumrazdva.cz.</p>
+<footer class="pata pata--velka">
+  <div class="wrap">
+    <div class="pata-vrch">
+      <div class="pata-kontakt">
+        <a class="znacka" href="./"><span class="znacka-dum" aria-hidden="true"></span>dumrazdva</a>
+        <p>DUMRAZDVA s.r.o.<br>Přemyšlenská 326, 250 66 Zdiby</p>
+        <p><a href="tel:+420727983595">+420 727 983 595</a><br><a href="mailto:info@dumrazdva.cz">info@dumrazdva.cz</a></p>
+        <p class="pata-site"><a href="https://www.facebook.com/Dumrazdva" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/dumrazdva.cz/?hl=cs" target="_blank" rel="noopener">Instagram</a><a href="https://cz.pinterest.com/dumrazdva/" target="_blank" rel="noopener">Pinterest</a></p>
+      </div>
+      <div class="pata-sloupce"><div><h2>Nabídka domů</h2><a href="katalog-domu/">Katalog domů</a><a href="standardy-provedeni/">Standardy</a><a href="nadstandardy/">Nadstandardy</a><a href="varianty-dokonceni-stavby/">Varianty dokončení stavby</a><a href="projekt-katalogoveho-domu-zdarma/">Projekt domu zdarma</a><a href="reference/">Kvalita</a><a href="financovani/">Financování</a><a href="doprava-na-stavbu/">Doprava na stavbu</a></div><div><h2>Realizace</h2><a href="portfolio-dle-kategorii/postaveno/">Postaveno</a><a href="portfolio-dle-kategorii/prave-stavime/">Právě stavíme</a><a href="vzorovy-dum/">Vzorový dům</a><a href="novy-vzorovy-dum/">Nový vzorový dům</a><a href="portfolio-dle-kategorii/oceneni/">Ocenění</a></div><div><h2>O nás</h2><a href="lide-kdo-jsme/">Kdo jsme</a><a href="jak-to-u-nas-chodi/">Jak to u nás chodí</a><a href="napsali-o-nas/">Napsali o nás</a><a href="portfolio-dle-kategorii/oceneni/">Ocenění</a><a href="spolupracujici-firmy/">Spolupracující firmy</a></div><div><h2>O dřevostavbách</h2><a href="proc-drevostavba/">Proč dřevostavba</a><a href="technologie/">Technologie</a><a href="historie/">Historie</a><a href="blog/">Blog</a></div><div><h2>Další</h2><a href="blog/">Blog</a><a href="kontakt/">Kontakt</a><a href="doprava-na-stavbu/">Doprava na stavbu</a></div></div>
+    </div>
+    <div class="pata-spod"><p>DUMRAZDVA s.r.o. · IČO 25781766</p><p class="pata-pozn">Texty, ceny, fotografie a vizualizace: dumrazdva.cz. Fáze stavby na úvodní stránce jsou vizualizace.</p></div>
   </div>
 </footer>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Fotografie">
+  <button type="button" class="lb-zavrit" aria-label="Zavřít">×</button>
+  <button type="button" class="lb-pred" aria-label="Předchozí">‹</button>
+  <img alt="">
+  <button type="button" class="lb-dalsi" aria-label="Další">›</button>
+  <p class="lb-pocet"></p>
+</div>
+<script src="web.js" defer></script>
 <div class="toast" id="toast" role="status"></div>
 <script src="app.js" defer></script>
 </body>
