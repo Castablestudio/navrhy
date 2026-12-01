@@ -527,3 +527,5 @@ input[type="range"] { width: 100%; accent-color: var(--wood-2); }
 .vlastnosti dd p { margin: 0 0 6px; }
 .vlastnosti dd strong { font-weight: 500; }
 .dum-panel > .filtr-stitek { margin: 0 0 10px; display: block; }
+/* otevřené menu: hlavička bez rozostření pozadí, jinak by fixní menu bylo uvězněné v hlavičce a překryté stránkou */
+.menu-on .top { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }

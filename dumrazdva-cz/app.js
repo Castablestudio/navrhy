@@ -26,20 +26,23 @@
   if (por && posuv) posuv.addEventListener('input', () => por.style.setProperty('--x', posuv.value + '%'));
 
   // ── stavba při posouvání ──
+  // Při posouvání se kreslí snímky 1280 px (prolínání sousedních). Na počítači se po zastavení (a hned na úvodu)
+  // načte a nakreslí stejný snímek v plném rozlišení 1920 px (snimky/hd/), takže stojící obraz je ostrý.
   const sekce = $('#stavba'), platno = $('#platno'), ctx = platno.getContext('2d'), plakat = $('#plakat'), uvod = $('#uvod');
   const fazeEl = $$('#faze li'), titulky = $$('.titulek');
   const mobil = matchMedia('(max-width: 760px)').matches;
   const MEZE = [0, 0.16, 0.36, 0.58, 0.8]; // začátky fází v posunu 0..1 (pozemek, deska, konstrukce, hrubá stavba, hotovo)
-  let snimky = [], n = 0, hotovych = 0, posledni = -1, aktivni = -1;
-  window.__stavba = { pripraveno: false, snimek: -1, faze: -1, nacteno: 0, celkem: 0 };
+  let snimky = [], hd = [], n = 0, hotovych = 0, posledni = '', aktivni = -1, klid = true, tk = 0;
+  window.__stavba = { pripraveno: false, snimek: -1, faze: -1, nacteno: 0, celkem: 0, hd: false };
+  const nacten = (img) => img && img.complete && img.naturalWidth > 0;
 
   function velikost() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     platno.width = Math.round(platno.clientWidth * dpr); platno.height = Math.round(platno.clientHeight * dpr);
-    posledni = -1; kresli();
+    posledni = ''; kresli();
   }
   function nejblizsi(i) { // nejbližší už načtený snímek (při pomalém připojení)
-    for (let d = 0; d < n; d++) { if (snimky[i - d]?.complete && snimky[i - d].naturalWidth) return snimky[i - d]; if (snimky[i + d]?.complete && snimky[i + d].naturalWidth) return snimky[i + d]; }
+    for (let d = 0; d < n; d++) { if (nacten(snimky[i - d])) return snimky[i - d]; if (nacten(snimky[i + d])) return snimky[i + d]; }
     return null;
   }
   function postup() {
@@ -52,17 +55,25 @@
     const w = img.naturalWidth * s, h = img.naturalHeight * s;
     return [(W - w) / 2, W / H >= 1 ? (H - h) * 0.45 : (H - h) * 0.52, w, h];
   }
+  function nactiHD(i) {
+    if (mobil || !n || hd[i]) return;
+    const img = new Image(); img.decoding = 'async';
+    img.onload = () => { if (klid && Math.round(postup() * (n - 1)) === i) { posledni = ''; kresli(); } };
+    img.src = 'snimky/hd/' + String(i).padStart(4, '0') + '.webp'; hd[i] = img;
+  }
   function kresli() {
     if (!n) return;
     const p = postup();
-    const fp = p * (n - 1), i0 = Math.floor(fp), i1 = Math.min(n - 1, i0 + 1), a = fp - i0;
-    const klic = Math.round(fp * 40);
-    const img0 = nejblizsi(i0), img1 = snimky[i1]?.complete && snimky[i1].naturalWidth ? snimky[i1] : null;
+    const fp = p * (n - 1), i0 = Math.floor(fp), i1 = Math.min(n - 1, i0 + 1), a = fp - i0, ir = Math.round(fp);
+    const ostry = klid && nacten(hd[ir]) ? hd[ir] : null;
+    const klic = ostry ? 'h' + ir : String(Math.round(fp * 40));
+    const img0 = ostry || nejblizsi(i0), img1 = !ostry && nacten(snimky[i1]) ? snimky[i1] : null;
     if (img0 && klic !== posledni) {
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
       ctx.globalAlpha = 1; ctx.fillStyle = '#151714'; ctx.fillRect(0, 0, platno.width, platno.height);
       ctx.drawImage(img0, ...rozmer(img0));
       if (img1 && img1 !== img0 && a > 0.02) { ctx.globalAlpha = a; ctx.drawImage(img1, ...rozmer(img1)); ctx.globalAlpha = 1; } // prolnutí sousedních snímků
-      posledni = klic; window.__stavba.snimek = Math.round(fp);
+      posledni = klic; window.__stavba.snimek = ostry ? ir : Math.round(fp); window.__stavba.hd = !!ostry;
       if (!plakat.classList.contains('pryc')) { plakat.classList.add('pryc'); window.__stavba.pripraveno = true; }
     }
     let f = 0; MEZE.forEach((m, k) => { if (p >= m) f = k; });
@@ -76,13 +87,18 @@
     uvod.style.opacity = u; uvod.style.transform = `translateY(${(1 - u) * -30}px)`; uvod.style.pointerEvents = u < 0.2 ? 'none' : '';
   }
   let ceka = false;
-  addEventListener('scroll', () => { if (!ceka) { ceka = true; requestAnimationFrame(() => { ceka = false; kresli(); }); } }, { passive: true });
+  addEventListener('scroll', () => {
+    klid = false; clearTimeout(tk);
+    tk = setTimeout(() => { klid = true; const i = Math.round(postup() * (n - 1)); nactiHD(i); nactiHD(Math.min(n - 1, i + 1)); nactiHD(Math.max(0, i - 1)); posledni = ''; kresli(); }, 140);
+    if (!ceka) { ceka = true; requestAnimationFrame(() => { ceka = false; kresli(); }); }
+  }, { passive: true });
   addEventListener('resize', velikost);
 
   fetch('snimky/snimky.json').then((r) => r.json()).then((d) => {
     const slozka = mobil ? 'snimky/m/' : 'snimky/d/';
     n = d.pocet; window.__stavba.celkem = n;
-    snimky = new Array(n);
+    snimky = new Array(n); hd = new Array(n);
+    nactiHD(Math.round(postup() * (n - 1))); // úvod hned ostře
     // pořadí načítání: každý 8., pak 4., 2., zbytek (dům se dá posouvat hned, jen hrubší)
     const poradi = []; const videno = new Set();
     for (const krok of [8, 4, 2, 1]) for (let i = 0; i < n; i += krok) if (!videno.has(i)) { videno.add(i); poradi.push(i); }
@@ -91,7 +107,7 @@
     const dalsi = () => {
       if (k >= poradi.length) return;
       const i = poradi[k++]; const img = new Image(); img.decoding = 'async';
-      img.onload = img.onerror = () => { hotovych++; window.__stavba.nacteno = hotovych; if (Math.abs(i - postup() * (n - 1)) < 10) { posledni = -1; kresli(); } dalsi(); };
+      img.onload = img.onerror = () => { hotovych++; window.__stavba.nacteno = hotovych; if (Math.abs(i - postup() * (n - 1)) < 10) { posledni = ''; kresli(); } dalsi(); };
       img.src = slozka + String(i).padStart(4, '0') + '.webp';
       snimky[i] = img;
     };

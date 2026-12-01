@@ -1,1 +1,1 @@
-{"pocet": 91, "sirka_d": 1280, "sirka_m": 1024, "zdroj": "klice/stavba.mp4, ka\u017ed\u00fd 4. sn\u00edmek (FLUX 3 Video, 15 s, 24 fps)"}
+{"pocet": 91, "sirka_d": 1280, "sirka_m": 1152, "sirka_hd": 1920, "zdroj": "puvodni video FLUX 3 Video (job 6286ecd0, 1920x1088, 34 Mb/s), každý 4. snímek, ořez na 1920x1080; d = 1280 px, m = 1152 px pro posouvání, hd = 1920 px pro klidový stav na počítači"}
