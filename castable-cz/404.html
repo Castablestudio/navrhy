@@ -71,6 +71,8 @@ main > section.section:not([data-moment]) > .wrap { height: auto; }
 main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
 @media (min-width: 640px) and (max-width: 1023px) { .grid.split .rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); } .grid.split .rows > li { align-content: start; padding-top: var(--s-4); border-bottom: 0; border-top: 1px solid var(--line); } }
 .nw { white-space: nowrap; }
+.obory__dalsi { margin-top: var(--s-6); color: var(--muted); }
+.card--row .card__link { margin-top: var(--s-2); }
 
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -120,7 +122,7 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Získejte náhled svého webu</h2>
-        <p>Náhled je zdarma, zálohu nechceme. Platíte, až web běží.</p>
+        <p>Stačí název firmy a adresa webu, nebo obor a město.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="/#nahled">Získat náhled webu<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>

@@ -5,14 +5,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Web pro autoškolu s kalendářem jízd | Castable</title>
-<meta name="description" content="Web pro autoškolu, ze kterého žák pozná ceník, kurzy a jak se přihlásit. K tomu kalendář jízd s připomínkou den předem.">
+<meta name="description" content="Web pro autoškolu, ze kterého žák pozná ceník, kurzy i postup, jak se přihlásit. K tomu kalendář jízd s připomínkou den předem.">
 <link rel="canonical" href="https://castable.cz/web-pro-autoskolu/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:site_name" content="Castable">
 <meta property="og:url" content="https://castable.cz/web-pro-autoskolu/">
 <meta property="og:title" content="Web pro autoškolu s kalendářem jízd | Castable">
-<meta property="og:description" content="Web pro autoškolu, ze kterého žák pozná ceník, kurzy a jak se přihlásit. K tomu kalendář jízd s připomínkou den předem.">
+<meta property="og:description" content="Web pro autoškolu, ze kterého žák pozná ceník, kurzy i postup, jak se přihlásit. K tomu kalendář jízd s připomínkou den předem.">
 <meta property="og:image" content="https://castable.cz/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -71,11 +71,13 @@ main > section.section:not([data-moment]) > .wrap { height: auto; }
 main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
 @media (min-width: 640px) and (max-width: 1023px) { .grid.split .rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); } .grid.split .rows > li { align-content: start; padding-top: var(--s-4); border-bottom: 0; border-top: 1px solid var(--line); } }
 .nw { white-space: nowrap; }
+.obory__dalsi { margin-top: var(--s-6); color: var(--muted); }
+.card--row .card__link { margin-top: var(--s-2); }
 
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Castable", "url": "https://castable.cz/", "description": "Weby na míru pro české firmy: náhled celého webu zdarma, platba až po spuštění.", "telephone": "+420730809234", "email": "josef@castable.cz", "areaServed": {"@type": "Country", "name": "Česko"}, "founder": {"@type": "Person", "name": "Josef Havel"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Půjde se přes web přihlásit do autoškoly?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Žádost o přijetí k výuce se podává písemně na tiskopisu s posudkem lékaře (vyhláška 167/2002 Sb.). Web proto nabídne tiskopis ke stažení a postup ve třech krocích."}}, {"@type": "Question", "name": "Musí si žáci něco instalovat?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Kalendář jízd se otevře v prohlížeči telefonu jako běžná stránka."}}, {"@type": "Question", "name": "Kde budou uložené jízdy?", "acceptedAnswer": {"@type": "Answer", "text": "Ve vašem účtu Google, v tabulce, ke které máte přístup jen vy."}}, {"@type": "Question", "name": "Kolik stojí web pro autoškolu?", "acceptedAnswer": {"@type": "Answer", "text": "Podle toho, co má web umět a jestli chcete kalendář jízd. Cenu vám řekneme hned, jak se zeptáte."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Půjde se přes web přihlásit do autoškoly?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Žádost se podává písemně, web nabídne tiskopis ke stažení a postup."}}, {"@type": "Question", "name": "Musí si žáci něco instalovat?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Kalendář jízd se otevře v prohlížeči telefonu jako běžná stránka."}}, {"@type": "Question", "name": "Kde budou uložené jízdy?", "acceptedAnswer": {"@type": "Answer", "text": "Ve vašem účtu Google, v tabulce, ke které máte přístup jen vy."}}, {"@type": "Question", "name": "Kolik stojí web pro autoškolu?", "acceptedAnswer": {"@type": "Answer", "text": "Podle toho, co má web umět a jestli chcete kalendář jízd. Cenu vám řekneme hned, jak se zeptáte."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Castable", "item": "https://castable.cz/"}, {"@type": "ListItem", "position": 2, "name": "Weby a kalendář jízd pro autoškoly", "item": "https://castable.cz/web-pro-autoskolu/"}]}</script>
 </head>
 <body>
@@ -113,9 +115,9 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Připomínka jízdy den předem v 18:00</p>
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Náhled celého webu zdarma do 2 pracovních dnů</p>
         <h1 id="hero-h">Weby a kalendář jízd pro autoškoly</h1>
-        <p class="hero__lead">Žáci na webu najdou kurzy a jak se přihlásit. Jízdy si zapíšou sami a instruktor je hned vidí. Náhled webu je zdarma.</p>
+        <p class="hero__lead">Žáci na webu najdou kurzy i postup, jak se přihlásit. Jízdy si zapíšou sami a instruktor je hned vidí.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#nahled">Získat náhled webu<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://navrhy.castable.cz/ukazka-jizdy/" rel="noopener">Vyzkoušet kalendář jízd</a></div>
       </div>
       <div class="hero__media span-6 start-7">
@@ -135,12 +137,12 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
           <h2 id="kalendar-h">Kalendář jízd. <span class="muted">Žák si jízdu zapíše sám, instruktor ji hned vidí.</span></h2>
           <ul class="rows">
             <li><span class="rows__name">Volné časy na jeden pohled</span><p>Žák jízdu zapíše, přesune nebo zruší v telefonu.</p></li>
-            <li><span class="rows__name">Den, týden a žáci</span><p>Instruktor vidí, koho kdy veze a kolik jízd mu zbývá.</p></li>
+            <li><span class="rows__name">Den, týden a žáci</span><p>Instruktor vidí, s kým má kdy jízdu a kolik jízd kterému žákovi zbývá.</p></li>
             <li><span class="rows__name">Připomínka den předem</span><p>V 18:00 přijde žákovi zpráva, kdy a kde jízda začíná.</p></li>
           </ul>
           <p><a class="link" href="https://navrhy.castable.cz/ukazka-jizdy/" rel="noopener">Vyzkoušet kalendář jízd</a></p>
         </div>
-        <figure class="obraz split-obraz span-6 start-7"><img src="../img/kalendar.webp" srcset="../img/kalendar-m.webp 628w, ../img/kalendar.webp 1256w" sizes="(max-width: 639px) 100vw, 628px" width="1256" height="1120" alt="Kalendář jízd v telefonu žáka: zapsaná jízda a volné časy" loading="lazy" decoding="async"></figure>
+        <figure class="obraz split-obraz span-6 start-7"><img src="../img/kalendar.webp" srcset="../img/kalendar-m.webp 628w, ../img/kalendar.webp 1256w" sizes="(max-width: 639px) 100vw, 628px" width="1256" height="1120" alt="Připomínky jízd, které odejdou žákům den předem v 18:00" loading="lazy" decoding="async"></figure>
       </div>
     </div>
   </section>
@@ -162,7 +164,7 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
       <div class="grid grid--top">
         <div class="section-head span-5"><h2 id="otazky-oboru-h">Otázky k webu pro autoškolu</h2></div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Půjde se přes web přihlásit do autoškoly?</h3><p>Ne. Žádost o přijetí k výuce se podává písemně na tiskopisu s posudkem lékaře (vyhláška 167/2002 Sb.). Web proto nabídne tiskopis ke stažení a postup ve třech krocích.</p></div>
+          <div class="faq__item"><h3>Půjde se přes web přihlásit do autoškoly?</h3><p>Ne. Žádost se podává písemně, web nabídne tiskopis ke stažení a postup.</p></div>
           <div class="faq__item"><h3>Musí si žáci něco instalovat?</h3><p>Ne. Kalendář jízd se otevře v prohlížeči telefonu jako běžná stránka.</p></div>
           <div class="faq__item"><h3>Kde budou uložené jízdy?</h3><p>Ve vašem účtu Google, v tabulce, ke které máte přístup jen vy.</p></div>
           <div class="faq__item"><h3>Kolik stojí web pro autoškolu?</h3><p>Podle toho, co má web umět a jestli chcete kalendář jízd. Cenu vám řekneme hned, jak se zeptáte.</p></div>
@@ -172,13 +174,13 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
   </section>
   <section class="section section--contact" id="nahled" aria-labelledby="nahled-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="nahled-h">Náhled vašeho webu. <span class="muted">Odpovíme do jednoho pracovního dne.</span></h2></div>
+      <div class="section-head"><h2 id="nahled-h">Náhled vašeho webu. <span class="muted">Zdarma a bez zálohy. Platíte, až web běží.</span></h2></div>
       <div class="grid grid--top split">
         <form class="form span-6" action="mailto:josef@castable.cz?subject=Náhled webu: Weby a kalendář jízd pro autoškoly" method="post" enctype="text/plain" data-endpoint="" data-konverze="formular" novalidate>
           <div class="field"><label for="f-firma">Název firmy</label>
             <input id="f-firma" name="Firma" type="text" autocomplete="organization" required aria-describedby="f-firma-err">
             <p class="field__error" id="f-firma-err" hidden>Napište název firmy, pro kterou web chcete.</p></div>
-          <div class="field"><label for="f-web">Adresa dnešního webu (když ho máte)</label>
+          <div class="field"><label for="f-web">Adresa současného webu, nebo obor a město</label>
             <input id="f-web" name="Web" type="text" inputmode="url" autocomplete="url" aria-describedby="f-web-err">
             <p class="field__error" id="f-web-err" hidden>Napište adresu webu, třeba vasefirma.cz.</p></div>
           <div class="field"><label for="f-mail">E-mail</label>
@@ -194,7 +196,8 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
         <div class="kontakt span-6 start-7">
           <div class="kontakt__radek"><span class="t-label muted">Telefon a SMS</span><a href="tel:+420730809234" data-konverze="telefon">730 809 234</a></div>
           <div class="kontakt__radek"><span class="t-label muted">E-mail</span><a href="mailto:josef@castable.cz" data-konverze="email">josef@castable.cz</a></div>
-          <p>Weby staví Josef Havel. Na telefonu i na <span class="nw">e-mailu</span> odpovídá on, ne asistentka.</p>
+          <p>Weby staví Josef Havel. Telefon zvedá a na <span class="nw">e-maily</span> odpovídá on sám.</p>
+          <p><a class="link" href="https://www.spale.cz/" rel="noopener">Hotový web v provozu: spale.cz</a></p>
           <figure class="obraz" style="aspect-ratio: 580 / 410"><img src="../img/vizitka.webp" srcset="../img/vizitka-m.webp 580w, ../img/vizitka.webp 1160w" sizes="(max-width: 639px) 100vw, 580px" width="1160" height="820" alt="Vizitky Castable: černá s nápisem Castable a bílá se jménem Josef Havel" loading="lazy" decoding="async"></figure>
         </div>
       </div>
@@ -207,7 +210,7 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Získejte náhled svého webu</h2>
-        <p>Náhled je zdarma, zálohu nechceme. Platíte, až web běží.</p>
+        <p>Stačí název firmy a adresa webu, nebo obor a město.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#nahled">Získat náhled webu<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>

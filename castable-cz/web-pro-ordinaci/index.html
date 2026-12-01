@@ -71,6 +71,8 @@ main > section.section:not([data-moment]) > .wrap { height: auto; }
 main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
 @media (min-width: 640px) and (max-width: 1023px) { .grid.split .rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); } .grid.split .rows > li { align-content: start; padding-top: var(--s-4); border-bottom: 0; border-top: 1px solid var(--line); } }
 .nw { white-space: nowrap; }
+.obory__dalsi { margin-top: var(--s-6); color: var(--muted); }
+.card--row .card__link { margin-top: var(--s-2); }
 
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -113,13 +115,13 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Náhled webu do 2 pracovních dnů</p>
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Náhled celého webu zdarma do 2 pracovních dnů</p>
         <h1 id="hero-h">Weby a objednávání pro ordinace</h1>
-        <p class="hero__lead">Pacient najde ordinační hodiny a objedná se na konkrétní čas. Vy termín potvrdíte jedním klepnutím. Náhled webu je zdarma.</p>
+        <p class="hero__lead">Pacient najde ordinační hodiny a objedná se na konkrétní čas. Vy termín potvrdíte jedním klepnutím.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#nahled">Získat náhled webu<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://objednavani.josef-42c.workers.dev/o/ukazka" rel="noopener">Vyzkoušet objednání</a></div>
       </div>
       <div class="hero__media span-6 start-7">
-        <img src="../img/hero-ord.webp" srcset="../img/hero-ord-m.webp 628w, ../img/hero-ord.webp 1256w" sizes="(max-width: 639px) 100vw, 628px" width="1256" height="1432" alt="Objednání v telefonu: výběr dne a vybraný čas ve 13:40" fetchpriority="high">
+        <img src="../img/hero-ord.webp" srcset="../img/hero-ord-m.webp 628w, ../img/hero-ord.webp 1256w" sizes="(max-width: 639px) 100vw, 628px" width="1256" height="1432" alt="Objednání v telefonu: vybraná kontrola ve čtvrtek ve 13:40" fetchpriority="high">
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Ukázka</span><span>MUDr. Jana Nováková</span></div>
           <div class="ly-float__title">Objednání zkusíte v telefonu</div>
@@ -135,12 +137,12 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
           <h2 id="objednani-h">Objednání na konkrétní čas. <span class="muted">Bez telefonování v ordinačních hodinách.</span></h2>
           <ul class="rows">
             <li><span class="rows__name">Druh návštěvy, den a čas</span><p>Délku návštěvy si nastavíte sami, třeba kontrola 20 minut.</p></li>
-            <li><span class="rows__name">Žádný dvojí termín</span><p>Vybraný čas se hned zablokuje, nikdo jiný ho nedostane.</p></li>
-            <li><span class="rows__name">Připomínka a zrušení</span><p>Den předem přijde pacientovi <span class="nw">e-mail</span>, termín zruší jedním klepnutím.</p></li>
+            <li><span class="rows__name">Jeden čas, jeden pacient</span><p>Vybraný čas se hned zablokuje, nikdo jiný ho nedostane.</p></li>
+            <li><span class="rows__name">Připomínka a zrušení</span><p>Den předem přijde pacientovi <span class="nw">e-mail</span> a v něm může termín jedním klepnutím zrušit.</p></li>
           </ul>
           <p><a class="link" href="https://objednavani.josef-42c.workers.dev/o/ukazka" rel="noopener">Vyzkoušet objednání</a></p>
         </div>
-        <figure class="obraz split-obraz span-6 start-7"><img src="../img/objednani.webp" srcset="../img/objednani-m.webp 628w, ../img/objednani.webp 1256w" sizes="(max-width: 639px) 100vw, 628px" width="1256" height="1120" alt="Objednání v telefonu: výběr druhu návštěvy a dne" loading="lazy" decoding="async"></figure>
+        <figure class="obraz split-obraz span-6 start-7"><img src="../img/objednani.webp" srcset="../img/objednani-m.webp 628w, ../img/objednani.webp 1256w" sizes="(max-width: 639px) 100vw, 628px" width="1256" height="1120" alt="Objednání v telefonu: vybraný čtvrtek ve 13:40 a formulář pro pacienta" loading="lazy" decoding="async"></figure>
       </div>
     </div>
   </section>
@@ -149,8 +151,8 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
     <div class="wrap">
       <div class="grid grid--top split">
         <div class="span-5 stack-6">
-          <h2 id="reference-h">Web chirurgie, který už běží. <span class="muted">MUDr. Zdeněk Špale, Votice, Sedlec-Prčice a Sedlčany.</span></h2>
-          <p>Telefony podle dne a <span class="nw">e-mail</span> jsou hned na první obrazovce. V telefonu mají pacienti dole WhatsApp, SMS a <span class="nw">e-mail</span> na jedno klepnutí.</p>
+          <h2 id="reference-h">Web chirurgie, který už běží. <span class="muted">MUDr. Zdeněk Špale, Votice, <span class="nw">Sedlec-Prčice</span> a Sedlčany.</span></h2>
+          <p>Telefon podle toho, kde se ten den ordinuje, a <span class="nw">e-mail</span> jsou hned na první obrazovce. V telefonu mají pacienti dole WhatsApp, SMS a <span class="nw">e-mail</span> na jedno klepnutí.</p>
           <p><a class="link" href="https://www.spale.cz/" rel="noopener">Prohlédnout spale.cz</a></p>
         </div>
         <figure class="obraz split-obraz span-6 start-7"><img src="../img/reference.webp" srcset="../img/reference-m.webp 628w, ../img/reference.webp 1256w" sizes="(max-width: 639px) 100vw, 628px" width="1256" height="1120" alt="Web spale.cz na počítači s ordinačními hodinami a v telefonu s aktualitami" loading="lazy" decoding="async"></figure>
@@ -172,13 +174,13 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
   </section>
   <section class="section section--contact" id="nahled" aria-labelledby="nahled-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="nahled-h">Náhled vašeho webu. <span class="muted">Odpovíme do jednoho pracovního dne.</span></h2></div>
+      <div class="section-head"><h2 id="nahled-h">Náhled vašeho webu. <span class="muted">Zdarma a bez zálohy. Platíte, až web běží.</span></h2></div>
       <div class="grid grid--top split">
         <form class="form span-6" action="mailto:josef@castable.cz?subject=Náhled webu: Weby a objednávání pro ordinace" method="post" enctype="text/plain" data-endpoint="" data-konverze="formular" novalidate>
           <div class="field"><label for="f-firma">Název firmy</label>
             <input id="f-firma" name="Firma" type="text" autocomplete="organization" required aria-describedby="f-firma-err">
             <p class="field__error" id="f-firma-err" hidden>Napište název firmy, pro kterou web chcete.</p></div>
-          <div class="field"><label for="f-web">Adresa dnešního webu (když ho máte)</label>
+          <div class="field"><label for="f-web">Adresa současného webu, nebo obor a město</label>
             <input id="f-web" name="Web" type="text" inputmode="url" autocomplete="url" aria-describedby="f-web-err">
             <p class="field__error" id="f-web-err" hidden>Napište adresu webu, třeba vasefirma.cz.</p></div>
           <div class="field"><label for="f-mail">E-mail</label>
@@ -194,7 +196,8 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
         <div class="kontakt span-6 start-7">
           <div class="kontakt__radek"><span class="t-label muted">Telefon a SMS</span><a href="tel:+420730809234" data-konverze="telefon">730 809 234</a></div>
           <div class="kontakt__radek"><span class="t-label muted">E-mail</span><a href="mailto:josef@castable.cz" data-konverze="email">josef@castable.cz</a></div>
-          <p>Weby staví Josef Havel. Na telefonu i na <span class="nw">e-mailu</span> odpovídá on, ne asistentka.</p>
+          <p>Weby staví Josef Havel. Telefon zvedá a na <span class="nw">e-maily</span> odpovídá on sám.</p>
+          <p><a class="link" href="https://www.spale.cz/" rel="noopener">Hotový web v provozu: spale.cz</a></p>
           <figure class="obraz" style="aspect-ratio: 580 / 410"><img src="../img/vizitka.webp" srcset="../img/vizitka-m.webp 580w, ../img/vizitka.webp 1160w" sizes="(max-width: 639px) 100vw, 580px" width="1160" height="820" alt="Vizitky Castable: černá s nápisem Castable a bílá se jménem Josef Havel" loading="lazy" decoding="async"></figure>
         </div>
       </div>
@@ -207,7 +210,7 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Získejte náhled svého webu</h2>
-        <p>Náhled je zdarma, zálohu nechceme. Platíte, až web běží.</p>
+        <p>Stačí název firmy a adresa webu, nebo obor a město.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#nahled">Získat náhled webu<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
