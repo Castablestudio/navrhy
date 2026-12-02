@@ -71,6 +71,7 @@ main > section.section:not([data-moment]) > .wrap { height: auto; }
 main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
 @media (min-width: 640px) and (max-width: 1023px) { .grid.split .rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); } .grid.split .rows > li { align-content: start; padding-top: var(--s-4); border-bottom: 0; border-top: 1px solid var(--line); } }
 .nw { white-space: nowrap; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .obory__seznam { list-style: none; padding: 0; margin: 0; row-gap: var(--s-6); }
 .obory__seznam > li { border-top: 1px solid var(--line); padding-top: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
 .obory__seznam h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-lead); line-height: 1.3; letter-spacing: -0.01em; }
@@ -107,7 +108,7 @@ main [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
   <section class="hero hero--statement" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text text-sekce">
       <h1 id="hero-h">Ochrana osobních údajů</h1>
-      <p>Údaje, které nám pošlete <span class="nw">e-mailem</span> nebo přes formulář (název firmy, adresa webu, <span class="nw">e-mail</span>, telefon), použijeme jen k odpovědi a k přípravě náhledu vašeho webu. Nikomu je nepředáváme.</p>
+      <p>Údaje, které nám pošlete <span class="nw">e-mailem</span> nebo přes formulář (název firmy, adresa webu, <span class="nw">e-mail</span>, telefon), použijeme jen k odpovědi a k přípravě náhledu vašeho webu. Žádost z formuláře se uloží do naší tabulky u Googlu (Google Workspace) a přijde nám <span class="nw">e-mailem</span>. Jinak údaje nikomu nepředáváme.</p>
       <p>Na požádání je smažeme. Stačí napsat na <a class="link" href="mailto:josef@castable.cz">josef@castable.cz</a>.</p>
       <p>Tento web nepoužívá cookies ani měření návštěvnosti. Písma jsou uložená přímo u webu, prohlížeč se kvůli nim nikam jinam nepřipojuje.</p>
       <p>Správce: Josef Havel (Castable), telefon <a class="link" href="tel:+420730809234">730 809 234</a>.</p>
