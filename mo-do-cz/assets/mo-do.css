@@ -161,7 +161,7 @@ html[data-type] {
 h1 { letter-spacing: -0.035em; line-height: .98; }
 h2 { letter-spacing: -0.03em; line-height: 1.04; }
 
-/* ---- úvod: stavba domu ve 3D při posouvání ---- */
+/* ---- úvod: stavba domu při posouvání (snímky videa na plátně) ---- */
 .h3d { position: relative; --noc: 0; --p: 0; }
 .h3d__stage { position: relative; overflow: hidden; background: #dfe8ee; }
 .h3d__poster img, .h3d__konec-foto img, .h3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -195,11 +195,11 @@ h2 { letter-spacing: -0.03em; line-height: 1.04; }
 .h3d .link { color: inherit; }
 .h3d__postup { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(20,30,40,.12); }
 .h3d__postup span { display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--p-accent); }
-/* s WebGL: scéna se drží a posouvání ji přehrává */
+/* s JavaScriptem: záběr se drží a posouvání přehrává snímky */
 html.gl .h3d { height: 560vh !important; }
 html.gl .h3d__stage { position: sticky; top: var(--nav, 72px); height: calc(100vh - var(--nav, 72px)); height: calc(100svh - var(--nav, 72px)); }
 html.gl .h3d__konec-foto { display: none; }
-/* bez WebGL: hotový dům a všechny kroky pod sebou */
+/* bez JavaScriptu: hotový dům a všechny kroky pod sebou */
 html:not(.gl) .h3d { height: auto !important; }
 .konf, .prohlizec { height: auto !important; }
 html:not(.gl) .h3d__poster, html:not(.gl) .h3d__canvas, html:not(.gl) .h3d__clona, html:not(.gl) .h3d__postup { display: none; }
@@ -223,7 +223,7 @@ html:not(.gl) .h3d__pokyn { display: none; }
   html:not(.gl) .h3d__vrstva { grid-template-columns: 1fr; }
 }
 
-/* ---- výběr domu ve 3D ---- */
+/* ---- výběr domu: vizualizace, půdorys, cena ---- */
 .konf__hlava { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); flex-wrap: wrap; margin-bottom: var(--s-7); }
 .konf__hlava h2 { margin: 0 0 var(--s-3); }
 .konf__hlava .t-lead { margin: 0; max-width: 40rem; }
@@ -247,21 +247,13 @@ html:not(.gl) .h3d__pokyn { display: none; }
 .konf__dum-jm { display: block; font-weight: 500; font-size: 17px; }
 .konf__cena { font-variant-numeric: tabular-nums; font-size: 15px; white-space: nowrap; }
 .konf__scena { display: grid; gap: var(--s-5); min-width: 0; }
-.konf__platno { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #dfe8ee; }
-.konf__platno canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .45s ease; }
-.konf--tah canvas { cursor: grabbing; }
-.konf--zive canvas { opacity: 1; }
+.konf__platno { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: var(--p-surface, #eef1f2); }
 .konf__still { display: none; position: absolute; inset: 0; }
-.konf__still img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.konf--zive .konf__still { opacity: 0; transition: opacity .45s ease; }
-.konf__ovl { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; pointer-events: none; }
-.konf__tip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--p-ink); }
-.konf__tl { pointer-events: auto; padding: 8px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.92); color: var(--p-ink); font: 500 14px/1.2 var(--font-text); cursor: pointer; transition: background .2s, color .2s, transform .12s; }
-.konf__tl:hover { background: #fff; }
-.konf__tl:active { transform: scale(.97); }
-.konf__tl[aria-pressed="true"] { background: var(--p-ink); color: #fff; }
-.konf__tl:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
-html:not(.gl) .konf__ovl { display: none; }
+.konf__still > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.konf__pudorys { position: absolute; right: 14px; bottom: 14px; width: min(38%, 300px); padding: 10px 12px 12px; border-radius: 10px;
+  background: rgba(255,255,255,.96); box-shadow: 0 10px 30px rgba(16,24,32,.16); color: var(--p-ink); }
+.konf__pudorys .t-small { display: block; margin-bottom: 6px; color: var(--p-muted); }
+.konf__pudorys img { display: block; width: 100%; height: auto; max-height: 190px; object-fit: contain; }
 .konf__info { display: none; }
 .konf__info-hlava { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); flex-wrap: wrap; }
 .konf__info-hlava h3 { margin: 0; font-size: clamp(24px, 1.2vw + 14px, 32px); font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
@@ -284,8 +276,11 @@ html:not(.gl) .konf__ovl { display: none; }
   .konf__dum { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 10px 12px; }
   .konf__dum-tvar { display: none; }
   .konf__cena { font-size: 14px; }
-  .konf__platno, .konf--pevny .konf__platno { aspect-ratio: 4 / 3.4; }
-  .konf__tip { display: none; }
+  .konf__platno { aspect-ratio: auto; overflow: visible; background: none; }
+  .konf__still { position: relative; inset: auto; }
+  .konf__still > img { aspect-ratio: 4 / 3; border-radius: 12px; }
+  .konf__pudorys { position: relative; right: auto; bottom: auto; width: auto; margin-top: 10px; box-shadow: none; border: 1px solid var(--line, #d8dcdb); }
+  .konf__pudorys img { max-height: 220px; }
   .seg span { padding: 8px 14px; }
 }
 
