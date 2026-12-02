@@ -150,3 +150,183 @@ footer.closing { height: auto !important; min-height: 0 !important; }
   .dum-hlava { gap: var(--s-4); }
   .clanek__text { font-size: 17px; }
 }
+
+/* ---- v2: větší písmo ---- */
+html[data-type] {
+  --t-h1: clamp(42px, 4.4vw + 14px, 88px);
+  --t-h2: clamp(32px, 2.3vw + 18px, 56px);
+  --t-lead: clamp(18px, .45vw + 15.5px, 22px);
+  --t-body: 17px;
+}
+h1 { letter-spacing: -0.035em; line-height: .98; }
+h2 { letter-spacing: -0.03em; line-height: 1.04; }
+
+/* ---- úvod: stavba domu ve 3D při posouvání ---- */
+.h3d { position: relative; --noc: 0; --p: 0; }
+.h3d__stage { position: relative; overflow: hidden; background: #dfe8ee; }
+.h3d__poster img, .h3d__konec-foto img, .h3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.h3d__canvas { opacity: 0; transition: opacity .6s ease; }
+.h3d--zive .h3d__canvas { opacity: 1; }
+.h3d__poster { transition: opacity .6s ease .2s; }
+.h3d--zive .h3d__poster { opacity: 0; }
+.h3d__clona { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(247,249,250,.94) 0%, rgba(247,249,250,.78) 30%, rgba(247,249,250,0) 56%);
+  opacity: calc(1 - var(--noc)); }
+.h3d__clona::after { content: ''; position: absolute; inset: 0; opacity: var(--noc);
+  background: linear-gradient(90deg, rgba(12,20,32,.82) 0%, rgba(12,20,32,.5) 32%, rgba(12,20,32,0) 58%); }
+.h3d__vrstva { position: absolute; inset: 0; display: grid; align-items: center; pointer-events: none;
+  color: color-mix(in oklab, var(--p-ink), #fff calc(var(--noc) * 100%)); }
+.h3d__kroky { display: contents; list-style: none; margin: 0; padding: 0; }
+.h3d__krok { grid-area: 1 / 1; max-width: 31rem; opacity: 0; transform: translateY(22px); pointer-events: none;
+  transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.h3d__krok--uvod, .h3d__krok--konec { max-width: 36rem; }
+.h3d[data-krok="0"] [data-k="0"], .h3d[data-krok="1"] [data-k="1"], .h3d[data-krok="2"] [data-k="2"],
+.h3d[data-krok="3"] [data-k="3"], .h3d[data-krok="4"] [data-k="4"], .h3d[data-krok="5"] [data-k="5"] { opacity: 1; transform: none; pointer-events: auto; }
+.h3d h1 { font-size: var(--t-h1); max-width: 11.5ch; margin: 0 0 var(--s-5); }
+.h3d .hero__lead { font-size: var(--t-lead); max-width: 30rem; margin: 0 0 var(--s-6); }
+.h3d__nadpis { font-size: clamp(30px, 1.9vw + 16px, 46px); margin: 0 0 var(--s-4); max-width: 14ch; }
+.h3d__velky { font-size: var(--t-h1); max-width: 12ch; margin: 0 0 var(--s-5); }
+.h3d__krok p { font-size: var(--t-lead); line-height: 1.45; margin: 0; }
+.h3d__foto { display: block; width: 220px; margin-top: var(--s-5); border-radius: 8px; overflow: hidden; box-shadow: 0 14px 34px rgba(16,24,32,.18); }
+.h3d__foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.h3d__pokyn { display: inline-flex; align-items: center; gap: 10px; margin-top: var(--s-7); color: inherit; opacity: .8; }
+.h3d__pokyn svg { animation: h3d-pokyn 1.8s ease-in-out infinite; }
+@keyframes h3d-pokyn { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+.h3d .link { color: inherit; }
+.h3d__postup { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(20,30,40,.12); }
+.h3d__postup span { display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--p-accent); }
+/* s WebGL: scéna se drží a posouvání ji přehrává */
+html.gl .h3d { height: 560vh !important; }
+html.gl .h3d__stage { position: sticky; top: var(--nav, 72px); height: calc(100vh - var(--nav, 72px)); height: calc(100svh - var(--nav, 72px)); }
+html.gl .h3d__konec-foto { display: none; }
+/* bez WebGL: hotový dům a všechny kroky pod sebou */
+html:not(.gl) .h3d { height: auto !important; }
+.konf, .prohlizec { height: auto !important; }
+html:not(.gl) .h3d__poster, html:not(.gl) .h3d__canvas, html:not(.gl) .h3d__clona, html:not(.gl) .h3d__postup { display: none; }
+html:not(.gl) .h3d__konec-foto { display: block; position: relative; aspect-ratio: 16 / 10; }
+html:not(.gl) .h3d__vrstva { position: relative; display: grid; gap: var(--s-7); padding-block: var(--s-8); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html:not(.gl) .h3d__krok { opacity: 1; transform: none; grid-area: auto; max-width: none; }
+html:not(.gl) .h3d__krok--uvod, html:not(.gl) .h3d__krok--konec { grid-column: 1 / -1; }
+html:not(.gl) .h3d__krok--uvod { order: -1; }
+html:not(.gl) .h3d__pokyn { display: none; }
+@media (max-width: 767px) {
+  .h3d__clona { background: linear-gradient(180deg, rgba(247,249,250,.96) 0%, rgba(247,249,250,.86) 34%, rgba(247,249,250,0) 58%); }
+  .h3d__clona::after { background: linear-gradient(180deg, rgba(12,20,32,.86) 0%, rgba(12,20,32,.55) 36%, rgba(12,20,32,0) 60%); }
+  .h3d__vrstva { align-items: start; padding-top: 24px; }
+  .h3d h1 { font-size: clamp(36px, 10vw, 46px); }
+  .h3d__nadpis { font-size: 30px; }
+  .h3d__velky { font-size: 36px; }
+  .h3d__krok p, .h3d .hero__lead { font-size: 17px; }
+  .h3d__foto { width: 140px; margin-top: var(--s-4); }
+  .h3d__pokyn { display: none; }
+  html.gl .h3d { height: 520vh !important; }
+  html:not(.gl) .h3d__vrstva { grid-template-columns: 1fr; }
+}
+
+/* ---- výběr domu ve 3D ---- */
+.konf__hlava { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); flex-wrap: wrap; margin-bottom: var(--s-7); }
+.konf__hlava h2 { margin: 0 0 var(--s-3); }
+.konf__hlava .t-lead { margin: 0; max-width: 40rem; }
+.seg { display: inline-flex; gap: 4px; padding: 4px; margin: 0; border: 1px solid var(--line, #d8dcdb); border-radius: 999px; }
+.seg label { position: relative; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg span { display: flex; flex-direction: column; padding: 9px 20px; border-radius: 999px; font-weight: 500; line-height: 1.2; transition: background .2s, color .2s; }
+.seg small { font-size: 12.5px; font-weight: 400; color: var(--p-muted); }
+.seg input:checked + span { background: var(--p-ink); color: #fff; }
+.seg input:checked + span small { color: rgba(255,255,255,.72); }
+.seg input:focus-visible + span { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+.konf__mriz { display: grid; grid-template-columns: minmax(270px, 340px) minmax(0, 1fr); gap: var(--s-7); align-items: start; }
+.konf__domy { border: 0; padding: 0; margin: 0; display: grid; gap: 4px; }
+.konf__dum { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 11px 14px;
+  border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: background .2s, border-color .2s; }
+.konf__dum input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.konf__dum:hover { background: var(--p-surface); }
+.konf__dum:has(input:checked) { background: var(--p-surface); border-color: color-mix(in oklab, var(--p-accent) 55%, transparent); }
+.konf__dum:has(input:focus-visible) { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+.konf__dum .plan--mini { width: 52px; }
+.konf__dum-jm { display: block; font-weight: 500; font-size: 17px; }
+.konf__cena { font-variant-numeric: tabular-nums; font-size: 15px; white-space: nowrap; }
+.konf__scena { display: grid; gap: var(--s-5); min-width: 0; }
+.konf__platno { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #dfe8ee; }
+.konf__platno canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .45s ease; }
+.konf--tah canvas { cursor: grabbing; }
+.konf--zive canvas { opacity: 1; }
+.konf__still { display: none; position: absolute; inset: 0; }
+.konf__still img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.konf--zive .konf__still { opacity: 0; transition: opacity .45s ease; }
+.konf__ovl { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; pointer-events: none; }
+.konf__tip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--p-ink); }
+.konf__tl { pointer-events: auto; padding: 8px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.92); color: var(--p-ink); font: 500 14px/1.2 var(--font-text); cursor: pointer; transition: background .2s, color .2s, transform .12s; }
+.konf__tl:hover { background: #fff; }
+.konf__tl:active { transform: scale(.97); }
+.konf__tl[aria-pressed="true"] { background: var(--p-ink); color: #fff; }
+.konf__tl:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+html:not(.gl) .konf__ovl { display: none; }
+.konf__info { display: none; }
+.konf__info-hlava { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); flex-wrap: wrap; }
+.konf__info-hlava h3 { margin: 0; font-size: clamp(24px, 1.2vw + 14px, 32px); font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
+.konf__info-cena { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 1.2vw + 14px, 32px); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.konf__info-cena small { font-family: var(--font-text); font-size: 14px; color: var(--p-muted); margin-left: 8px; letter-spacing: 0; }
+.konf__fakta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--s-4) 0 var(--s-5); border-top: 1px solid var(--line, #d8dcdb); }
+.konf__fakta div { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line, #d8dcdb); }
+.konf__fakta dt { font-size: 13.5px; color: var(--p-muted); }
+.konf__fakta dd { margin: 2px 0 0; font-size: 17px; }
+.konf__info .btn-row { align-items: center; gap: var(--s-5); }
+.konf__pozn { margin-top: var(--s-6); }
+.konf--pevny .konf__platno { aspect-ratio: 16 / 8; }
+@media (max-width: 1023px) {
+  .konf__mriz { grid-template-columns: 1fr; }
+  .konf__scena { order: -1; }
+  .konf__domy { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .konf__fakta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .konf__dum { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 10px 12px; }
+  .konf__dum-tvar { display: none; }
+  .konf__cena { font-size: 14px; }
+  .konf__platno, .konf--pevny .konf__platno { aspect-ratio: 4 / 3.4; }
+  .konf__tip { display: none; }
+  .seg span { padding: 8px 14px; }
+}
+
+/* ---- reference: velké skutečné fotky ---- */
+.ref-rada { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.ref-dl { display: grid; gap: 6px; color: inherit; text-decoration: none; }
+.ref-dl__foto { display: block; overflow: hidden; border-radius: 10px; margin-bottom: var(--s-3); }
+.ref-dl__foto img { display: block; width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.ref-dl:hover .ref-dl__foto img { transform: scale(1.03); }
+.ref-dl__jm { font-size: 19px; font-weight: 500; }
+@media (max-width: 1023px) { .ref-rada { grid-template-columns: 1fr 1fr; } .ref-dl:last-child { display: none; } }
+@media (max-width: 639px) { .ref-rada { grid-template-columns: 1fr; } .ref-dl:last-child { display: grid; } .ref-dl__foto img { aspect-ratio: 4 / 3; } }
+
+/* ---- výroba: mozaika fotek z haly ---- */
+.vyroba-mozaika { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--s-4); min-height: 520px; }
+.vyroba-mozaika__f { display: block; overflow: hidden; border-radius: 10px; min-height: 0; }
+.vyroba-mozaika__f:first-child { grid-row: 1 / 3; }
+.vyroba-mozaika__f img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .vyroba-mozaika { grid-column: 1 / -1; min-height: 420px; margin-top: var(--s-6); } }
+@media (max-width: 639px) { .vyroba-mozaika { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 140px; min-height: 0; } .vyroba-mozaika__f:first-child { grid-row: auto; grid-column: 1 / -1; } }
+
+/* ---- článek blogu: čtecí sloupec na střed ---- */
+.clanek .drobky, .clanek__titulek, .clanek__text { max-width: 46rem; margin-inline: auto; }
+.clanek__titulek { font-size: clamp(36px, 2.6vw + 18px, 64px); }
+.clanek__foto { max-width: 72rem; margin-inline: auto; }
+
+.konf:has(#k-1:checked):has(#s-modern:checked) [data-v="1-modern"],
+.konf:has(#k-1:checked):has(#s-klasik:checked) [data-v="1-klasik"],
+.konf:has(#k-1p:checked):has(#s-modern:checked) [data-v="1p-modern"],
+.konf:has(#k-1p:checked):has(#s-klasik:checked) [data-v="1p-klasik"],
+.konf:has(#k-2l:checked):has(#s-modern:checked) [data-v="2l-modern"],
+.konf:has(#k-2l:checked):has(#s-klasik:checked) [data-v="2l-klasik"],
+.konf:has(#k-2b:checked):has(#s-modern:checked) [data-v="2b-modern"],
+.konf:has(#k-2b:checked):has(#s-klasik:checked) [data-v="2b-klasik"],
+.konf:has(#k-2z:checked):has(#s-modern:checked) [data-v="2z-modern"],
+.konf:has(#k-2z:checked):has(#s-klasik:checked) [data-v="2z-klasik"],
+.konf:has(#k-2p:checked):has(#s-modern:checked) [data-v="2p-modern"],
+.konf:has(#k-2p:checked):has(#s-klasik:checked) [data-v="2p-klasik"],
+.konf:has(#k-3:checked):has(#s-modern:checked) [data-v="3-modern"],
+.konf:has(#k-3:checked):has(#s-klasik:checked) [data-v="3-klasik"],
+.konf:has(#k-117:checked):has(#s-modern:checked) [data-v="117-modern"],
+.konf:has(#k-117:checked):has(#s-klasik:checked) [data-v="117-klasik"] { display: block; }
+.konf--pevny .konf__still { display: block; }
+.konf:has(#s-klasik:checked) .konf__var[data-styl="modern"], .konf:has(#s-modern:checked) .konf__var[data-styl="klasik"] { display: none; }
