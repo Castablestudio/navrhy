@@ -162,7 +162,7 @@ h1 { letter-spacing: -0.035em; line-height: .98; }
 h2 { letter-spacing: -0.03em; line-height: 1.04; }
 
 /* ---- úvod: stavba domu při posouvání (snímky videa na plátně) ---- */
-.h3d { position: relative; --noc: 0; --p: 0; }
+.h3d { position: relative; --noc: 0; --p: 0; padding-top: var(--nav, 72px) !important; } /* záběr hned pod menu, bez bílého pásu na začátku */
 .h3d__stage { position: relative; overflow: hidden; background: #dfe8ee; }
 .h3d__poster img, .h3d__konec-foto img, .h3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .h3d__canvas { opacity: 0; transition: opacity .6s ease; }

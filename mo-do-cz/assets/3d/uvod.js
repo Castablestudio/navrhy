@@ -74,14 +74,14 @@ export function spustUvod(sekce, { snimek = null } = {}) {
   function prechodOkraju(box, barva) { // měkký přechod snímku do výplně tam, kde snímek nekončí na okraji plátna
     const [x, y, w, h] = box, W = platno.width, H = platno.height, c = barva.join(',');
     if (x > 0.5) {
-      const g = ctx.createLinearGradient(x, 0, x + w * 0.12, 0);
-      g.addColorStop(0, `rgba(${c},1)`); g.addColorStop(1, `rgba(${c},0)`);
-      ctx.fillStyle = g; ctx.fillRect(x, 0, w * 0.12, H);
+      const g = ctx.createLinearGradient(x, 0, x + w * 0.22, 0);
+      g.addColorStop(0, `rgba(${c},1)`); g.addColorStop(0.35, `rgba(${c},0.55)`); g.addColorStop(1, `rgba(${c},0)`);
+      ctx.fillStyle = g; ctx.fillRect(x, 0, w * 0.22, H);
     }
     if (y > 0.5) {
-      const g = ctx.createLinearGradient(0, y, 0, y + h * 0.28);
+      const g = ctx.createLinearGradient(0, y, 0, y + h * 0.13);
       g.addColorStop(0, `rgba(${c},1)`); g.addColorStop(1, `rgba(${c},0)`);
-      ctx.fillStyle = g; ctx.fillRect(0, y, W, h * 0.28);
+      ctx.fillStyle = g; ctx.fillRect(0, y, W, h * 0.13);
     }
   }
   function kresli() {
