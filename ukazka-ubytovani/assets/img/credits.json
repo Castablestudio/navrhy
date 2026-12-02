@@ -169,21 +169,6 @@
    "source": "Wikimedia Commons"
   },
   {
-   "file": "photo-f60130205.webp",
-   "files": [
-    "photo-f60130205-500.webp",
-    "photo-f60130205-960.webp",
-    "photo-f60130205.webp"
-   ],
-   "id": "f60130205",
-   "alt": "Pučišća stone house",
-   "by": "Denny",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Pu%C4%8Di%C5%A1%C4%87a_stone_house.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
    "file": "photo-f89625255-960.webp",
    "files": [
     "photo-f89625255-500.webp",
@@ -210,6 +195,21 @@
    "licence": "Public domain",
    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Pucisca3.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f136122296.webp",
+   "files": [
+    "photo-f136122296-500.webp",
+    "photo-f136122296-960.webp",
+    "photo-f136122296.webp"
+   ],
+   "id": "f136122296",
+   "alt": "Kamenolom Pučišća",
+   "by": "Silverije",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kamenolom_Pu%C4%8Di%C5%A1%C4%87a.jpg",
    "source": "Wikimedia Commons"
   }
  ]

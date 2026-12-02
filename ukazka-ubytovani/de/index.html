@@ -25,25 +25,20 @@
 <link rel="preload" as="image" href="../assets/img/photo-f12096865-668x1440.webp" media="(max-width: 639px)" fetchpriority="high">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/web.css">
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="../assets/moments/moments.js">
-<link rel="modulepreload" href="../assets/moments/lib.js">
-<link rel="modulepreload" href="../assets/moments/photo-chapters/moment.js">
-<link rel="modulepreload" href="../assets/moments/picture-develops/moment.js">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<!-- Kalamurva (vymyšlená značka, ukázka Castable). Stavba: skill stavba-webu, hlavní vzor villanai.com, stavitel design-taste-frontend
-     bez starter.html a system.css (vlastní web.css). Prvky z knihovny Uiverse: tlačítko .tlac, přepínač .bk-jednotky a .jazyky.
-     Momenty: picture-develops (Lokacija), photo-chapters (Otok). -->
+<!-- Kalamurva (vymyšlená značka, ukázka Castable). Stavba: skill stavba-webu, stavitel unslop (unslop.md), hlavní vzor villanai.com,
+     vlastní web.css bez kostry kitu. Prvky z knihovny Uiverse: tlačítko .tlac, přepínač .bk-jednotky a .jazyky. Fotky přes photos.mjs. -->
 <header class="lista">
   <div class="obal lista__obal">
     <a class="preskoc" href="#obsah">Zum Inhalt</a>
     <a class="logo" href="#obsah"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.6" r="5"/><circle cx="17.4" cy="12" r="5"/><circle cx="12" cy="17.4" r="5"/><circle cx="6.6" cy="12" r="5"/><circle cx="12" cy="12" r="4"/></svg>Kalamurva</a>
     <nav class="menu" aria-label="Hauptmenü"><a href="#lokacija">Lage</a><a href="#apartmani">Wohnungen</a><a href="#kuca">Haus</a><a href="#otok">Insel</a></nav>
     <nav class="jazyky" aria-label="Sprache"><a href="../" hreflang="hr" lang="hr" title="Hrvatski"><span aria-hidden="true">HR</span><span class="vh">Hrvatski</span></a><a href="../en/" hreflang="en" lang="en" title="English"><span aria-hidden="true">EN</span><span class="vh">English</span></a><a href="./" hreflang="de" lang="de" aria-current="true" title="Deutsch"><span aria-hidden="true">DE</span><span class="vh">Deutsch</span></a></nav>
-    <a class="tlac lista__akce" href="#rezervacija"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><span class="tlac__kruh" aria-hidden="true"></span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></a>
+    <a class="tlac lista__akce" href="#rezervacija"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></a>
     <button class="menu__tl" type="button" aria-expanded="false" aria-controls="menu-list" aria-label="Menü"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-    <nav class="menu__list" id="menu-list" aria-label="Hauptmenü"><a href="#lokacija">Lage</a><a href="#apartmani">Wohnungen</a><a href="#kuca">Haus</a><a href="#otok">Insel</a><a class="tlac" href="#rezervacija"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><span class="tlac__kruh" aria-hidden="true"></span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></a></nav>
+    <nav class="menu__list" id="menu-list" aria-label="Hauptmenü"><a href="#lokacija">Lage</a><a href="#apartmani">Wohnungen</a><a href="#kuca">Haus</a><a href="#otok">Insel</a><a class="tlac" href="#rezervacija"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></a></nav>
   </div>
 </header>
 
@@ -53,8 +48,8 @@
     <picture class="uvod__foto"><source media="(max-width: 639px)" srcset="../assets/img/photo-f12096865-668x1440.webp 668w" sizes="100vw"><img src="../assets/img/photo-f12096865.webp" srcset="../assets/img/photo-f12096865-500.webp 500w, ../assets/img/photo-f12096865-960.webp 960w, ../assets/img/photo-f12096865-1280.webp 1280w, ../assets/img/photo-f12096865.webp 1920w" sizes="100vw" width="1920" height="1444" alt="Der Hafen von Pučišća auf der Insel Brač, Steinhäuser am Wasser und Pinienwald über dem Ort" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in"></picture>
       <div class="obal uvod__nad">
         <h1 id="uvod-h">Ferienwohnungen am Meer in Pučišća, Brač</h1>
-        <p>Drei Wohnungen in einem Steinhaus, <span data-assumed>60 m</span> vom Meer.</p>
-        <a class="tlac tlac--svetle" href="#rezervacija"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><span class="tlac__kruh" aria-hidden="true"></span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></a>
+        <p>Drei Wohnungen in einem Steinhaus, <span data-assumed>60 m</span> vom Meer</p>
+        <a class="tlac tlac--svetle" href="#rezervacija"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></a>
       </div>
     </div>
   </section>
@@ -62,7 +57,7 @@
   <section class="sekce misto" id="lokacija" aria-labelledby="lokacija-h">
     <div class="obal">
       <div class="uvod__text">
-        <h2 class="uvod__veta" id="lokacija-h">Ein Steinhaus in Pučišća, dem Ort des weißen Brač-Steins an der Nordküste der Insel.</h2>
+        <h2 class="uvod__veta" id="lokacija-h">Ein Steinhaus in Pučišća, dem Ort des weißen Brač-Steins an der Nordküste der Insel</h2>
         <div class="uvod__vpravo">
           <p>Der Kalender zeigt freie Tage und den Preis des ganzen Aufenthalts sofort. Sie buchen direkt bei uns.</p>
           <dl class="fakta" data-assumed><div><dt>Nacht ab</dt><dd><span data-assumed>48 €</span></dd></div><div><dt>Fähre ab Split</dt><dd>50 Min.</dd></div><div><dt>Aufenthalt ab</dt><dd><span data-assumed>2 Nächte</span></dd></div></dl>
@@ -78,7 +73,7 @@
             </div>
             <div>
               <p class="stitek">Anfahrt</p>
-              <p>Mit der Fähre von Split nach Supetar, dann mit dem Auto über die Insel an die Nordküste.</p>
+              <p>Mit der Fähre von Split nach Supetar, dann mit dem Auto über die Insel an die Nordküste</p>
             </div>
           </div>
           <ul class="misto__radky">
@@ -86,7 +81,7 @@
             <li><span>Check-out</span><span data-assumed>bis 10 Uhr</span></li>
           </ul>
         </div>
-        <figure class="misto__foto" data-moment="picture-develops"><img src="../assets/img/photo-f3169572.webp" srcset="../assets/img/photo-f3169572-500.webp 500w, ../assets/img/photo-f3169572-960.webp 960w, ../assets/img/photo-f3169572.webp 1280w" sizes="(max-width: 1023px) 100vw, 800px" width="1280" height="962" alt="Eine Steingasse mit Stufen zwischen alten Häusern in Pučišća" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <figure class="misto__foto"><img src="../assets/img/photo-f3169572.webp" srcset="../assets/img/photo-f3169572-500.webp 500w, ../assets/img/photo-f3169572-960.webp 960w, ../assets/img/photo-f3169572.webp 1280w" sizes="(max-width: 1023px) 100vw, 800px" width="1280" height="962" alt="Eine Steingasse mit Stufen zwischen alten Häusern in Pučišća" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
       </div>
     </div>
   </section>
@@ -150,27 +145,27 @@
     </div>
   </section>
 
-  <section class="sekce" id="otok" data-moment="photo-chapters" aria-labelledby="otok-h">
-    <div class="obal mo-ph">
-      <div class="mo-ph__head"><h2 id="otok-h">Pučišća und die Insel Brač</h2><p>Ein Steinhafen in einer tiefen Bucht an der Nordküste der Insel.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="../assets/img/photo-f159641555.webp" srcset="../assets/img/photo-f159641555-500.webp 500w, ../assets/img/photo-f159641555-960.webp 960w, ../assets/img/photo-f159641555.webp 1280w" sizes="(max-width: 639px) 250vw, 100vw" width="1280" height="853" alt="Die Uferpromenade von Pučišća mit Glockenturm und Steinhäusern am Meer" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+  <section class="sekce" id="otok" aria-labelledby="otok-h">
+    <div class="obal">
+      <div class="hlava"><h2 id="otok-h">Pučišća und die Insel Brač</h2><p>Ein Steinhafen in einer tiefen Bucht an der Nordküste der Insel</p></div>
+      <ol class="otok__mriz">
+        <li class="otok__k">
+          <figure><img src="../assets/img/photo-f159641555.webp" srcset="../assets/img/photo-f159641555-500.webp 500w, ../assets/img/photo-f159641555-960.webp 960w, ../assets/img/photo-f159641555.webp 1280w" sizes="(max-width: 639px) 100vw, 700px" width="1280" height="853" alt="Die Uferpromenade von Pučišća mit Glockenturm und Steinhäusern am Meer" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
           <h3>Die Riva</h3>
           <p>Cafés, ein Lebensmittelladen und kleine Boote am steinernen Kai. Vom Haus gehen Sie zu Fuß hin.</p>
         </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="../assets/img/photo-f3169597.webp" srcset="../assets/img/photo-f3169597-500.webp 500w, ../assets/img/photo-f3169597-960.webp 960w, ../assets/img/photo-f3169597.webp 1280w" sizes="(max-width: 639px) 250vw, 100vw" width="1280" height="1707" alt="Klares türkises Wasser in der Bucht von Pučišća" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <li class="otok__k">
+          <figure><img src="../assets/img/photo-f3169597.webp" srcset="../assets/img/photo-f3169597-500.webp 500w, ../assets/img/photo-f3169597-960.webp 960w, ../assets/img/photo-f3169597.webp 1280w" sizes="(max-width: 639px) 100vw, 500px" width="1280" height="1707" alt="Klares türkises Wasser in der Bucht von Pučišća" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
           <h3>Das Meer</h3>
           <p>Die Bucht ist vom offenen Meer geschützt. Gebadet wird von den Felsen und an kleinen Kiesbuchten.</p>
         </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="../assets/img/photo-f60130205.webp" srcset="../assets/img/photo-f60130205-500.webp 500w, ../assets/img/photo-f60130205-960.webp 960w, ../assets/img/photo-f60130205.webp 1280w" sizes="(max-width: 639px) 250vw, 100vw" width="1280" height="800" alt="Steinhäuser mit roten Dächern am Hang über dem Meer" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <li class="otok__k">
+          <figure><img src="../assets/img/photo-f136122296.webp" srcset="../assets/img/photo-f136122296-500.webp 500w, ../assets/img/photo-f136122296-960.webp 960w, ../assets/img/photo-f136122296.webp 1280w" sizes="(max-width: 639px) 100vw, 500px" width="1280" height="962" alt="Der Steinbruch am Ufer bei Pučišća vom Meer aus, dahinter die Berge auf dem Festland" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
           <h3>Der Stein</h3>
           <p>In den Steinbrüchen rund um Pučišća wird weißer Brač-Stein gebrochen. Im Ort gibt es eine Steinmetzschule.</p>
         </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="../assets/img/photo-f89625255-960.webp" srcset="../assets/img/photo-f89625255-500.webp 500w, ../assets/img/photo-f89625255-960.webp 960w" sizes="(max-width: 639px) 250vw, 100vw" width="960" height="640" alt="Hügel im Inneren von Brač mit Macchia und Olivenbäumen" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <li class="otok__k">
+          <figure><img src="../assets/img/photo-f89625255-960.webp" srcset="../assets/img/photo-f89625255-500.webp 500w, ../assets/img/photo-f89625255-960.webp 960w" sizes="(max-width: 639px) 100vw, 700px" width="960" height="640" alt="Hügel im Inneren von Brač mit Macchia und Olivenbäumen" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
           <h3>Die Insel</h3>
           <p>Olivenhaine und Trockenmauern im Inselinneren. Mit dem Auto erreichen Sie Bol und die Vidova Gora.</p>
         </li>
@@ -190,21 +185,22 @@
                 <label class="bk-j">
                   <input type="radio" name="jednotka" value="murva" checked>
                   <span class="bk-j__n">Studio Murva</span>
-                  <span class="bk-j__m">bis 2 Gäste · <span data-assumed>ab 48 €</span></span>
+                  <span class="bk-j__m">bis 2 Gäste · <span class="bk-j__cena" data-assumed>ab 48 €</span></span>
                 </label>
                 <label class="bk-j">
                   <input type="radio" name="jednotka" value="kala">
                   <span class="bk-j__n">Wohnung Kala</span>
-                  <span class="bk-j__m">bis 4 Gäste · <span data-assumed>ab 72 €</span></span>
+                  <span class="bk-j__m">bis 4 Gäste · <span class="bk-j__cena" data-assumed>ab 72 €</span></span>
                 </label>
                 <label class="bk-j">
                   <input type="radio" name="jednotka" value="dvor">
                   <span class="bk-j__n">Wohnung Dvor</span>
-                  <span class="bk-j__m">bis 5 Gäste · <span data-assumed>ab 86 €</span></span>
+                  <span class="bk-j__m">bis 5 Gäste · <span class="bk-j__cena" data-assumed>ab 86 €</span></span>
                 </label>
               </div>
             </fieldset>
             <div class="kal" data-kal hidden>
+              <div class="kal__skoky" role="group" aria-labelledby="kal-skoky-l"><span class="stitek" id="kal-skoky-l">Zum Monat</span><span class="kal__skoky-tl" data-kal-skoky></span></div>
               <div class="kal__bar">
                 <p class="kal__stav" data-kal-stav aria-live="polite"></p>
                 <button type="button" class="kal__nav" data-kal-prev aria-label="Vorheriger Monat"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button>
@@ -212,7 +208,7 @@
               </div>
               <div class="kal__mesice" data-kal-mesice></div>
               <div class="kal__pata">
-                <p class="kal__legenda"><span class="kal__leg"><span class="kal__vzor kal__vzor--volno" aria-hidden="true"></span>Frei</span> <span class="kal__leg"><span class="kal__vzor kal__vzor--obsazeno" aria-hidden="true"></span>Belegt</span> <span class="kal__leg"><span class="kal__vzor kal__vzor--izmjena" aria-hidden="true"></span>Wechseltag</span> <span class="kal__leg"><span class="kal__vzor kal__vzor--kratko" aria-hidden="true"></span>Zu kurz für den Mindestaufenthalt</span> <span class="kal__leg"><span class="kal__vzor kal__vzor--vyber" aria-hidden="true"></span>Ihr Aufenthalt</span></p>
+                <p class="kal__legenda"><span class="kal__leg"><span class="kal__vzor kal__vzor--volno" aria-hidden="true"></span>Frei</span> <span class="kal__leg"><span class="kal__vzor kal__vzor--obsazeno" aria-hidden="true"></span>Belegt</span> <span class="kal__leg"><span class="kal__vzor kal__vzor--zavreno" aria-hidden="true"></span>Geschlossen</span> <span class="kal__leg"><span class="kal__vzor kal__vzor--izmjena" aria-hidden="true"></span>Wechseltag</span> <span class="kal__leg"><span class="kal__vzor kal__vzor--kratko" aria-hidden="true"></span>Zu kurz für den Mindestaufenthalt</span> <span class="kal__leg"><span class="kal__vzor kal__vzor--vyber" aria-hidden="true"></span>Ihr Aufenthalt</span></p>
                 <button type="button" class="kal__smazat" data-kal-smazat hidden>Daten löschen</button>
               </div>
             </div>
@@ -224,27 +220,27 @@
                 <input id="f-prijezd" name="dolazak" type="text" autocomplete="off" aria-describedby="f-termin-err"></div>
               <div class="pole"><label for="f-odjezd">Abreise</label>
                 <input id="f-odjezd" name="odlazak" type="text" autocomplete="off" aria-describedby="f-termin-err"></div>
-              <p class="pole__chyba bk-termin-err" id="f-termin-err" hidden>Wählen Sie Anreise und Abreise im Kalender.</p>
+              <p class="pole__chyba bk-termin-err" id="f-termin-err" hidden>Wählen Sie Anreise und Abreise im Kalender</p>
               <div class="pole pole--cele"><label for="f-hoste">Gäste</label>
                 <select id="f-hoste" name="gosti"><option value="1">1 Gast</option><option value="2" selected>2 Gäste</option><option value="3">3 Gäste</option><option value="4">4 Gäste</option><option value="5">5 Gäste</option></select></div>
-              <div class="bk-souhrn" data-souhrn aria-live="polite"><p class="bk-souhrn__prazdny">Wählen Sie den Anreisetag im Kalender.</p></div>
+              <div class="bk-souhrn" data-souhrn aria-live="polite"><p class="bk-souhrn__prazdny">Wählen Sie den Anreisetag im Kalender</p></div>
               <div class="pole pole--cele"><label for="f-jmeno">Vor- und Nachname</label>
                 <input id="f-jmeno" name="ime" type="text" autocomplete="name" required aria-describedby="f-jmeno-err">
-                <p class="pole__chyba" id="f-jmeno-err" hidden>Schreiben Sie Ihren Vor- und Nachnamen.</p></div>
+                <p class="pole__chyba" id="f-jmeno-err" hidden>Schreiben Sie Ihren Vor- und Nachnamen</p></div>
               <div class="pole pole--cele"><label for="f-email">E-Mail</label>
                 <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-                <p class="pole__chyba" id="f-email-err" hidden>Schreiben Sie eine E-Mail-Adresse mit @.</p></div>
+                <p class="pole__chyba" id="f-email-err" hidden>Schreiben Sie eine E-Mail-Adresse mit @</p></div>
               <div class="pole pole--cele"><label for="f-zprava">Nachricht <span class="tlumene">(freiwillig)</span></label>
                 <textarea id="f-zprava" name="poruka" rows="3"></textarea></div>
               <p class="bk-povjerenje">Antwort per E-Mail innerhalb von <span data-assumed>24 Stunden</span>. Jetzt zahlen Sie nichts, die Anzahlung erst nach unserer Bestätigung.</p>
-              <div class="bk-tlacitko"><button class="tlac" type="submit"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><span class="tlac__kruh" aria-hidden="true"></span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></button></div>
-              <p class="bk-male">Demo-Website: Es wird nichts gesendet.</p>
+              <div class="bk-tlacitko"><button class="tlac" type="submit"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></button></div>
+              <p class="bk-male">Demo-Website: Es wird nichts gesendet</p>
               <p class="bk-stav" role="status" data-form-status></p>
             </div>
             <div class="bk-hotovo" data-hotovo hidden tabindex="-1">
               <h3>Ihre Anfrage ist fertig</h3>
               <p data-hotovo-text></p>
-              <p class="bk-male">Demo-Website: Es wird nichts gesendet.</p>
+              <p class="bk-male">Demo-Website: Es wird nichts gesendet</p>
               <button type="button" class="tlac-vedl" data-znovu>Anfrage ändern</button>
             </div>
           </div>
@@ -256,32 +252,36 @@
               <li><span class="radky__nazev">Juni, September</span><p>mindestens 5 Nächte</p><span class="radky__hodnota" data-assumed data-sezona="C">78 €</span></li>
               <li><span class="radky__nazev">Juli, August</span><p>mindestens 7 Nächte</p><span class="radky__hodnota" data-assumed data-sezona="D">96 €</span></li>
             </ul>
-            <p class="bk-cenik__zavreno" data-assumed>Geschlossen vom 7. Januar bis 28. Februar.</p>
+            <p class="bk-cenik__zavreno" data-assumed>Geschlossen vom 7. Januar bis 28. Februar</p>
           </div>
         </div>
       </form>
-      <script type="application/json" id="rezervace-data">{"lang":"de","locale":"de-DE","sezony":[{"id":"A","mesice":[11,12,1,2,3],"min":2},{"id":"B","mesice":[4,5,10],"min":3},{"id":"C","mesice":[6,9],"min":5},{"id":"D","mesice":[7,8],"min":7}],"zavreno":{"od":"01-07","do":"02-28"},"obsazeno":{"murva":[[-1,"12-04",-1,"12-07"],[-1,"12-23",-1,"12-28"],[0,"01-02",0,"01-05"],[0,"03-12",0,"03-15"],[0,"04-01",0,"04-06"],[0,"04-23",0,"04-27"],[0,"05-14",0,"05-20"],[0,"06-05",0,"06-12"],[0,"06-19",0,"06-26"],[0,"07-03",0,"07-17"],[0,"07-24",0,"08-14"],[0,"08-21",0,"08-28"],[0,"09-04",0,"09-11"],[0,"09-18",0,"09-25"],[0,"10-09",0,"10-12"]],"kala":[[-1,"12-11",-1,"12-14"],[-1,"12-26",0,"01-02"],[0,"03-26",0,"03-30"],[0,"04-30",0,"05-04"],[0,"05-22",0,"05-29"],[0,"06-12",0,"06-19"],[0,"06-26",0,"07-10"],[0,"07-10",0,"07-24"],[0,"07-31",0,"08-21"],[0,"08-28",0,"09-04"],[0,"09-11",0,"09-16"],[0,"10-02",0,"10-06"]],"dvor":[[-1,"12-18",-1,"12-21"],[-1,"12-30",0,"01-03"],[0,"04-08",0,"04-12"],[0,"05-01",0,"05-08"],[0,"06-01",0,"06-06"],[0,"06-14",0,"06-21"],[0,"07-01",0,"07-15"],[0,"07-17",0,"07-31"],[0,"08-07",0,"08-28"],[0,"09-01",0,"09-08"],[0,"09-25",0,"09-29"]]},"jednotky":[{"id":"murva","kap":2,"m2":24,"ceny":{"A":48,"B":62,"C":78,"D":96},"nazev":"Studio Murva"},{"id":"kala","kap":4,"m2":46,"ceny":{"A":72,"B":89,"C":118,"D":149},"nazev":"Wohnung Kala"},{"id":"dvor","kap":5,"m2":58,"ceny":{"A":86,"B":104,"C":136,"D":172},"nazev":"Wohnung Dvor"}],"t":{"vyberPrijezd":"Wählen Sie den Anreisetag.","vyberOdjezd":"Anreise {datum}. Wählen Sie den Abreisetag (mindestens {n} Nächte).","hotovoTermin":"{n} gewählt, gesamt {c}.","smazat":"Daten löschen","stavy":{"volno":"frei","obsazeno":"belegt","zavreno":"geschlossen","minulo":"vorbei","kratke":"zu kurz","prijezd":"Anreise","odjezd":"Abreise"},"zaNoc":"{c} pro Nacht","hosteZmena":"Diese Wohnung ist für höchstens {n} Gäste; die Zahl wurde gesenkt.","celkem":"Gesamt","souhrnPrazdny":"Wählen Sie den Anreisetag im Kalender.","chyby":{"termin":"Wählen Sie Anreise und Abreise im Kalender.","jmeno":"Schreiben Sie Ihren Vor- und Nachnamen.","email":"Schreiben Sie eine E-Mail-Adresse mit @."},"poplatek":"Die Kurtaxe zahlen Sie bei Ankunft. 30 % Anzahlung nach unserer Bestätigung.","opravte":"Felder zu korrigieren: {n}.","hotovo":"{jednotka}, {od} bis {do}, {noci}, {hoste}, gesamt {celkem}. Auf der echten Website ginge die Anfrage per E-Mail an den Vermieter, und Sie bekämen die Bestätigung innerhalb von 24 Stunden. Hier wurde nichts gesendet.","minNoci":"mindestens {n} Nächte","legenda":{"volno":"Frei","obsazeno":"Belegt","izmjena":"Wechseltag","kratko":"Zu kurz für den Mindestaufenthalt","vyber":"Ihr Aufenthalt"},"predchozi":"Vorheriger Monat","dalsi":"Nächster Monat","cenikJednotka":{"murva":"Studio Murva","kala":"Wohnung Kala","dvor":"Wohnung Dvor"}}}</script>
+      <script type="application/json" id="rezervace-data">{"lang":"de","locale":"de-DE","sezony":[{"id":"A","mesice":[11,12,1,2,3],"min":2},{"id":"B","mesice":[4,5,10],"min":3},{"id":"C","mesice":[6,9],"min":5},{"id":"D","mesice":[7,8],"min":7}],"zavreno":{"od":"01-07","do":"02-28"},"obsazeno":{"murva":[[-1,"12-04",-1,"12-07"],[-1,"12-23",-1,"12-28"],[0,"01-02",0,"01-05"],[0,"03-12",0,"03-15"],[0,"04-01",0,"04-06"],[0,"04-23",0,"04-27"],[0,"05-14",0,"05-20"],[0,"06-05",0,"06-12"],[0,"06-19",0,"06-26"],[0,"07-03",0,"07-17"],[0,"07-24",0,"08-14"],[0,"08-21",0,"08-28"],[0,"09-04",0,"09-11"],[0,"09-18",0,"09-25"],[0,"10-09",0,"10-12"]],"kala":[[-1,"12-11",-1,"12-14"],[-1,"12-26",0,"01-02"],[0,"03-26",0,"03-30"],[0,"04-30",0,"05-04"],[0,"05-22",0,"05-29"],[0,"06-12",0,"06-19"],[0,"06-26",0,"07-10"],[0,"07-10",0,"07-24"],[0,"07-31",0,"08-21"],[0,"08-28",0,"09-04"],[0,"09-11",0,"09-16"],[0,"10-02",0,"10-06"]],"dvor":[[-1,"12-18",-1,"12-21"],[-1,"12-30",0,"01-03"],[0,"04-08",0,"04-12"],[0,"05-01",0,"05-08"],[0,"06-01",0,"06-06"],[0,"06-14",0,"06-21"],[0,"07-01",0,"07-15"],[0,"07-17",0,"07-31"],[0,"08-07",0,"08-28"],[0,"09-01",0,"09-08"],[0,"09-25",0,"09-29"]]},"jednotky":[{"id":"murva","kap":2,"m2":24,"ceny":{"A":48,"B":62,"C":78,"D":96},"nazev":"Studio Murva"},{"id":"kala","kap":4,"m2":46,"ceny":{"A":72,"B":89,"C":118,"D":149},"nazev":"Wohnung Kala"},{"id":"dvor","kap":5,"m2":58,"ceny":{"A":86,"B":104,"C":136,"D":172},"nazev":"Wohnung Dvor"}],"t":{"vyberPrijezd":"Wählen Sie den Anreisetag","vyberOdjezd":"Anreise {datum}. Wählen Sie den Abreisetag (mindestens {n} Nächte).","hotovoTermin":"{n} gewählt, gesamt {c}","smazat":"Daten löschen","stavy":{"volno":"frei","obsazeno":"belegt","zavreno":"geschlossen","minulo":"vorbei","kratke":"zu kurz","prijezd":"Anreise","odjezd":"Abreise"},"zaNoc":"{c} pro Nacht","hosteZmena":"Diese Wohnung ist für höchstens {n} Gäste; die Zahl wurde gesenkt","celkem":"Gesamt","souhrnPrazdny":"Wählen Sie den Anreisetag im Kalender","chyby":{"termin":"Wählen Sie Anreise und Abreise im Kalender","jmeno":"Schreiben Sie Ihren Vor- und Nachnamen","email":"Schreiben Sie eine E-Mail-Adresse mit @"},"poplatek":"Die Kurtaxe zahlen Sie bei Ankunft. 30 % Anzahlung nach unserer Bestätigung.","opravte":"Felder zu korrigieren: {n}","hotovo":"{jednotka}, {od} bis {do}, {noci}, {hoste}, gesamt {celkem}. Auf der echten Website ginge die Anfrage per E-Mail an den Vermieter, und Sie bekämen die Bestätigung innerhalb von 24 Stunden. Hier wurde nichts gesendet.","minNoci":"mindestens {n} Nächte","legenda":{"volno":"Frei","obsazeno":"Belegt","zavreno":"Geschlossen","izmjena":"Wechseltag","kratko":"Zu kurz für den Mindestaufenthalt","vyber":"Ihr Aufenthalt"},"predchozi":"Vorheriger Monat","dalsi":"Nächster Monat","cenikJednotka":{"murva":"Studio Murva","kala":"Wohnung Kala","dvor":"Wohnung Dvor"}}}</script>
     </div>
   </section>
 </main>
 
 <footer class="paticka" id="kontakt" aria-labelledby="zaver-h">
-  <div class="obal">
-    <div class="zaver">
+  <div class="zaver">
+    <figure class="zaver__foto"><img src="../assets/img/photo-f8980129.webp" srcset="../assets/img/photo-f8980129-500.webp 500w, ../assets/img/photo-f8980129-960.webp 960w, ../assets/img/photo-f8980129.webp 1280w" sizes="100vw" width="1280" height="962" alt="Fischerboote im Hafen von Pučišća unter dem Glockenturm" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+    <div class="obal zaver__text">
       <h2 id="zaver-h">Direkt bei uns buchen</h2>
-      <p>Wir bestätigen per E-Mail innerhalb von 24 Stunden.</p>
-      <a class="tlac tlac--svetle" href="#rezervacija"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><span class="tlac__kruh" aria-hidden="true"></span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></a>
-      <figure class="zaver__foto"><img src="../assets/img/photo-f8980129.webp" srcset="../assets/img/photo-f8980129-500.webp 500w, ../assets/img/photo-f8980129-960.webp 960w, ../assets/img/photo-f8980129.webp 1280w" sizes="(max-width: 1279px) 100vw, 1200px" width="1280" height="962" alt="Fischerboote im Hafen von Pučišća unter dem Glockenturm" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+      <p>Wir bestätigen per E-Mail innerhalb von 24 Stunden</p>
+      <a class="tlac" href="#rezervacija"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></a>
     </div>
-    <div class="paticka__znacka">
+  </div>
+  <div class="obal paticka__dole">
+    <div class="paticka__radek">
       <a class="logo" href="#obsah"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.6" r="5"/><circle cx="17.4" cy="12" r="5"/><circle cx="12" cy="17.4" r="5"/><circle cx="6.6" cy="12" r="5"/><circle cx="12" cy="12" r="4"/></svg>Kalamurva</a>
-      <p>Drei Wohnungen in einem Steinhaus in Pučišća.</p>
+      <nav class="paticka__menu" aria-label="Hauptmenü"><a href="#lokacija">Lage</a><a href="#apartmani">Wohnungen</a><a href="#kuca">Haus</a><a href="#otok">Insel</a><a href="#rezervacija">Buchung anfragen</a></nav>
     </div>
-    <div class="paticka__sloupce">
-      <div class="paticka__sloupec"><h3>Lage</h3><ul><li>Pučišća, Brač</li><li><a href="https://www.openstreetmap.org/search?query=Pu%C4%8Di%C5%A1%C4%87a%20Bra%C4%8D">Umgebung ansehen</a></li></ul></div>
-      <div class="paticka__sloupec"><h3>Aufenthalt</h3><ul><li data-assumed>Check-in: 15 bis 20 Uhr</li><li data-assumed>Check-out: bis 10 Uhr</li></ul></div>
-      <div class="paticka__sloupec"><h3>Kontakt</h3><ul><li><a href="mailto:info@kalamurva.example">E-Mail schreiben</a></li><li><a href="#rezervacija">Buchung anfragen</a></li></ul></div>
-    </div>
+    <ul class="paticka__udaje">
+      <li>Pučišća, Insel Brač, Kroatien</li>
+      <li data-assumed>Check-in 15 bis 20 Uhr</li>
+      <li data-assumed>Check-out bis 10 Uhr</li>
+      <li><a href="mailto:info@kalamurva.example">E-Mail schreiben</a></li>
+      <li><a href="https://www.openstreetmap.org/search?query=Pu%C4%8Di%C5%A1%C4%87a%20Bra%C4%8D">Umgebung ansehen</a></li>
+    </ul>
     <div class="paticka__pravni">
       <span>&copy; 2026 Kalamurva · <span class="paticka__ukazka">Demo-Website · Castable</span></span>
       <a href="../credits.html">Fotos: Wikimedia Commons</a>
@@ -289,10 +289,9 @@
   </div>
 </footer>
 
-<div class="spodni-lista"><a class="tlac" href="#rezervacija"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><span class="tlac__kruh" aria-hidden="true"></span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></a></div>
+<div class="spodni-lista"><a class="tlac" href="#rezervacija"><svg class="tlac__s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg><span class="tlac__text">Buchung anfragen</span><svg class="tlac__s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg></a></div>
 
 <script type="module" src="../assets/web.js"></script>
-<script type="module" src="../assets/moments/moments.js"></script>
 <script type="module" src="../assets/rezervace.js"></script>
 </body>
 </html>

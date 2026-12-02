@@ -82,6 +82,7 @@ function start(D) {
   const prev = form.querySelector('[data-kal-prev]');
   const next = form.querySelector('[data-kal-next]');
   const smazat = form.querySelector('[data-kal-smazat]');
+  const skoky = form.querySelector('[data-kal-skoky]');
   const fPrijezd = form.querySelector('#f-prijezd');
   const fOdjezd = form.querySelector('#f-odjezd');
   const fHoste = form.querySelector('#f-hoste');
@@ -105,6 +106,24 @@ function start(D) {
   const s = { u: form.querySelector('input[name="jednotka"]:checked').value, od: null, do: null, nahled: null, pohled: 0, pocet: 2, fokus: null };
   const POCET_MESICU = 12;
   const mesic = i => { let y = dnesY, m = dnesM + i; while (m > 12) { m -= 12; y++; } return [y, m]; };
+
+  // skok na letní měsíce (květen až září), ať host na telefonu nelistuje od zimy: měsíc, příjezd, odjezd = 3 klepnutí
+  const fmtMesicSam = new Intl.DateTimeFormat(L, { month: 'long', timeZone: 'UTC' });
+  const LETO = [5, 6, 7, 8, 9];
+  const skokyI = LETO.map(m => [...Array(POCET_MESICU).keys()].find(i => mesic(i)[1] === m)).filter(i => i !== undefined).sort((a, b) => a - b);
+  if (skoky) {
+    const rok0 = skokyI.length ? mesic(skokyI[0])[0] : 0;
+    skoky.innerHTML = skokyI.map(i => {
+      const [y, m] = mesic(i);
+      let t = fmtMesicSam.format(new Date(dn(y, m, 1) * DEN));
+      t = t.charAt(0).toUpperCase() + t.slice(1) + (y !== rok0 ? ' ' + y : '');
+      return `<button type="button" class="kal__skok" data-kal-skok="${i}" aria-pressed="false">${t}</button>`;
+    }).join('');
+    skoky.addEventListener('click', e => {
+      const b = e.target.closest('[data-kal-skok]'); if (!b) return;
+      s.pohled = Number(b.dataset.kalSkok); s.fokus = null; vykresli();
+    });
+  }
 
   function pocetMesicu() {
     const w = mesiceEl.clientWidth || kal.clientWidth;
@@ -169,6 +188,7 @@ function start(D) {
     mesiceEl.innerHTML = html;
     mesiceEl.dataset.pocet = s.pocet;
     prev.disabled = s.pohled === 0;
+    if (skoky) skoky.querySelectorAll('[data-kal-skok]').forEach(b => { const i = Number(b.dataset.kalSkok); b.setAttribute('aria-pressed', String(i >= s.pohled && i < s.pohled + s.pocet)); });
     next.disabled = s.pohled >= POCET_MESICU - s.pocet;
     // jeden den v pořadí tabulátoru (roving tabindex)
     const kandidati = [s.fokus, s.od, s.do, dnes];
