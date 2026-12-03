@@ -68,6 +68,8 @@ p,li,dd{text-wrap:pretty}
 .body-1,.body-4,.heading-4,.heading-6,[data-cena],dd{font-variant-numeric:tabular-nums}
 
 .obal{width:100%;max-width:1344px;margin-inline:auto;padding-inline:var(--okraj)}
+/* počítač je hlavní zařízení (dům se na telefonu nevybírá, Pepa 1. 12. a 3. 12.): na velkém monitoru širší obsah */
+@media (min-width:1680px){.obal{max-width:1696px}}
 .nadpis-prechod{background:linear-gradient(90deg,#000000,#666666);-webkit-background-clip:text;background-clip:text;color:transparent}
 .zlom{display:inline}
 @media (min-width:768px){.zlom{display:block}}
@@ -160,7 +162,7 @@ p,li,dd{text-wrap:pretty}
 .uvodka-stitek:hover{transform:translateY(-2px)}
 @media (min-width:1024px){
   .uvodka{padding-top:calc(var(--s-900) + var(--s-75))}
-  .uvodka-mriz{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:var(--s-600)}
+  .uvodka-mriz{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch;gap:var(--s-600)}
   .uvodka-text{justify-content:center;padding-block:var(--s-400)}
   .uvodka-foto{aspect-ratio:auto;min-height:560px;height:calc(100svh - var(--s-900) - var(--s-400));max-height:820px}
 }
