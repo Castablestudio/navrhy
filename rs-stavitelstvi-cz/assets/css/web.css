@@ -94,7 +94,9 @@ p,li,dd{text-wrap:pretty}
 
 /* lišta: plovoucí, průsvitná, velká jako obsah */
 .hlavicka{position:fixed;inset:var(--s-100) 0 auto;z-index:50;display:flex;justify-content:center;padding-inline:var(--s-100);pointer-events:none}
-.lista{pointer-events:auto;display:flex;align-items:center;gap:var(--s-50);width:100%;max-width:max-content;padding:var(--s-75);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-radius:var(--r-2xl);box-shadow:0 0 0 1px rgba(21,21,21,.08),0 8px 24px rgba(21,21,21,.06)}
+/* rozmazání je na vrstvě ::before: backdrop-filter na samotné liště by z ní udělal rámec pro position:fixed a menu na telefonu by se zavřelo do lišty (iPhone 3. 12.) */
+.lista{position:relative;isolation:isolate;pointer-events:auto;display:flex;align-items:center;gap:var(--s-50);width:100%;max-width:max-content;padding:var(--s-75);border-radius:var(--r-2xl);box-shadow:0 0 0 1px rgba(21,21,21,.08),0 8px 24px rgba(21,21,21,.06)}
+.lista::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
 .lista-znacka{display:flex;align-items:center;padding:0 var(--s-100) 0 var(--s-75);text-decoration:none}
 .lista-znacka img{width:auto;height:var(--s-500)}
 .lista-panel{display:flex;align-items:center;gap:var(--s-50)}
