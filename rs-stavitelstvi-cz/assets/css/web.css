@@ -1,0 +1,508 @@
+/* RS Stavitelství Plzeň: náhled nového webu. Pravidla v DESIGN.md (stavitel landing-page-design, vzor danwood.de). */
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:400;src:url(../fonts/manrope-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:500;src:url(../fonts/manrope-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:600;src:url(../fonts/manrope-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:700;src:url(../fonts/manrope-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:400;src:url(../fonts/manrope-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:500;src:url(../fonts/manrope-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:600;src:url(../fonts/manrope-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:700;src:url(../fonts/manrope-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --text:#151515; --tlumena:#5F5F5B; --plocha:#F3F3F1; --plocha-2:#E8E8E5; --linka:#DCDCD8; --bila:#FFFFFF;
+  --cervena:#C40206; --tma:#181818; --tma-text:#D9D9D6; --tma-tlumena:#9B9B9B;
+  --s-25:2px; --s-50:4px; --s-75:8px; --s-100:12px; --s-200:16px; --s-300:24px; --s-400:32px; --s-500:40px; --s-600:48px; --s-700:64px; --s-800:80px; --s-900:96px;
+  --r-md:6px; --r-lg:8px; --r-xl:12px; --r-2xl:16px; --r-3xl:24px; --r-full:9999px;
+  --krivka:cubic-bezier(0.22,1,0.36,1);
+  --okraj:var(--s-200);
+}
+@media (min-width:768px){:root{--okraj:var(--s-400)}}
+@media (min-width:1280px){:root{--okraj:var(--s-600)}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--s-900)}
+body{margin:0;background:var(--bila);color:var(--text);font-family:"Manrope",system-ui,sans-serif;font-size:1rem;line-height:1.5rem;font-weight:400;font-feature-settings:"tnum" 0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4,.heading-1,.heading-2,.heading-3,.heading-4,.heading-5,.heading-6{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.skryte{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.tlumene{color:var(--tlumena)}
+.cervene{color:var(--cervena)}
+.ik{flex:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* textové styly (landing-page-design B1); heading-1 a heading-2 na telefonu o tři stupně menší */
+.heading-1{font-size:2.25rem;line-height:2.5rem;font-weight:600;letter-spacing:-.025em}
+.heading-2{font-size:1.875rem;line-height:2.25rem;font-weight:600;letter-spacing:-.02em}
+.heading-3{font-size:1.875rem;line-height:2.25rem;font-weight:600;letter-spacing:-.02em}
+.heading-4{font-size:1.875rem;line-height:2.25rem;font-weight:600;letter-spacing:-.015em}
+.heading-5{font-size:1.5rem;line-height:2rem;font-weight:600;letter-spacing:-.01em}
+.heading-6{font-size:1.25rem;line-height:1.75rem;font-weight:600;letter-spacing:-.01em}
+@media (min-width:768px){
+  .heading-1{font-size:3.75rem;line-height:1}
+  .heading-2{font-size:3rem;line-height:1}
+  .heading-3{font-size:2.25rem;line-height:2.5rem}
+}
+.title-1{font-size:1.25rem;line-height:1.75rem;font-weight:500}
+.title-2{font-size:1.125rem;line-height:1.75rem;font-weight:500}
+.title-3{font-size:1rem;line-height:1.5rem;font-weight:500}
+.title-4{font-size:.875rem;line-height:1.25rem;font-weight:500}
+.body-1{font-size:1rem;line-height:1.5rem;font-weight:600}
+.body-3{font-size:1rem;line-height:1.5rem;font-weight:400}
+.body-4{font-size:.875rem;line-height:1.25rem;font-weight:600}
+.body-5{font-size:.875rem;line-height:1.25rem;font-weight:500}
+.body-6{font-size:.875rem;line-height:1.25rem;font-weight:400}
+.button-md{font-size:1rem;line-height:1.5rem;font-weight:600}
+.button-sm{font-size:.875rem;line-height:1.25rem;font-weight:600}
+.caption-1{font-size:.875rem;line-height:1.25rem;font-weight:500}
+.caption-2{font-size:.875rem;line-height:1.25rem;font-weight:400}
+.caption-3{font-size:.75rem;line-height:1rem;font-weight:600}
+.caption-4{font-size:.75rem;line-height:1rem;font-weight:500}
+.caption-5{font-size:.75rem;line-height:1rem;font-weight:400}
+.body-1,.body-4,.heading-4,.heading-6,[data-cena],dd{font-variant-numeric:tabular-nums}
+
+.obal{width:100%;max-width:1344px;margin-inline:auto;padding-inline:var(--okraj)}
+.nadpis-prechod{background:linear-gradient(90deg,#000000,#666666);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zlom{display:inline}
+@media (min-width:768px){.zlom{display:block}}
+
+.preskoc{position:fixed;left:var(--s-200);top:var(--s-200);z-index:100;padding:var(--s-75) var(--s-100);background:var(--text);color:var(--bila);border-radius:var(--r-lg);transform:translateY(-200%);transition:transform 300ms var(--krivka)}
+.preskoc:focus{transform:none}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+/* tlačítko: z prvku Uiverse.io (gharsh11032000, loud-chicken-53, MIT), kruh se rozleje od šipky */
+.tlacitko{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--s-75);padding:var(--s-75) var(--s-100);border:0;border-radius:var(--r-xl);background:var(--text);color:var(--bila);text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform 300ms var(--krivka),background-color 300ms var(--krivka)}
+.tlacitko-text{position:relative;z-index:1;white-space:nowrap}
+.tlacitko .ik{position:relative;z-index:1;transition:transform 500ms var(--krivka)}
+.tlacitko-kruh{position:absolute;right:var(--s-100);top:50%;width:var(--s-300);height:var(--s-300);border-radius:var(--r-full);background:#2F2F2D;transform:translate(25%,-50%) scale(0);transition:transform 500ms var(--krivka);z-index:0}
+.tlacitko:hover .tlacitko-kruh{transform:translate(25%,-50%) scale(14)}
+.tlacitko:hover .ik{transform:translateX(var(--s-50))}
+.tlacitko:active{transform:scale(.98)}
+.tlacitko-vedlejsi{background:var(--bila);color:var(--text);box-shadow:inset 0 0 0 1px var(--linka)}
+.tlacitko-vedlejsi:hover{background:var(--plocha)}
+.tlacitko-vedlejsi .tlacitko-kruh{display:none}
+.odkaz-sipka{display:inline-flex;align-items:center;gap:var(--s-75);text-decoration:none;white-space:nowrap}
+.odkaz-sipka .ik{transition:transform 300ms var(--krivka)}
+.odkaz-sipka:hover .ik{transform:translateX(var(--s-50))}
+.odkaz{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* lišta: plovoucí, průsvitná, velká jako obsah */
+.hlavicka{position:fixed;inset:var(--s-100) 0 auto;z-index:50;display:flex;justify-content:center;padding-inline:var(--s-100);pointer-events:none}
+.lista{pointer-events:auto;display:flex;align-items:center;gap:var(--s-50);width:100%;max-width:max-content;padding:var(--s-75);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-radius:var(--r-2xl);box-shadow:0 0 0 1px rgba(21,21,21,.08),0 8px 24px rgba(21,21,21,.06)}
+.lista-znacka{display:flex;align-items:center;padding:0 var(--s-100) 0 var(--s-75);text-decoration:none}
+.lista-znacka img{width:auto;height:var(--s-500)}
+.lista-panel{display:flex;align-items:center;gap:var(--s-50)}
+.lista-odkaz{padding:var(--s-75) var(--s-100);border-radius:var(--r-lg);text-decoration:none;font-size:.875rem;line-height:1.25rem;font-weight:500;transition:background-color 300ms var(--krivka)}
+.lista-odkaz:hover{background:var(--plocha)}
+.lista-odkaz[aria-current="page"]{background:var(--plocha);font-weight:600}
+.lista-tel{display:inline-flex;align-items:center;gap:var(--s-75);padding:var(--s-75) var(--s-100);text-decoration:none;font-size:.875rem;line-height:1.25rem;font-weight:600;white-space:nowrap;border-radius:var(--r-lg);transition:background-color 300ms var(--krivka)}
+.lista-tel:hover{background:var(--plocha)}
+.lista-akce{margin-left:var(--s-50)}
+.lista-menu,.lista-volat{display:none}
+@media (max-width:1023px){
+  .lista{max-width:none;justify-content:space-between}
+  .lista-volat{position:relative;z-index:2;display:grid;place-items:center;width:var(--s-500);height:var(--s-500);margin-left:auto;border-radius:var(--r-lg);background:var(--text);color:var(--bila)}
+  .lista-menu{position:relative;z-index:2;display:grid;place-items:center;width:var(--s-500);height:var(--s-500);border:0;border-radius:var(--r-lg);background:var(--plocha);cursor:pointer}
+  .lista-menu span{position:absolute;width:18px;height:2px;border-radius:var(--r-full);background:var(--text);transition:transform 500ms var(--krivka)}
+  .lista-menu span:first-child{transform:translateY(-4px)}
+  .lista-menu span:last-child{transform:translateY(4px)}
+  .lista-menu[aria-expanded="true"] span:first-child{transform:rotate(45deg)}
+  .lista-menu[aria-expanded="true"] span:last-child{transform:rotate(-45deg)}
+  .lista-panel{position:fixed;inset:0;z-index:1;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:var(--s-50);padding:var(--s-900) var(--s-300) var(--s-400);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;visibility:hidden;transition:opacity 300ms var(--krivka),visibility 0s linear 300ms}
+  .lista-znacka{position:relative;z-index:2}
+  .lista.otevreno .lista-panel{opacity:1;visibility:visible;transition:opacity 300ms var(--krivka)}
+  .lista-panel > *{opacity:0;transform:translateY(var(--s-300));transition:opacity 500ms var(--krivka),transform 500ms var(--krivka)}
+  .lista.otevreno .lista-panel > *{opacity:1;transform:none}
+  .lista.otevreno .lista-panel > :nth-child(2){transition-delay:60ms}
+  .lista.otevreno .lista-panel > :nth-child(3){transition-delay:120ms}
+  .lista.otevreno .lista-panel > :nth-child(4){transition-delay:180ms}
+  .lista.otevreno .lista-panel > :nth-child(5){transition-delay:240ms}
+  .lista.otevreno .lista-panel > :nth-child(6){transition-delay:300ms}
+  .lista-odkaz{font-size:1.5rem;line-height:2rem;font-weight:600;padding:var(--s-100) var(--s-200)}
+  .lista-tel{font-size:1.125rem;line-height:1.75rem;padding:var(--s-200)}
+  .lista-akce{margin:var(--s-200) 0 0;align-self:flex-start}
+  .bez-js .lista-panel{position:static;opacity:1;visibility:visible;flex-direction:row;flex-wrap:wrap;padding:0;background:none}
+  .bez-js .lista-panel > *{opacity:1;transform:none}
+  .bez-js .lista-odkaz{font-size:.875rem;line-height:1.25rem}
+  .bez-js .lista{flex-wrap:wrap}
+}
+@media (max-width:1023px) and (prefers-reduced-motion:reduce){.lista-panel > *{transform:none}}
+
+/* úvod: text a výběr rozpočtu vlevo, skutečný hotový dům vpravo */
+.uvodka{padding-top:var(--s-900)}
+.uvodka-mriz{display:grid;gap:var(--s-500)}
+.uvodka-text{display:flex;flex-direction:column;gap:var(--s-300);max-width:680px}
+.uvodka-pod{max-width:560px}
+.rozpocet{display:flex;flex-direction:column;gap:var(--s-100);margin-top:var(--s-75)}
+.rozpocet-mriz{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-75)}
+.dlazdice{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-200);min-height:var(--s-900);padding:var(--s-200);border-radius:var(--r-2xl);background:var(--plocha);text-decoration:none;transition:transform 500ms var(--krivka),background-color 300ms var(--krivka)}
+.dlazdice:hover{background:var(--plocha-2);transform:translateY(-2px)}
+.dlazdice:active{transform:scale(.98)}
+.dlazdice-pod{display:flex;align-items:center;justify-content:space-between;gap:var(--s-75);color:var(--tlumena)}
+.dlazdice .ik{transition:transform 300ms var(--krivka)}
+.dlazdice:hover .ik{transform:translateX(var(--s-50))}
+.dlazdice-tmava{background:var(--text);color:var(--bila)}
+.dlazdice-tmava .dlazdice-pod{color:var(--tma-text)}
+.dlazdice-tmava:hover{background:#2F2F2D}
+.uvodka-dukaz{display:flex;align-items:center;gap:var(--s-75);color:var(--tlumena)}
+.uvodka-foto{position:relative;border-radius:var(--r-3xl);overflow:hidden;background:var(--plocha);aspect-ratio:4/3}
+.uvodka-foto img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.uvodka-stitek{position:absolute;left:var(--s-200);bottom:var(--s-200);display:flex;flex-direction:column;gap:var(--s-25);padding:var(--s-100) var(--s-200);border-radius:var(--r-2xl);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-decoration:none;transition:transform 500ms var(--krivka)}
+.uvodka-stitek .title-4{display:flex;align-items:center;gap:var(--s-50)}
+.uvodka-stitek:hover{transform:translateY(-2px)}
+@media (min-width:1024px){
+  .uvodka{padding-top:calc(var(--s-900) + var(--s-75))}
+  .uvodka-mriz{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:var(--s-600)}
+  .uvodka-text{justify-content:center;padding-block:var(--s-400)}
+  .uvodka-foto{aspect-ratio:auto;min-height:560px;height:calc(100svh - var(--s-900) - var(--s-400));max-height:820px}
+}
+
+/* výhody: čtyři šedé dlaždice jako u vzoru */
+.vyhody{padding-block:var(--s-700) 0}
+.vyhody-mriz{display:grid;gap:var(--s-75)}
+.vyhoda{display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:var(--s-200);row-gap:var(--s-50);padding:var(--s-200);border-radius:var(--r-2xl);background:var(--plocha)}
+.vyhoda .vyhoda-ikona{grid-row:1/3;margin:0}
+@media (min-width:640px){.vyhoda{display:flex;flex-direction:column;gap:var(--s-75);padding:var(--s-300)}.vyhoda .vyhoda-ikona{margin-bottom:var(--s-75)}}
+.vyhoda-ikona{display:grid;place-items:center;width:var(--s-500);height:var(--s-500);margin-bottom:var(--s-75);border-radius:var(--r-full);background:var(--bila)}
+@media (min-width:640px){.vyhody-mriz{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.vyhody-mriz{grid-template-columns:repeat(4,1fr)}.vyhody{padding-top:var(--s-900)}}
+
+/* katalog */
+.katalog{padding-block:var(--s-800) var(--s-700)}
+.katalog-hlava{display:flex;flex-direction:column;gap:var(--s-100);max-width:680px}
+.ovladani{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s-300) var(--s-400);margin-top:var(--s-400);padding:var(--s-300);border-radius:var(--r-2xl);background:var(--plocha)}
+.bez-js .ovladani{display:none}
+.ovladani-blok,.stitky{display:flex;flex-direction:column;gap:var(--s-75)}
+.stitky{flex-direction:row;flex-wrap:wrap}
+.stitky legend{width:100%;margin-bottom:var(--s-75);float:left}
+.stitek{position:relative;cursor:pointer}
+.stitek input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.stitek span{display:inline-flex;align-items:center;gap:var(--s-75);padding:var(--s-75) var(--s-200);border-radius:var(--r-full);background:var(--bila);box-shadow:inset 0 0 0 1px var(--linka);white-space:nowrap;transition:background-color 300ms var(--krivka),color 300ms var(--krivka),box-shadow 300ms var(--krivka)}
+.stitek:hover span{box-shadow:inset 0 0 0 1px var(--tlumena)}
+.stitek input:checked + span{background:var(--text);color:var(--bila);box-shadow:none}
+.stitek input:focus-visible + span{outline:2px solid var(--text);outline-offset:2px}
+.stitek:active span{transform:scale(.98)}
+
+/* přepínač Na klíč / Hrubá stavba: z prvku Uiverse.io (AbanoubMagdy1, ugly-dodo-38, MIT) */
+.prepinac{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:var(--s-50);border-radius:var(--r-full);background:var(--bila);box-shadow:inset 0 0 0 1px var(--linka);cursor:pointer;user-select:none;-webkit-user-select:none}
+.prepinac-vstup{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.prepinac-kulicka{position:absolute;z-index:0;top:var(--s-50);left:var(--s-50);width:calc(50% - var(--s-50));height:calc(100% - var(--s-75));border-radius:var(--r-full);background:var(--text);transition:transform 500ms var(--krivka)}
+.prepinac-vstup:checked ~ .prepinac-kulicka{transform:translateX(100%);background:var(--cervena)}
+.prepinac-text{position:relative;z-index:1;padding:var(--s-75) var(--s-200);text-align:center;white-space:nowrap;color:var(--tlumena);transition:color 300ms var(--krivka)}
+.prepinac-vstup:not(:checked) ~ .prepinac-klic,.prepinac-vstup:checked ~ .prepinac-hruba{color:var(--bila)}
+.prepinac-vstup:focus-visible ~ .prepinac-kulicka{outline:2px solid var(--text);outline-offset:2px}
+.prepinac:active .prepinac-kulicka{transform:scale(.98)}
+.prepinac-vstup:checked:active ~ .prepinac-kulicka{transform:translateX(100%) scale(.98)}
+
+.katalog-pocet{margin-top:var(--s-300);color:var(--tlumena)}
+.domy-mriz{display:grid;gap:var(--s-500) var(--s-300);margin-top:var(--s-300)}
+@media (min-width:640px){.domy-mriz{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.domy-mriz{grid-template-columns:repeat(3,1fr)}}
+.dum{position:relative;display:flex;flex-direction:column;gap:var(--s-100)}
+.dum[hidden],.dum.za-hranou{display:none}
+.dum-foto{position:relative;aspect-ratio:4/3;border-radius:var(--r-2xl);overflow:hidden;background:var(--plocha)}
+.dum-foto img{width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--krivka)}
+.dum:hover .dum-foto img{transform:scale(1.03)}
+.dum-bez{display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s-50);height:100%;padding:var(--s-300);background:var(--plocha-2);color:var(--text)}
+.dum-bez .ik{margin-bottom:auto;color:var(--tlumena)}
+.dum-bez .caption-2{color:var(--tlumena)}
+.dum-typ{position:absolute;top:var(--s-100);left:var(--s-100);padding:var(--s-50) var(--s-75);border-radius:var(--r-lg);background:rgba(255,255,255,.92)}
+.dum-hlava{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-200);margin-top:var(--s-50)}
+.dum-odkaz{text-decoration:none}
+.dum-odkaz::after{content:"";position:absolute;inset:0;z-index:2;border-radius:var(--r-2xl)}
+.dum-odkaz:focus-visible{outline:0}
+.dum-odkaz:focus-visible::after{outline:2px solid var(--text);outline-offset:4px}
+.dum-cena{white-space:nowrap}
+.dum-meta{display:flex;flex-wrap:wrap;gap:var(--s-75) var(--s-200);color:var(--tlumena)}
+.dum-meta li{display:inline-flex;align-items:center;gap:var(--s-50)}
+.podil{position:relative;height:var(--s-50);border-radius:var(--r-full);background:var(--linka);overflow:hidden}
+.podil-cast{position:absolute;inset:0 auto 0 0;width:var(--podil);background:var(--cervena);border-radius:var(--r-full)}
+.podil-popis{display:flex;justify-content:space-between;gap:var(--s-200)}
+.podil-popis [data-r="klic"]{display:none}
+.rezim-hruba .podil-popis [data-r="klic"]{display:flex}
+.rezim-hruba .podil-popis [data-r="hruba"]{display:none}
+.podil-popis div{display:flex;flex-direction:column;gap:var(--s-25)}
+.podil-popis div{flex-direction:row;align-items:baseline;gap:var(--s-75)}
+.podil-popis dt{color:var(--tlumena)}
+.podil-popis dd{font-size:.875rem;line-height:1.25rem;font-weight:600}
+.podil-popis [data-r="hruba"] dt::before{content:"";display:inline-block;width:var(--s-75);height:var(--s-75);margin-right:var(--s-50);border-radius:var(--r-full);background:var(--cervena)}
+.podil-popis [data-r="klic"] dt::before{content:"";display:inline-block;width:var(--s-75);height:var(--s-75);margin-right:var(--s-50);border-radius:var(--r-full);background:var(--linka)}
+.katalog-prazdno{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-100);margin-top:var(--s-300);padding:var(--s-500);border-radius:var(--r-2xl);background:var(--plocha)}
+.katalog-prazdno[hidden]{display:none}
+.katalog-prazdno-ikona{display:grid;place-items:center;width:var(--s-700);height:var(--s-700);border-radius:var(--r-full);background:var(--bila);color:var(--tlumena)}
+.katalog-prazdno .tlacitko{margin-top:var(--s-100)}
+.katalog-dalsi{display:flex;justify-content:center;margin-top:var(--s-600)}
+
+/* hotový dům: velká fotka z dronu, bílá karta */
+.hned{padding-block:var(--s-700)}
+.hned-ram{position:relative;display:grid;gap:var(--s-200)}
+.hned-foto{border-radius:var(--r-3xl);overflow:hidden;background:var(--plocha);aspect-ratio:4/3}
+.hned-foto img{width:100%;height:100%;object-fit:cover;object-position:30% 60%}
+.hned-karta{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-200);padding:var(--s-300);border-radius:var(--r-3xl);background:var(--plocha)}
+.fakta{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-200) var(--s-300);width:100%;padding-block:var(--s-75)}
+.fakta div{display:flex;flex-direction:column;gap:var(--s-25)}
+@media (min-width:1024px){
+  .hned-foto{aspect-ratio:16/8}
+  .hned-karta{position:absolute;right:var(--s-300);bottom:var(--s-300);width:420px;padding:var(--s-400);background:var(--bila);box-shadow:0 24px 48px rgba(21,21,21,.12)}
+}
+.pozemky{margin-top:var(--s-600);display:flex;flex-direction:column;gap:var(--s-200)}
+.pozemky-mriz{display:grid;gap:var(--s-75)}
+@media (min-width:768px){.pozemky-mriz{grid-template-columns:repeat(3,1fr)}}
+.pozemek{display:flex;align-items:center;gap:var(--s-200);padding:var(--s-75);border-radius:var(--r-2xl);background:var(--plocha);text-decoration:none;transition:background-color 300ms var(--krivka),transform 500ms var(--krivka)}
+.pozemek:hover{background:var(--plocha-2);transform:translateY(-2px)}
+.pozemek-foto{flex:none;width:var(--s-900);aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden}
+.pozemek-foto img{width:100%;height:100%;object-fit:cover}
+.pozemek-text{display:flex;flex-direction:column;gap:var(--s-25)}
+
+/* věta: řádky ztmavnou postupně při posunu */
+.veta-text{max-width:680px}
+.veta-radek{display:block}
+.js .veta-radek{color:rgba(21,21,21,.3);transition:color 700ms var(--krivka)}
+.js .veta-radek.videt{color:var(--text)}
+@media (prefers-reduced-motion:reduce){.js .veta-radek{color:var(--text);transition:none}}
+
+/* postup */
+.postup{padding-block:var(--s-800) var(--s-700)}
+@media (min-width:1024px){.postup{padding-top:var(--s-900)}}
+.postup-mriz{display:grid;gap:var(--s-500);margin-top:var(--s-600)}
+@media (min-width:768px){.postup-mriz{grid-template-columns:repeat(3,1fr);gap:var(--s-300)}}
+.krok{display:flex;flex-direction:column;gap:var(--s-75)}
+.krok-foto{display:block;aspect-ratio:4/3;margin-bottom:var(--s-100);border-radius:var(--r-2xl);overflow:hidden;background:var(--plocha)}
+.krok-foto img{width:100%;height:100%;object-fit:cover}
+.krok-plan{background:var(--bila);box-shadow:inset 0 0 0 1px var(--linka);padding:var(--s-200)}
+.krok-plan img{object-fit:contain}
+
+/* stavby na úvodu */
+.stavby{padding-block:var(--s-700)}
+.stavby-hlava{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s-200) var(--s-400)}
+.stavby-hlava > div{display:flex;flex-direction:column;gap:var(--s-100);max-width:680px}
+.stavby-mriz{display:grid;gap:var(--s-300);margin-top:var(--s-400)}
+@media (min-width:640px){.stavby-mriz{grid-template-columns:1fr 1fr}.stavba-velka{grid-column:1/-1}}
+@media (min-width:1024px){.stavby-mriz{grid-template-columns:2fr 1fr 1fr}.stavba-velka{grid-column:1;grid-row:1/3}}
+.stavba{display:flex;flex-direction:column;gap:var(--s-100);text-decoration:none}
+.stavba-foto{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--r-2xl);overflow:hidden;background:var(--plocha)}
+.stavba-velka .stavba-foto{aspect-ratio:auto;flex:1;min-height:320px}
+.stavba-foto > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--krivka)}
+.stavba:hover .stavba-foto > img{transform:scale(1.03)}
+.stavba-vlozka{position:absolute;right:var(--s-100);bottom:var(--s-100);width:var(--s-900);aspect-ratio:4/3;padding:var(--s-50);border-radius:var(--r-xl);background:var(--bila)}
+.stavba-velka .stavba-vlozka{width:144px}
+.stavba-vlozka img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-lg)}
+.stavba-text{display:flex;flex-direction:column;gap:var(--s-25)}
+
+/* otázky */
+.otazky{padding-block:var(--s-700)}
+.otazky-mriz{display:grid;gap:var(--s-400)}
+.otazky-mriz > div:first-child{display:flex;flex-direction:column;gap:var(--s-100)}
+@media (min-width:1024px){.otazky-mriz{grid-template-columns:1fr 2fr;gap:var(--s-700)}}
+.otazky-seznam{display:flex;flex-direction:column;gap:var(--s-75)}
+.otazka{border-radius:var(--r-2xl);background:var(--plocha);transition:background-color 300ms var(--krivka)}
+.otazka:hover{background:var(--plocha-2)}
+.otazka summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s-200);padding:var(--s-200) var(--s-300);cursor:pointer;list-style:none}
+.otazka summary::-webkit-details-marker{display:none}
+.otazka-znak{display:grid;place-items:center;flex:none;width:var(--s-400);height:var(--s-400);border-radius:var(--r-full);background:var(--bila);transition:transform 500ms var(--krivka)}
+.otazka[open] .otazka-znak{transform:rotate(45deg)}
+.otazka p{padding:0 var(--s-300) var(--s-300);max-width:640px}
+
+/* poptávka */
+.poptavka{padding-block:var(--s-700) var(--s-800)}
+.poptavka-ram{display:grid;gap:var(--s-400);padding:var(--s-300);border-radius:var(--r-3xl);background:var(--plocha)}
+.poptavka-hlava{display:flex;flex-direction:column;gap:var(--s-100)}
+@media (min-width:1024px){
+  .poptavka-ram{grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-areas:"hlava bok" "form bok";padding:var(--s-600);column-gap:var(--s-600)}
+  .poptavka-hlava{grid-area:hlava}.formular{grid-area:form}.poptavka-ram > aside,.poptavka-ram > .kontakt-bok{grid-area:bok;align-self:start}
+}
+.formular{display:grid;gap:var(--s-200)}
+@media (min-width:640px){.formular{grid-template-columns:1fr 1fr}.pole-cele{grid-column:1/-1}}
+.pole{display:flex;flex-direction:column;gap:var(--s-75)}
+.pole-hvezda{color:var(--cervena);margin-left:var(--s-25)}
+.pole input,.pole select,.pole textarea{width:100%;min-height:var(--s-600);padding:var(--s-100) var(--s-200);border:0;border-radius:var(--r-xl);background:var(--bila);box-shadow:inset 0 0 0 1px var(--linka);font-size:1rem;line-height:1.5rem;transition:box-shadow 300ms var(--krivka)}
+.pole select{appearance:none;-webkit-appearance:none;padding-right:var(--s-500);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23151515'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right var(--s-200) center;background-size:16px}
+.pole textarea{resize:vertical}
+.pole input:hover,.pole select:hover,.pole textarea:hover{box-shadow:inset 0 0 0 1px var(--tlumena)}
+.pole input:focus,.pole select:focus,.pole textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--text)}
+.pole.chybne input{box-shadow:inset 0 0 0 2px var(--cervena)}
+.pole-chyba{color:var(--cervena)}
+.pole-chyba:empty{display:none}
+.formular-spod{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-200)}
+.formular-zprava:empty{display:none}
+.formular-zprava{padding:var(--s-200);border-radius:var(--r-xl);background:var(--bila)}
+.roman{display:flex;flex-direction:column;gap:var(--s-200);padding:var(--s-300);border-radius:var(--r-2xl);background:var(--bila)}
+.roman-hlava{display:flex;flex-direction:column;gap:var(--s-25)}
+.roman-tel,.roman-mail{display:inline-flex;align-items:center;gap:var(--s-100);text-decoration:none}
+.roman-tel:hover,.roman-mail:hover{text-decoration:underline;text-underline-offset:4px}
+.roman-mail{overflow-wrap:anywhere}
+
+/* patička */
+.pata{background:var(--tma);color:var(--tma-text);padding-block:var(--s-700) var(--s-400)}
+.pata a{text-decoration:none}
+.pata a:hover{text-decoration:underline;text-underline-offset:3px}
+.pata-mriz{display:grid;gap:var(--s-400)}
+@media (min-width:640px){.pata-mriz{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.pata-mriz{grid-template-columns:2fr 1fr 1fr 1fr}}
+.pata a[href^="mailto:"],.roman-mail{white-space:nowrap}
+.pata-znacka{display:flex;flex-direction:column;gap:var(--s-100);max-width:360px}
+.pata-znacka .body-6,.pata-seznam{color:var(--tma-tlumena)}
+.pata h2{color:var(--bila);margin-bottom:var(--s-100)}
+.pata-seznam{display:flex;flex-direction:column;gap:var(--s-75)}
+.pata-spod{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-100) var(--s-400);margin-top:var(--s-600);padding-top:var(--s-300);color:var(--tma-tlumena)}
+.pata-spod p{display:flex;align-items:center;gap:var(--s-100)}
+.pata-oddel{width:var(--s-50);height:var(--s-50);border-radius:var(--r-full);background:var(--tma-tlumena)}
+.pata :focus-visible{outline-color:var(--bila)}
+
+/* odhalení při posunu (jednou) */
+.js .odhal{opacity:0;transform:translateY(var(--s-400));transition:opacity 700ms var(--krivka),transform 700ms var(--krivka)}
+.js .odhal.videt{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .odhal{transform:none;transition:opacity 300ms var(--krivka)}}
+
+/* stránka domu */
+.detail-zpet{padding-top:calc(var(--s-900) - var(--s-200))}
+.odkaz-zpet{display:inline-flex;align-items:center;gap:var(--s-75);padding:var(--s-75) var(--s-100) var(--s-75) 0;text-decoration:none;color:var(--tlumena)}
+.odkaz-zpet:hover{color:var(--text)}
+.odkaz-zpet .ik{transition:transform 300ms var(--krivka)}
+.odkaz-zpet:hover .ik{transform:translateX(calc(var(--s-50) * -1))}
+.detail{padding-block:var(--s-200) var(--s-700)}
+.detail-mriz{display:grid;gap:var(--s-400)}
+@media (min-width:1024px){.detail-mriz{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-600);align-items:start}.panel{position:sticky;top:var(--s-900)}}
+.galerie{display:flex;flex-direction:column;gap:var(--s-75)}
+.galerie-hlavni{position:relative;aspect-ratio:3/2;border-radius:var(--r-2xl);overflow:hidden;background:var(--plocha)}
+.galerie-hlavni img{width:100%;height:100%;object-fit:cover;transition:opacity 300ms var(--krivka)}
+.galerie-hlavni img.meni{opacity:0}
+.galerie-zvetsit{position:absolute;right:var(--s-100);bottom:var(--s-100);display:grid;place-items:center;width:var(--s-500);height:var(--s-500);border:0;border-radius:var(--r-full);background:rgba(255,255,255,.92);cursor:pointer;transition:transform 300ms var(--krivka)}
+.galerie-zvetsit:hover{transform:scale(1.06)}
+.bez-js .galerie-zvetsit{display:none}
+.galerie-nahledy{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-75)}
+@media (min-width:1024px){.galerie-nahledy{grid-template-columns:repeat(7,1fr)}}
+.galerie-nahled{display:block;aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden;opacity:.6;transition:opacity 300ms var(--krivka)}
+.galerie-nahled:hover,.galerie-nahled[aria-current="true"]{opacity:1}
+.galerie-nahled[aria-current="true"]{box-shadow:0 0 0 2px var(--text)}
+.galerie-nahled img{width:100%;height:100%;object-fit:cover}
+.galerie-bez{display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s-100);aspect-ratio:3/2;padding:var(--s-500);border-radius:var(--r-2xl);background:var(--plocha)}
+.galerie-bez .ik{margin-bottom:auto;color:var(--tlumena)}
+.galerie-bez .title-2{color:var(--tlumena)}
+.panel{display:flex;flex-direction:column;gap:var(--s-200)}
+.detail-text{display:flex;flex-direction:column;gap:var(--s-200);padding:var(--s-300);border-radius:var(--r-2xl);background:var(--plocha)}
+.detail-text .parametry{margin-top:var(--s-75)}
+.panel-fakta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:var(--s-300)}
+.panel-fakta div{display:flex;flex-direction:column;gap:var(--s-25)}
+.cenovka{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-100);padding:var(--s-300);border-radius:var(--r-2xl);background:var(--plocha)}
+.cenovka .prepinac{margin-bottom:var(--s-75)}
+.cenovka .podil,.cenovka .podil-popis{width:100%}
+.cenovka-cena{margin-top:var(--s-50)}
+.panel-akce{display:flex;flex-wrap:wrap;gap:var(--s-75)}
+.o-domu{padding-block:var(--s-700);background:var(--plocha)}
+.o-domu-mriz{display:grid;gap:var(--s-400)}
+.o-domu-mriz > div{display:flex;flex-direction:column;gap:var(--s-200);max-width:640px}
+@media (min-width:1024px){.o-domu-mriz{grid-template-columns:1fr 1fr;gap:var(--s-700)}}
+.parametry{display:flex;flex-direction:column;padding:var(--s-75) var(--s-300);border-radius:var(--r-2xl);background:var(--bila)}
+.parametry div{display:flex;justify-content:space-between;gap:var(--s-200);padding-block:var(--s-100)}
+.parametry div + div{box-shadow:0 -1px 0 var(--linka)}
+.parametry dd{text-align:right}
+.plany{padding-block:var(--s-700) 0}
+.plany-mriz{display:grid;gap:var(--s-200);margin-top:var(--s-300)}
+@media (min-width:768px){.plany-mriz{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
+.plan{display:block;padding:var(--s-75);border-radius:var(--r-2xl);background:var(--bila);box-shadow:inset 0 0 0 1px var(--linka);transition:box-shadow 300ms var(--krivka)}
+.plan:hover{box-shadow:inset 0 0 0 1px var(--tlumena)}
+.plan img{width:100%;max-height:560px;object-fit:contain}
+@media (min-width:768px){.plan{padding:var(--s-300)}}
+.podobne{padding-block:var(--s-700) 0}
+.lista-cena{position:fixed;left:var(--s-100);right:var(--s-100);bottom:var(--s-100);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:var(--s-200);padding:var(--s-75) var(--s-75) var(--s-75) var(--s-200);border-radius:var(--r-2xl);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 1px rgba(21,21,21,.08),0 8px 24px rgba(21,21,21,.12);transform:translateY(calc(100% + var(--s-300)));transition:transform 500ms var(--krivka)}
+.lista-cena.ukaz{transform:none}
+@media (min-width:1024px){.lista-cena{display:none}}
+
+/* hotový dům */
+.inzerat{padding-top:calc(var(--s-900) + var(--s-75))}
+.inzerat-hlava{display:flex;flex-direction:column;gap:var(--s-100);max-width:760px}
+.inzerat-akce{display:flex;flex-wrap:wrap;gap:var(--s-75);margin-top:var(--s-100)}
+.mozaika{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:var(--s-75);margin-top:var(--s-400)}
+.mozaika-dil{display:block;aspect-ratio:4/3;border-radius:var(--r-xl);overflow:hidden;background:var(--plocha)}
+.mozaika-dil img{width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--krivka)}
+.mozaika-dil:hover img{transform:scale(1.03)}
+.mozaika-velky{grid-column:1/-1;border-radius:var(--r-2xl)}
+.mozaika-dil:nth-child(n+6){display:none}
+@media (min-width:1024px){
+  .mozaika{grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));height:min(620px,calc(100svh - 280px))}
+  .mozaika-dil{aspect-ratio:auto}
+  .mozaika-velky{grid-column:1;grid-row:1/3}
+  .mozaika-dil:nth-child(n+6){display:none}
+}
+.mozaika-vse{position:absolute;right:var(--s-200);bottom:var(--s-200)}
+.bez-js .mozaika-vse{display:none}
+.inzerat-obsah{padding-block:var(--s-600) var(--s-700)}
+.inzerat-mriz{display:grid;gap:var(--s-500)}
+@media (min-width:1024px){.inzerat-mriz{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--s-700)}.inzerat-bok{position:sticky;top:var(--s-900);align-self:start}}
+.fakta-mriz{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-75)}
+@media (min-width:768px){.fakta-mriz{grid-template-columns:repeat(4,1fr)}}
+.fakt{display:flex;flex-direction:column;gap:var(--s-25);padding:var(--s-200);border-radius:var(--r-2xl);background:var(--plocha)}
+.fakt-ikona{margin-bottom:var(--s-75);color:var(--tlumena)}
+.inzerat-nadpis{margin-top:var(--s-600)}
+.zony{display:grid;gap:var(--s-75);margin-top:var(--s-200)}
+@media (min-width:768px){.zony{grid-template-columns:repeat(3,1fr)}}
+.zona{display:flex;flex-direction:column;gap:var(--s-75);padding:var(--s-300);border-radius:var(--r-2xl);box-shadow:inset 0 0 0 1px var(--linka)}
+.inzerat-odst{margin-top:var(--s-300);max-width:640px}
+.inzerat-bok{display:flex;flex-direction:column;gap:var(--s-200)}
+.inzerat-bok .roman{background:var(--plocha)}
+.s-pozemkem{padding-block:var(--s-700);background:var(--plocha)}
+.s-pozemkem-hlava{display:flex;flex-direction:column;gap:var(--s-100);max-width:680px}
+.sp-seznam{display:flex;flex-direction:column;gap:var(--s-300);margin-top:var(--s-400)}
+.sp{display:grid;gap:var(--s-300);padding:var(--s-75);border-radius:var(--r-3xl);background:var(--bila)}
+@media (min-width:768px){.sp{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center}}
+.sp-foto{aspect-ratio:4/3;border-radius:var(--r-2xl);overflow:hidden}
+.sp-foto img{width:100%;height:100%;object-fit:cover}
+.sp-text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-100);padding:var(--s-200) var(--s-200) var(--s-300)}
+.sp-akce{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-200) var(--s-300);margin-top:var(--s-100)}
+
+/* naše stavby */
+.stranka-hlava{padding-top:calc(var(--s-900) + var(--s-75));padding-bottom:var(--s-200)}
+.stranka-hlava .obal{display:flex;flex-direction:column;gap:var(--s-100)}
+.stranka-hlava p{max-width:680px}
+.ref-seznam{display:flex;flex-direction:column;gap:var(--s-700);padding-block:var(--s-400) var(--s-200)}
+.ref{display:flex;flex-direction:column;gap:var(--s-200)}
+.ref-hlava{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-75) var(--s-300)}
+.ref-mriz{display:grid;gap:var(--s-200)}
+@media (min-width:1024px){.ref-mriz{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s-300);align-items:stretch}.ref-obalka{aspect-ratio:auto;height:100%;min-height:400px}}
+.ref-obalka{display:block;min-width:0;width:100%;aspect-ratio:4/3;border-radius:var(--r-2xl);overflow:hidden;background:var(--plocha)}
+.ref-obalka img,.prubeh-dil img{width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--krivka)}
+.ref-obalka:hover img,.prubeh-dil:hover img{transform:scale(1.03)}
+.prubeh{display:flex;flex-direction:column;gap:var(--s-100)}
+.prubeh-mriz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-75)}
+@media (min-width:1024px){.prubeh-mriz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prubeh-dil{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--r-xl);overflow:hidden;background:var(--plocha)}
+.prubeh-krok{display:flex;flex-direction:column;gap:var(--s-50);margin:0}
+.prubeh-krok figcaption{color:var(--tlumena)}
+
+/* kontakt */
+.kontakt-fotky{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-75);margin-top:var(--s-300)}
+.kontakt-foto{display:flex;flex-direction:column;gap:var(--s-75);text-decoration:none}
+.kontakt-foto img{aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:var(--r-xl);transition:transform 500ms var(--krivka)}
+.kontakt-foto:hover img{transform:scale(1.02)}
+.kontakt-bok{display:flex;flex-direction:column;gap:var(--s-200)}
+.adresy{display:grid;gap:var(--s-200);padding:var(--s-300);border-radius:var(--r-2xl);background:var(--bila)}
+.adresy h3{display:flex;align-items:center;gap:var(--s-75);margin-bottom:var(--s-50)}
+
+/* 404 */
+.nenalezeno{padding-block:calc(var(--s-900) + var(--s-800)) var(--s-900)}
+.nenalezeno-ram{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-200);max-width:720px}
+.nenalezeno-fotky{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-75);width:100%;margin-top:var(--s-400)}
+.nenalezeno-fotky a{display:flex;flex-direction:column;gap:var(--s-75);text-decoration:none}
+.nenalezeno-fotky img{aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:var(--r-xl)}
+.nenalezeno-ikona{display:grid;place-items:center;width:var(--s-900);height:var(--s-900);border-radius:var(--r-full);background:var(--plocha);color:var(--tlumena)}
+
+/* fotka ve větším náhledu */
+.svetlo{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:var(--s-700) var(--s-200);border:0;background:rgba(24,24,24,.96);color:var(--bila)}
+.svetlo[open]{display:grid;place-items:center}
+.svetlo::backdrop{background:rgba(24,24,24,.6)}
+.svetlo-obr{max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--r-xl)}
+.svetlo-pocet{position:absolute;left:50%;bottom:var(--s-300);transform:translateX(-50%);color:var(--tma-text)}
+.svetlo-tl{position:absolute;display:grid;place-items:center;width:var(--s-600);height:var(--s-600);border:0;border-radius:var(--r-full);background:rgba(255,255,255,.12);color:var(--bila);cursor:pointer;transition:background-color 300ms var(--krivka)}
+.svetlo-tl:hover{background:rgba(255,255,255,.24)}
+.svetlo-tl:focus-visible{outline-color:var(--bila)}
+.svetlo-zavrit{top:var(--s-200);right:var(--s-200)}
+.svetlo-zpet{left:var(--s-200);top:50%;transform:translateY(-50%)}
+.svetlo-dal{right:var(--s-200);top:50%;transform:translateY(-50%)}
+.svetlo.jedna .svetlo-zpet,.svetlo.jedna .svetlo-dal{display:none}
