@@ -75,6 +75,15 @@
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
 
+  // stránka domu na telefonu: lišta s cenou až když tlačítko v panelu odjede nahoru, u formuláře zase zmizí
+  const lista = $('.lista-dum'), akce = $('.dum-akce'), form = $('#poptavka');
+  if (lista && akce && 'IntersectionObserver' in window) {
+    let akceNahore = false, formVidet = false;
+    const obnovListu = () => lista.classList.toggle('ukaz', akceNahore && !formVidet);
+    new IntersectionObserver(([e]) => { akceNahore = !e.isIntersecting && e.boundingClientRect.top < 0; obnovListu(); }).observe(akce);
+    if (form) new IntersectionObserver(([e]) => { formVidet = e.isIntersecting; obnovListu(); }).observe(form);
+  } else if (lista) lista.classList.add('ukaz');
+
   // mobilní menu se po kliknutí zavře
   $$('.menu-mobil nav a').forEach(a => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
 })();
