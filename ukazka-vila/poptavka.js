@@ -22,6 +22,7 @@
       if (spatne && !prvni) prvni = pole;
     }
     if (prvni) { stav.textContent = ''; prvni.focus(); return; }
-    stav.textContent = 'Tohle je ukázka webu. Poptávka se nikam neodeslala.';
+    stav.textContent = 'Tento web je ukázka. Poptávka se nikam neodeslala.';
+    f.querySelector('.formular__pozn').hidden = true;
   });
 })();

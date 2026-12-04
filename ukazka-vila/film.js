@@ -117,8 +117,10 @@
     ctx.globalAlpha = 1;
   }
   function kresli(f) {
-    const i = Math.floor(f);
-    const a = f - i;
+    // Při stavbě kamera stojí, sousední snímky se proto prolínají. Kde se kamera hýbe, prolnutí by zdvojilo hrany.
+    const stavba = f < F.kapitoly.a[1];
+    const i = stavba ? Math.floor(f) : Math.round(f);
+    const a = stavba ? f - i : 0;
     const z = nejblizsi(i);
     if (z < 0) return;
     const prolni = z === i && a > 0.03 && !!obr[i + 1];
@@ -128,7 +130,15 @@
     pokryj(obr[z], 1);
     if (prolni) pokryj(obr[i + 1], a);     // mezi dvěma snímky se prolíná, posun je plynulý
   }
+  const karta = { meritko: 1, vrch: 0, okraj: 0 };
   function rozmery() {
+    const mensi = uzky.matches;
+    karta.okraj = parseFloat(getComputedStyle(hlavicka.querySelector('.lista')).paddingLeft) || 20;
+    karta.meritko = mensi ? 1 - 2 * karta.okraj / ram.offsetWidth : 0.58;
+    karta.vrch = hlavicka.offsetHeight + (mensi ? 12 : 24);
+    scena.style.setProperty('--karta-vrch', karta.vrch + 'px');
+    scena.style.setProperty('--karta-sirka', (ram.offsetWidth * karta.meritko).toFixed(1) + 'px');
+    scena.style.setProperty('--karta-vyska', (ram.offsetHeight * karta.meritko).toFixed(1) + 'px');
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(ram.offsetWidth * dpr), h = Math.round(ram.offsetHeight * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; kresleno = ''; }
@@ -170,10 +180,12 @@
     // karta: poslední snímek se zmenší a posadí na papír pod hlavičku
     const k0 = mezi((t - zacatek.karta) / delka.karta, 0, 1);
     const k = k0 * k0 * (3 - 2 * k0);
+    // Počítač: karta vlevo pod lištou, prohlášení vedle ní. Telefon: karta nahoře s okraji jako text, prohlášení pod ní.
     const mensi = uzky.matches;
-    const meritko = 1 - (mensi ? 0.08 : 0.38) * k;
-    const dolu = k * (hlavicka.offsetHeight + (mensi ? 10 : 22));
-    ram.style.transform = `translate3d(0, ${dolu.toFixed(1)}px, 0) scale(${meritko.toFixed(4)})`;
+    const meritko = 1 - (1 - karta.meritko) * k;
+    const dolu = k * karta.vrch;
+    const vpravo = mensi ? 0 : k * karta.okraj;
+    ram.style.transform = `translate3d(${vpravo.toFixed(1)}px, ${dolu.toFixed(1)}px, 0) scale(${meritko.toFixed(4)})`;
     ram.style.borderRadius = (k * 12 / meritko).toFixed(1) + 'px';
     scena.style.setProperty('--papir', k.toFixed(3));
     const pryc = (1 - mezi(k0 * 2.5, 0, 1)).toFixed(3);
@@ -185,7 +197,7 @@
 
     hlavicka.dataset.rezim = (k > 0.3 || r.bottom <= hlavicka.offsetHeight) ? 'papir' : 'film';
 
-    stav.t = t; stav.snimek = f; stav.karta = k;
+    stav.t = t; stav.snimek = f < F.kapitoly.a[1] ? f : Math.round(f); stav.karta = k;
   }
 
   jeviste.style.height = `calc(100svh + ${CELKEM}svh)`;
