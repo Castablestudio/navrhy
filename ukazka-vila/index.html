@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Souvrať: stavba vil na klíč (ukázka webu od Castable)</title>
-<meta name="description" content="Ukázka webu pro stavební firmu. Vila ve svahu nad řekou od stavby po výhled z terasy. Firma Souvrať je smyšlená.">
+<meta name="description" content="Ukázka webu pro stavební firmu. Při posouvání vila vyroste, kamera k ní doletí a projde dveřmi dovnitř. Firma Souvrať je smyšlená.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Souvrať: stavba vil na klíč (ukázka webu od Castable)">
@@ -13,7 +13,8 @@
 <meta property="og:url" content="https://navrhy.castable.cz/ukazka-vila/">
 <meta name="theme-color" content="#14110E">
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="fotky/stavba-1600.webp" imagesrcset="fotky/stavba-900.webp 900w, fotky/stavba-1600.webp 1600w, fotky/stavba-2560.webp 2560w" imagesizes="100vw">
+<link rel="preload" as="image" href="snimky/d/0000.webp" media="(min-width: 860px)">
+<link rel="preload" as="image" href="snimky/m/0000.webp" media="(max-width: 859px)">
 <link rel="stylesheet" href="pismo/pismo.css">
 <link rel="stylesheet" href="styl.css">
 </head>
@@ -21,15 +22,16 @@
 <a class="preskocit" href="#vila">Přeskočit úvod</a>
 
 <header class="hlavicka" data-rezim="film">
-  <p class="oznaceni"><span class="oznaceni__dlouhe">Ukázka webu pro stavební firmu. Firma Souvrať a vila neexistují. Připravil <a href="https://castable.cz">Castable</a>.</span><span class="oznaceni__kratke">Ukázka webu od Castable. Firma Souvrať neexistuje.</span></p>
+  <p class="oznaceni"><span class="oznaceni__dlouhe">Ukázka webu pro stavební firmu. Firma Souvrať a&nbsp;vila neexistují. Připravil <a href="https://castable.cz">Castable</a>.</span><span class="oznaceni__kratke">Ukázka webu od Castable. Firma Souvrať neexistuje.</span></p>
   <nav class="lista" aria-label="Hlavní">
     <a class="znacka" href="#vrch">Souvrať</a>
     <ul class="lista__odkazy">
       <li><a href="#vila">Vila</a></li>
+      <li><a href="#uvnitr">Uvnitř</a></li>
       <li><a href="#postup">Postup</a></li>
-      <li><a href="#poptavka">Kontakt</a></li>
+      <li><a href="#poptavka">Poptávka</a></li>
     </ul>
-    <a class="tlacitko tlacitko--obrys" href="#poptavka"><span>Poptat stavbu</span></a>
+    <a class="tlacitko tlacitko--lista" href="#poptavka"><span>Poptat stavbu</span></a>
   </nav>
 </header>
 
@@ -37,23 +39,24 @@
 <section class="pruvod" id="vrch" aria-label="Vila od stavby po výhled z terasy">
   <div class="scena">
     <div class="ramec">
-      <figure class="zaber" data-i="0"><img fetchpriority="high" src="fotky/stavba-1600.webp" srcset="fotky/stavba-900.webp 900w, fotky/stavba-1600.webp 1600w, fotky/stavba-2560.webp 2560w" sizes="100vw" alt="Stavba vily ve svahu nad řekou: výkop, železobetonové stěny a jeřáb" width="2560" height="1429"></figure>
-      <figure class="zaber" data-i="1"><img loading="lazy" src="fotky/vila-1600.webp" srcset="fotky/vila-900.webp 900w, fotky/vila-1600.webp 1600w, fotky/vila-2560.webp 2560w" sizes="100vw" alt="Hotová vila o třech podlažích s bazénem za soumraku" width="2560" height="1429"></figure>
-      <figure class="zaber" data-i="2"><img loading="lazy" src="fotky/vstup-1600.webp" srcset="fotky/vstup-900.webp 900w, fotky/vstup-1600.webp 1600w, fotky/vstup-2560.webp 2560w" sizes="100vw" alt="Vstup do vily vysokými skleněnými dveřmi" width="2560" height="1429"></figure>
-      <figure class="zaber" data-i="3"><img loading="lazy" src="fotky/pokoj-1600.webp" srcset="fotky/pokoj-900.webp 900w, fotky/pokoj-1600.webp 1600w, fotky/pokoj-2560.webp 2560w" sizes="100vw" alt="Obývací pokoj přes dvě patra s výhledem na bazén" width="2560" height="1429"></figure>
-      <figure class="zaber" data-i="4"><img loading="lazy" src="fotky/vyhled-1600.webp" srcset="fotky/vyhled-900.webp 900w, fotky/vyhled-1600.webp 1600w, fotky/vyhled-2560.webp 2560w" sizes="100vw" alt="Bazén na terase s výhledem do údolí řeky" width="2560" height="1429"></figure>
+      <figure class="zaber" data-i="0"><picture><source media="(max-width: 859px)" srcset="snimky/m/0000.webp"><img fetchpriority="high" src="snimky/d/0000.webp" alt="Stavba vily ve svahu nad řekou: železobetonové stěny a jeřáb" width="1920" height="1080"></picture><canvas aria-hidden="true"></canvas></figure>
+      <figure class="zaber" data-i="1"><canvas role="img" aria-label="Příchod ke vstupu do vily a hala s dubovým schodištěm"></canvas></figure>
+      <figure class="zaber" data-i="2"><img loading="lazy" src="fotky/pokoj-1600.webp" srcset="fotky/pokoj-900.webp 900w, fotky/pokoj-1600.webp 1600w, fotky/pokoj-2560.webp 2560w" sizes="100vw" alt="Obývací pokoj s krbem a prosklenou stěnou k bazénu" width="2560" height="1429"></figure>
+      <figure class="zaber" data-i="3"><img loading="lazy" src="fotky/vyhled-1600.webp" srcset="fotky/vyhled-900.webp 900w, fotky/vyhled-1600.webp 1600w, fotky/vyhled-2560.webp 2560w" sizes="100vw" alt="Bazén na terase s výhledem do údolí řeky" width="2560" height="1429"></figure>
+      <div class="hrana" aria-hidden="true"></div>
       <div class="ramec__stin" aria-hidden="true"></div>
     </div>
     <div class="kapitoly">
       <article class="kapitola" data-i="0">
         <p class="kapitola__stitek">Stavba</p>
         <h1 class="kapitola__nadpis"><span class="radek"><span>Stavíme vily</span></span><span class="radek"><span><em>na klíč.</em></span></span></h1>
-        <p class="kapitola__text">Celou stavbu vede jeden stavbyvedoucí a jednáte jen s ním.</p>
+        <p class="kapitola__text">Celou stavbu vede jeden stavbyvedoucí a&nbsp;jednáte jen s&nbsp;ním.</p>
+        <a class="tlacitko tlacitko--svetle kapitola__akce" href="#poptavka"><span>Poptat stavbu</span></a>
       </article>
       <article class="kapitola" data-i="1">
         <p class="kapitola__stitek">Vila</p>
         <h2 class="kapitola__nadpis"><span class="radek"><span>Vila ve svahu</span></span><span class="radek"><span><em>nad řekou.</em></span></span></h2>
-        <p class="kapitola__text">Tři podlaží, bazén a terasy otočené do údolí.</p>
+        <p class="kapitola__text">Tři podlaží, bazén a&nbsp;terasy otočené do údolí.</p>
       </article>
       <article class="kapitola" data-i="2">
         <p class="kapitola__stitek">Vstup</p>
@@ -62,8 +65,8 @@
       </article>
       <article class="kapitola" data-i="3">
         <p class="kapitola__stitek">Interiér</p>
-        <h2 class="kapitola__nadpis"><span class="radek"><span>Obývací pokoj</span></span><span class="radek"><span><em>přes dvě patra.</em></span></span></h2>
-        <p class="kapitola__text">Prosklená stěna otevírá pokoj k bazénu a do údolí.</p>
+        <h2 class="kapitola__nadpis"><span class="radek"><span>Obývací pokoj</span></span><span class="radek"><span><em>s&nbsp;výhledem na řeku.</em></span></span></h2>
+        <p class="kapitola__text">Prosklená stěna otevírá pokoj k&nbsp;bazénu a&nbsp;do údolí.</p>
       </article>
       <article class="kapitola" data-i="4">
         <p class="kapitola__stitek">Výhled</p>
@@ -77,39 +80,73 @@
 </section>
 
 <section class="prohlaseni" aria-label="O firmě">
-  <p class="prohlaseni__text" data-radky><span class="radek"><span>Stavíme vily na klíč pro lidi,</span></span> <span class="radek"><span>kteří chtějí rozhodovat jen o tom,</span></span> <span class="radek"><span>jak bude dům vypadat.</span></span> <span class="radek"><span><em>Projekt, povolení, stavbu i zahradu</em></span></span> <span class="radek"><span><em>dodá jedna firma.</em></span></span></p>
+  <p class="prohlaseni__text" data-radky><span class="radek"><span>Stavíme vily na klíč pro lidi,</span></span> <span class="radek"><span>kteří chtějí rozhodovat jen o&nbsp;tom,</span></span> <span class="radek"><span>jak bude dům vypadat.</span></span> <span class="radek"><span><em>Projekt, povolení, stavbu i&nbsp;zahradu</em></span></span> <span class="radek"><span><em>dodá jedna firma.</em></span></span></p>
+  <div class="prohlaseni__dal">
+    <p>Souvrať staví vily ve svahu a&nbsp;na pozemcích, kam se běžný dům nevejde. Na každé stavbě je od výkopu po předání jeden stavbyvedoucí. Projektant, statik a&nbsp;řemeslníci pracují v&nbsp;jednom týmu.</p>
+    <a class="tlacitko" href="#poptavka"><span>Poptat stavbu</span></a>
+  </div>
 </section>
 
 <section class="oddil vila" id="vila">
-  <figure class="vila__velka odhal"><img src="fotky/pokoj-1600.webp" srcset="fotky/pokoj-900.webp 900w, fotky/pokoj-1600.webp 1600w" sizes="(max-width: 859px) 92vw, 56vw" alt="Obývací pokoj s dubovým obkladem a prosklenou stěnou" width="1600" height="893" loading="lazy"></figure>
+  <figure class="vila__velka odhal"><img src="fotky/vila-1600.webp" srcset="fotky/vila-900.webp 900w, fotky/vila-1600.webp 1600w, fotky/vila-2560.webp 2560w" sizes="(max-width: 859px) 92vw, 56vw" alt="Vila o třech podlažích s bazénem na terase za soumraku" width="2560" height="1429" loading="lazy"></figure>
   <div class="vila__text">
-    <h2>Vila ve svahu nad řekou</h2>
-    <p>Dům má tři podlaží. Spodní je z travertinu a opírá se o svah, dvě horní jsou bílá a prosklená do údolí.</p>
-    <p>Z obývacího pokoje se vychází přímo na terasu s bazénem.</p>
+    <h2>Vila ve svahu<br>nad řekou</h2>
+    <p>Dům má tři podlaží. Spodní je z&nbsp;travertinu a&nbsp;opírá se o&nbsp;svah, dvě horní jsou bílá a&nbsp;prosklená do údolí.</p>
+    <p>Z&nbsp;obývacího pokoje se vychází přímo na terasu s&nbsp;bazénem.</p>
+    <dl class="udaje">
+      <div><dt>Podlaží</dt><dd>Tři</dd></div>
+      <div><dt>Konstrukce</dt><dd>Železobeton</dd></div>
+      <div><dt>Fasáda</dt><dd>Travertin a&nbsp;bílá omítka</dd></div>
+      <div><dt>Prosklení</dt><dd>Posuvné stěny přes výšku podlaží</dd></div>
+      <div><dt>Bazén</dt><dd>S&nbsp;přelivem do údolí</dd></div>
+    </dl>
   </div>
   <figure class="vila__mala odhal"><img src="fotky/schodiste-1200.webp" srcset="fotky/schodiste-700.webp 700w, fotky/schodiste-1200.webp 1200w" sizes="(max-width: 859px) 70vw, 26vw" alt="Dubové schodiště u travertinové stěny" width="1200" height="1600" loading="lazy"></figure>
 </section>
 
-<figure class="pas odhal"><img src="fotky/vyhled-1600.webp" srcset="fotky/vyhled-900.webp 900w, fotky/vyhled-1600.webp 1600w, fotky/vyhled-2560.webp 2560w" sizes="100vw" alt="Večerní pohled přes hladinu bazénu do údolí" width="2560" height="1429" loading="lazy"></figure>
+<figure class="pas odhal"><img src="fotky/kuchyn-1600.webp" srcset="fotky/kuchyn-900.webp 900w, fotky/kuchyn-1600.webp 1600w, fotky/kuchyn-2560.webp 2560w" sizes="100vw" alt="Kuchyně s ostrovem z travertinu a jídelní stůl u prosklené stěny k bazénu" width="2560" height="1429" loading="lazy"></figure>
+
+<section class="oddil uvnitr" id="uvnitr">
+  <div class="uvnitr__text">
+    <h2>Uvnitř domu</h2>
+    <p>Kuchyně, jídelna a&nbsp;obývací pokoj jsou jeden prostor otočený k&nbsp;bazénu.</p>
+    <p>Ložnice je o&nbsp;patro výš a&nbsp;má východ na terasu nad řekou.</p>
+  </div>
+  <figure class="uvnitr__a odhal"><img src="fotky/loznice-1200.webp" srcset="fotky/loznice-700.webp 700w, fotky/loznice-1200.webp 1200w" sizes="(max-width: 859px) 92vw, 36vw" alt="Ložnice s dubovými lamelami za postelí a výhledem na řeku" width="1200" height="1607" loading="lazy"><figcaption><strong>Ložnice</strong><span>Dubové lamely za postelí a&nbsp;východ na terasu.</span></figcaption></figure>
+  <figure class="uvnitr__b odhal"><img src="fotky/vstup-1600.webp" srcset="fotky/vstup-900.webp 900w, fotky/vstup-1600.webp 1600w" sizes="(max-width: 859px) 92vw, 46vw" alt="Vstup do vily vysokými skleněnými dveřmi" width="1600" height="893" loading="lazy"><figcaption><strong>Vstup</strong><span>Skleněné dveře přes celou výšku podlaží.</span></figcaption></figure>
+</section>
 
 <section class="oddil materialy" id="materialy">
   <h2>Materiály</h2>
   <ul class="vzorky">
-    <li><span class="vzorek" style="--b:#D8CDBC"></span><h3>Travertin</h3><p>Spodní podlaží, terasa a podlahy.</p></li>
-    <li><span class="vzorek" style="--b:#F1EEE8"></span><h3>Bílá omítka</h3><p>Horní podlaží a přesahy střech.</p></li>
-    <li><span class="vzorek" style="--b:#A57B50"></span><h3>Dub</h3><p>Schodiště a obklad v obývacím pokoji.</p></li>
-    <li><span class="vzorek" style="--b:#6A5846"></span><h3>Bronzový hliník</h3><p>Rámy oken a vstupních dveří.</p></li>
+    <li><img class="vzorek" src="fotky/m-travertin.webp" alt="Travertin na kuchyňském ostrově" width="640" height="800" loading="lazy"><h3>Travertin</h3><p>Spodní podlaží, stěna u&nbsp;schodiště a&nbsp;kuchyňský ostrov.</p></li>
+    <li><img class="vzorek" src="fotky/m-omitka.webp" alt="Bílá omítka horních podlaží" width="640" height="800" loading="lazy"><h3>Bílá omítka</h3><p>Horní podlaží a&nbsp;přesahy střech.</p></li>
+    <li><img class="vzorek" src="fotky/m-dub.webp" alt="Dubové lamely na stěně" width="640" height="800" loading="lazy"><h3>Dub</h3><p>Schodiště, lamely na stěnách a&nbsp;kuchyň.</p></li>
+    <li><img class="vzorek" src="fotky/m-sklo.webp" alt="Posuvná prosklená stěna s výhledem do údolí" width="640" height="800" loading="lazy"><h3>Sklo</h3><p>Posuvné stěny přes celou výšku podlaží.</p></li>
   </ul>
 </section>
 
 <section class="oddil postup" id="postup">
   <h2>Jak stavba postupuje</h2>
   <ol class="faze">
-    <li><span class="faze__poradi" aria-hidden="true">I</span><h3>Projekt a povolení</h3><p>Navrhneme dům na váš pozemek a vyřídíme stavební povolení.</p></li>
-    <li><span class="faze__poradi" aria-hidden="true">II</span><h3>Hrubá stavba</h3><p>Vykopeme základy a postavíme železobetonovou konstrukci.</p></li>
-    <li><span class="faze__poradi" aria-hidden="true">III</span><h3>Fasáda, okna a střecha</h3><p>Dům zavřeme, osadíme okna a dokončíme fasádu.</p></li>
-    <li><span class="faze__poradi" aria-hidden="true">IV</span><h3>Interiér, zahrada a předání</h3><p>Dokončíme interiér, bazén a zahradu a předáme vám klíče.</p></li>
+    <li><span class="faze__poradi" aria-hidden="true">I</span><img class="faze__foto" src="fotky/faze-1.webp" alt="Svah nad řekou, na kterém dům stojí" width="800" height="600" loading="lazy"><h3>Projekt a&nbsp;povolení</h3><p>Navrhneme dům na váš pozemek a&nbsp;vyřídíme stavební povolení. Vy schvalujete návrh a&nbsp;rozpočet.</p></li>
+    <li><span class="faze__poradi" aria-hidden="true">II</span><img class="faze__foto" src="fotky/faze-2.webp" alt="Hrubá stavba: železobetonové stěny a jeřáb" width="800" height="600" loading="lazy"><h3>Hrubá stavba</h3><p>Vykopeme základy a&nbsp;postavíme železobetonovou konstrukci. Na stavbu se můžete kdykoli přijet podívat.</p></li>
+    <li><span class="faze__poradi" aria-hidden="true">III</span><img class="faze__foto" src="fotky/faze-3.webp" alt="Dům s osazenými okny před dokončením terasy" width="800" height="600" loading="lazy"><h3>Fasáda, okna a&nbsp;střecha</h3><p>Dům zavřeme, osadíme okna a&nbsp;dokončíme fasádu. Vy vybíráte materiály na vzorcích.</p></li>
+    <li><span class="faze__poradi" aria-hidden="true">IV</span><img class="faze__foto" src="fotky/faze-4.webp" alt="Hotová vila s rozsvícenými okny a bazénem" width="800" height="600" loading="lazy"><h3>Interiér, zahrada a&nbsp;předání</h3><p>Dokončíme interiér, bazén a&nbsp;zahradu. Dům s&nbsp;vámi projdeme a&nbsp;předáme vám klíče.</p></li>
   </ol>
+</section>
+
+<section class="otazky" id="otazky">
+  <div class="otazky__uvnitr">
+    <h2>Na co se lidé ptají</h2>
+    <div class="otazky__seznam">
+      <details class="otazka"><summary>Stavíte i&nbsp;na pozemku ve svahu?</summary><p>Ano. Svah řešíme už v&nbsp;projektu a&nbsp;spodní podlaží o&nbsp;něj opřeme.</p></details>
+      <details class="otazka"><summary>Kdo vyřizuje stavební povolení?</summary><p>Vyřídíme ho my. Od vás potřebujeme jen plnou moc.</p></details>
+      <details class="otazka"><summary>Můžeme přijít s&nbsp;vlastním architektem?</summary><p>Ano. Jeho projekt převezmeme a&nbsp;postavíme podle něj.</p></details>
+      <details class="otazka"><summary>Jak se dozvíme, co se na stavbě děje?</summary><p>Stavbyvedoucí vám každý týden pošle fotky a&nbsp;krátkou zprávu.</p></details>
+      <details class="otazka"><summary>Děláte i&nbsp;interiér a&nbsp;zahradu?</summary><p>Ano. Nábytek na míru, bazén i&nbsp;zahradu dodáme v&nbsp;jedné smlouvě.</p></details>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -117,7 +154,12 @@
   <div class="poptavka__uvnitr">
     <div class="poptavka__text">
       <h2>Napište nám, kde chcete stavět.</h2>
-      <p>Ozveme se vám a domluvíme prohlídku pozemku.</p>
+      <p>Ozveme se vám a&nbsp;domluvíme prohlídku pozemku.</p>
+      <ol class="kroky">
+        <li><span aria-hidden="true">I</span>Zavoláme vám a&nbsp;zeptáme se na pozemek.</li>
+        <li><span aria-hidden="true">II</span>Přijedeme se na něj podívat.</li>
+        <li><span aria-hidden="true">III</span>Pošleme vám návrh domu a&nbsp;rozpočet.</li>
+      </ol>
     </div>
     <form class="formular" novalidate>
       <div class="pole"><input id="p-jmeno" name="jmeno" type="text" autocomplete="name" placeholder=" " required><label for="p-jmeno">Jméno</label><span class="pole__cara"></span></div>
@@ -130,9 +172,9 @@
     </form>
   </div>
   <div class="castable">
-    <p class="castable__velke">Tento web je ukázka. Stejný postavíme z fotek a vizualizací vaší firmy.</p>
+    <p class="castable__velke">Tento web je ukázka. Stejný postavíme z&nbsp;fotek a&nbsp;vizualizací vaší firmy.</p>
     <div class="castable__vedle">
-      <p>Firma Souvrať a vila neexistují. Obrázky jsou vizualizace, které jsme pro ukázku připravili.</p>
+      <p>Firma Souvrať a&nbsp;vila neexistují. Obrázky jsou vizualizace, které jsme pro ukázku připravili.</p>
       <a class="tlacitko tlacitko--obrys" href="https://castable.cz"><span>Chci takový web</span></a>
     </div>
   </div>
@@ -142,6 +184,7 @@
   </footer>
 </section>
 
+<script src="snimky/snimky.js"></script>
 <script src="pruvod.js"></script>
 <script src="poptavka.js"></script>
 </body>
