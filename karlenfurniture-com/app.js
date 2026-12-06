@@ -144,6 +144,7 @@ if (!P.model) {
 // ── 3D ──────────────────────────────────────────────────────────────────
 // Studiové světlo: světlý strop, šedý horizont, tmavší podlaha a tři softboxy. Zrcadla a lak v něm vypadají jako na produktové fotce.
 function studio(r) {
+  const POZADI = 8.0; // jas bílého pozadí za produktem
   const sc = new THREE.Scene();
   sc.add(new THREE.Mesh(new THREE.SphereGeometry(20, 48, 24), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false,
@@ -152,6 +153,7 @@ function studio(r) {
   })));
   const box = (w, h, p, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); sc.add(m); };
   box(7, 4, [-6, 7, 5], 3.4); box(4, 7, [8, 3, 3], 2.2); box(9, 2.5, [0, 3, -10], 1.4);
+  box(20, 3.4, [0, 2.6, -11], POZADI); // bílé pozadí ateliéru nízko za produktem: na vodorovné desce při pohledu zešikma udělá světlý závoj jako na produktových fotkách
   return new THREE.PMREMGenerator(r).fromScene(sc, 0.02).texture;
 }
 
@@ -300,6 +302,7 @@ async function spust3d() {
   const hladce = (t) => t * t * (3 - 2 * t);
   const lerp = (a, b, t) => a + (b - a) * t;
   const tmp = new THREE.Vector3(), cilV = new THREE.Vector3();
+  K.bod = (x, y, z) => { const v = new THREE.Vector3(x, y, z).applyMatrix4(skup.matrixWorld).project(cam); return [(v.x + 1) / 2 * vw, (1 - v.y) / 2 * vh]; }; // kontrola materiálu: kde na plátně leží bod modelu
   let viditelne = true;
   new IntersectionObserver(([e]) => { viditelne = e.isIntersecting; }).observe(canvas);
 
