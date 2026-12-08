@@ -1,0 +1,215 @@
+/* Hallmark · shape: Photographic · genre: editorial · theme: Atelier (deal 3/3, seed truhl-stv-filip-mlad-955d·00d99498·2026-12-08·r2) · job: hire · draw: 2e6a73
+ * hero: Index · nav: edge-aligned, sticky on desktop (swap from search-led: one page, nothing to search) · footer: mast · imagery: photographs (his own, Instagram and firmy.cz, true colour) · signature: his kinds of work hung as decor sample strips; a strip drops on its thread and its piece shows on the cotton mat
+ * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · hero-review: skipped, hero built with the page and covered by the finish review · finish-review: subagent · 8 findings · 7 resolved 1 partial · gap: strip stain edge without turbulence mask · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a craftsman page argues little; made the strips (his own categories) the hero instead of a slogan */
+/* Hallmark · waive 44c · the text column runs past the actions into the strip rail (fieldset.vzornik, Předsíně to Zahrada) · the print is centred on that whole column, headline to rail, so it hangs level with the strips it answers */
+/* Hallmark · dismissed 40 · the strip labels sit on the plain card stock above the decor band; at 1280x800 "Předsíně" ends about 20px above the oak band, checked on the render */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.30 0 0 0 0 0.24 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.26 0 0 0 0 0.2 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --nav-h: 72px;
+  --stin-prouzku: oklch(30% 0.03 55 / 0.16);
+  --skvrna: 40%;
+  --dekor-dub: oklch(66% 0.075 70);
+  --dekor-antracit: oklch(36% 0.008 60);
+  --dekor-seda: oklch(62% 0.010 70);
+  --dekor-bila: oklch(86% 0.010 80);
+  --dekor-smrk: oklch(80% 0.055 82);
+  --dekor-orech: oklch(50% 0.060 55);
+  --prouzek-sirka: 3rem;
+  --prouzek-vyska: 9.5rem;
+  --bridlice-syta: oklch(44% 0.105 250);
+  --akce: var(--bridlice-syta);
+  --akce-text: var(--color-accent-ink);
+  --tlacitko-pozadi: var(--akce);
+  --tlacitko-text: var(--akce-text);
+  --tlacitko-okraj: var(--akce);
+  --tlacitko-pozadi-hover: var(--color-ink);
+  --tlacitko-text-hover: var(--color-paper);
+  --obrys-okraj: var(--color-ink);
+}
+
+body { color: var(--color-ink-2); line-height: 1.6; }
+h1, h2 { font-weight: var(--display-weight); color: var(--color-ink); }
+h3 { font-weight: var(--serif-small); color: var(--color-ink); }
+
+.skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-modal); background: var(--color-ink); color: var(--color-paper); padding: var(--space-xs) var(--space-md); }
+.skip:focus-visible { top: var(--space-md); }
+
+
+/* nav */
+.nav { position: relative; z-index: var(--z-sticky-nav); border-bottom: var(--rule-hair) solid var(--color-rule); background: var(--color-paper); }
+@media (min-width: 60.01rem) { .nav { position: sticky; top: 0; } }
+[data-slot] > img { filter: none; }
+.nav__in { display: flex; align-items: center; justify-content: space-between; min-height: var(--nav-h); gap: var(--space-lg); }
+.nav__levo { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
+.stitek-ukazka { padding: var(--space-3xs) var(--space-xs); border: var(--rule-hair) solid var(--color-card-edge); border-radius: var(--radius-pill); background: var(--color-card); font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
+.nav__znak { font: var(--serif-small) var(--text-lg)/1.1 var(--font-display); color: var(--color-ink); text-decoration: none; letter-spacing: var(--tracking-display); white-space: nowrap; }
+.nav nav { display: flex; align-items: center; gap: var(--space-lg); }
+.nav nav a:not(.btn) { color: var(--color-ink-2); text-decoration-color: transparent; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.nav nav a:not(.btn):hover { text-decoration-color: var(--color-accent); }
+
+/* controls (Uiverse rrr63 empty-cow-96: outline grows on hover, restyled to Atelier) */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--tlacitko-okraj); border-radius: var(--radius-pill); background: var(--tlacitko-pozadi); color: var(--tlacitko-text); font: 400 var(--text-md)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 0 0 0 var(--color-paper), 0 0 0 0 var(--color-ink); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--tlacitko-pozadi-hover); color: var(--tlacitko-text-hover); box-shadow: 0 0 0 4px var(--color-paper), 0 0 0 5px var(--color-ink); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; box-shadow: none; background: var(--tlacitko-pozadi); color: var(--tlacitko-text); }
+.btn--maly { min-height: 44px; padding: 0 var(--space-md); }
+.btn--obrys { background: transparent; color: var(--color-ink); border-color: var(--obrys-okraj); }
+.odkaz { color: var(--color-ink); text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; transition: text-decoration-thickness var(--dur-short) var(--ease-out); }
+.odkaz:hover { text-decoration-thickness: 2px; }
+main a:not(.btn):not(.odkaz) { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+
+/* hero */
+.hero { position: relative; isolation: isolate; min-height: calc(100svh - var(--nav-h) - var(--rule-hair)); display: grid; align-items: center; padding-block: var(--space-xl); }
+.air { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; background: var(--color-paper); opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
+.air.je { opacity: 1; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); background-size: 180px; opacity: 0.16; mix-blend-mode: multiply; pointer-events: none; }
+.hero__in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3xl); align-items: center; }
+.hero__text { display: grid; gap: var(--space-lg); align-content: center; }
+.hero h1 { font-size: var(--text-display); line-height: 1.02; max-width: 12ch; }
+.hodnoceni-radek { margin: calc(-1 * var(--space-sm)) 0 0; font-size: var(--text-sm); }
+.hodnoceni-radek a { color: var(--color-ink-2); text-decoration-color: var(--color-accent); }
+.akce { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
+
+.tisk { margin: 0; justify-self: start; display: grid; gap: var(--space-sm); }
+.stock { position: relative; border-radius: 2px; background: var(--fibre) 0 0 / 220px, linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade)); box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit); text-shadow: 0 1px 0 var(--lit); }
+.stock::before { content: ""; position: absolute; inset: 0.875rem; border: var(--rule-hair) solid var(--color-card-edge); pointer-events: none; }
+.tisk__karta { padding: var(--space-xl) var(--space-xl) var(--space-2xl); }
+.tisk__foto { position: relative; z-index: 1; height: min(64svh, 600px); aspect-ratio: 3 / 4; outline: var(--rule-hair) solid var(--color-card-edge); }
+.tisk__foto > img.f { display: none; }
+.stitek { font-size: var(--text-sm); color: var(--color-muted); min-height: 1.6em; }
+.stitek b, .stitek-pevny b { font-weight: 400; color: var(--color-ink); }
+.stitek .s { display: none; }
+
+/* the strips (Uiverse Yaya12085 rude-mouse-79 radio tabs, rebuilt as blotter strips on a rail) */
+.vzornik { border: 0; margin: var(--space-md) 0 0; padding: 0; min-width: 0; }
+.vzornik legend { padding: 0; margin-bottom: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.vzornik__lista { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); max-width: 30rem; }
+.prouzek { position: relative; display: flex; justify-content: center; cursor: pointer; filter: drop-shadow(1px 2px 2px var(--stin-prouzku)); }
+.prouzek__karta { display: flex; justify-content: center; align-items: flex-start; width: var(--prouzek-sirka); max-width: 100%; height: var(--prouzek-vyska); padding-top: var(--space-sm); box-sizing: border-box; background: var(--fibre) 0 0 / 220px, linear-gradient(to top, var(--dekor) 0%, var(--dekor) calc(var(--skvrna) - 6%), color-mix(in oklab, var(--dekor) 78%, var(--color-ink)) calc(var(--skvrna) - 1.5%), var(--color-card) var(--skvrna)); clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%); box-shadow: inset 1px 1px 0 var(--lit); transition: transform var(--dur-long) var(--ease-out); }
+.prouzek__text { writing-mode: vertical-rl; transform: rotate(180deg); font: var(--serif-small) var(--text-sm)/1 var(--font-display); color: var(--color-ink); }
+.d-dub { --dekor: var(--dekor-dub); } .d-antracit { --dekor: var(--dekor-antracit); } .d-seda { --dekor: var(--dekor-seda); } .d-bila { --dekor: var(--dekor-bila); } .d-smrk { --dekor: var(--dekor-smrk); } .d-orech { --dekor: var(--dekor-orech); }
+.prouzek:hover .prouzek__karta { transform: translateY(-6px); }
+.prouzek:has(input:checked) .prouzek__karta { transform: translateY(22px); }
+.prouzek::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--space-md) - 2px); width: 4px; height: 4px; transform: translateX(-50%); border-radius: 50%; background: var(--color-ink-2); }
+.prouzek input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.prouzek:has(input:checked)::after { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--space-md)); width: 1px; height: calc(var(--space-md) + 22px); background: var(--color-pencil); }
+.prouzek:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.prouzek:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+
+.hero:has(input[value="predsine"]:checked) .f-predsine,
+.hero:has(input[value="kuchyne"]:checked) .f-kuchyne,
+.hero:has(input[value="satny"]:checked) .f-satny,
+.hero:has(input[value="knihovny"]:checked) .f-knihovny,
+.hero:has(input[value="postele"]:checked) .f-postele,
+.hero:has(input[value="zahrada"]:checked) .f-zahrada { display: block; }
+.hero:has(input[value="predsine"]:checked) .s-predsine,
+.hero:has(input[value="kuchyne"]:checked) .s-kuchyne,
+.hero:has(input[value="satny"]:checked) .s-satny,
+.hero:has(input[value="knihovny"]:checked) .s-knihovny,
+.hero:has(input[value="postele"]:checked) .s-postele,
+.hero:has(input[value="zahrada"]:checked) .s-zahrada { display: inline; }
+
+/* where it is: a statement and a timetable of facts */
+
+/* the work as an index */
+.realizace { padding-block: var(--section-gap-l) 0; }
+.realizace__hlava { display: grid; gap: var(--space-sm); justify-items: start; padding-bottom: var(--space-lg); border-bottom: var(--rule-head) solid var(--color-ink); }
+.realizace__hlava p { color: var(--color-muted); }
+.index { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+.index__radek--hlavni { grid-column: 1 / -1; }
+.index__radek { display: grid; grid-template-columns: 168px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: var(--space-sm) var(--gap-columns); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.index__foto { display: block; line-height: 0; grid-row: 1 / span 2; }
+.index__text { align-self: end; }
+.index__radek > a:last-child { grid-column: 2; align-self: start; justify-self: start; }
+.index__radek img { width: 168px; aspect-ratio: 3 / 4; object-fit: cover; }
+.index__radek h3 { font-size: var(--text-title); }
+.index__text { display: grid; gap: var(--space-xs); }
+.index__radek .kde-v { color: var(--color-muted); }
+.index__radek--hlavni { grid-template-columns: 288px minmax(0, 1fr); padding-block: var(--space-lg); }
+.index__radek--hlavni img { width: 288px; }
+.index__radek--hlavni h3 { font-size: var(--text-2xl); font-weight: var(--display-weight); }
+
+/* one piece opened */
+.pripad { padding-block: var(--section-gap) 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; }
+.pripad__foto { grid-column: 1 / span 7; }
+.pripad__text { grid-column: 9 / span 4; }
+.pripad__foto { margin: 0; display: grid; gap: var(--space-sm); }
+.matted { aspect-ratio: 2 / 1; outline: var(--rule-hair) solid var(--color-rule); outline-offset: -1px; }
+.matted > img { object-position: 50% 18%; }
+.stitek-pevny { font-size: var(--text-sm); color: var(--color-muted); }
+.pripad__text { display: grid; gap: var(--space-md); }
+.pripad__text h2 { font-size: var(--text-section); }
+.pripad__text p { font-size: var(--text-lead); line-height: 1.5; }
+
+/* contact: the card */
+.kontakt { position: relative; isolation: isolate; margin-top: var(--section-gap-l); padding-block: var(--section-gap-s); background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); }
+.kontakt::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); background-size: 180px; opacity: 0.16; mix-blend-mode: multiply; pointer-events: none; }
+.kontakt__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; }
+.kontakt__hlava { grid-column: 1 / span 5; }
+.vizitka { grid-column: 7 / span 6; }
+.kontakt__hlava { display: grid; gap: var(--space-md); }
+.kontakt__hlava h2 { font-size: var(--text-section); max-width: 14ch; }
+.vizitka { padding: var(--space-2xl) var(--space-2xl) var(--space-xl); display: grid; gap: var(--space-sm); }
+.vizitka > * { position: relative; z-index: 1; }
+.vizitka__jmeno { font: var(--serif-small) var(--text-lg)/1.2 var(--font-display); color: var(--color-muted); }
+.vizitka__tel { font: var(--display-weight) var(--text-display-s)/1 var(--font-display); letter-spacing: var(--tracking-statement); color: var(--color-ink); text-decoration: none; }
+.vizitka__tel:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; }
+.vizitka__mail { font-size: var(--text-lead); color: var(--color-ink); text-decoration-color: var(--color-accent); justify-self: start; }
+.vizitka__adresa { margin: var(--space-md) 0 0; padding-top: var(--space-md); border-top: var(--rule-head) solid var(--color-ink); color: var(--color-ink); }
+.vizitka__drobne { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.vizitka__drobne a { color: var(--color-ink-2); text-decoration-color: var(--color-accent); }
+.kontakt__hlava p a { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+.hodnoceni { white-space: nowrap; }
+
+/* footer: a mast */
+.pata { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-2xl) var(--space-xl); background: var(--color-paper); }
+.pata .container { display: grid; gap: var(--space-lg); }
+.pata__znak { text-wrap: balance; margin: 0; font: var(--display-weight) var(--text-display)/1 var(--font-display); letter-spacing: var(--tracking-statement); color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
+.pata__odkazy { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
+.pata__odkazy a { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+.pata__drobne { font-size: var(--text-sm); color: var(--color-muted); }
+
+.lista-volat { display: none; }
+.js .lista-volat.schovana { opacity: 0; transform: translateY(150%); pointer-events: none; }
+
+@media (min-width: 60.01rem) and (max-height: 52rem) {
+  .prouzek { --prouzek-vyska: 8rem; --skvrna: 30%; }
+  .prouzek__text { font-size: var(--text-xs); }
+  .tisk__foto { height: min(56svh, 600px); }
+  .hero h1 { font-size: var(--text-display-s); }
+}
+@media (max-width: 60rem) {
+  .hero { min-height: 0; padding-block: var(--space-lg) var(--space-2xl); }
+  .hero__in { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .tisk__karta { padding: var(--space-md) var(--space-md) var(--space-lg); }
+  .tisk { justify-self: stretch; }
+  .tisk__karta { width: auto; }
+  .tisk__foto { height: 32svh; min-height: 220px; width: 100%; aspect-ratio: auto; }
+  .vzornik__lista { max-width: none; }
+  .index { grid-template-columns: minmax(0, 1fr); }
+  .index__radek, .index__radek--hlavni { grid-template-columns: 136px minmax(0, 1fr); gap: var(--space-xs) var(--gap-columns); }
+  .index__radek--hlavni h3 { font-size: var(--text-title); }
+  .index__radek > a:last-child { grid-column: 2; }
+  .pripad__foto, .pripad__text, .kontakt__hlava, .vizitka { grid-column: 1 / -1; }
+  .index__radek .index__foto { grid-row: span 2; }
+  .index__radek img, .index__radek--hlavni img { width: 136px; }
+  .nav nav a:not(.btn) { display: none; }
+  .lista-volat { display: flex; position: fixed; left: var(--space-md); right: var(--space-md); bottom: var(--space-md); z-index: var(--z-sticky); box-shadow: var(--shadow-card); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .pata { padding-bottom: calc(var(--space-2xl) + 72px); }
+}
+@media (max-width: 40rem) {
+  .nav .btn--maly { display: none; }
+  .vzornik__lista { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2xs); }
+  .prouzek { --prouzek-vyska: 9rem; --skvrna: 34%; }
+  .prouzek__text { font-size: var(--text-md); }
+  .vizitka { padding: var(--space-xl) var(--space-lg) var(--space-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prouzek__karta, .btn, .air, .lista-volat { transition: none; }
+}
