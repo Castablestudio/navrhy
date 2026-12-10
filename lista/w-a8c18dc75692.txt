@@ -1,0 +1,147 @@
+// Worker „nahledy“: počítadlo otevření náhledů a kliky na liště (navrhy.castable.cz).
+// Nasazení: dashboard Cloudflare → Workers & Pages → nahledy → Edit code → vložit tenhle soubor → Deploy.
+// Vazba: D1 „nahledy“ jako DB. Proměnné (nepovinné): PUVODY (čárkou oddělené povolené původy),
+// LIMIT_OTEVRENI a LIMIT_KLIK (denní strop na jeden náhled), RESEND_API_KEY + KOMU + ODESILATEL
+// (když jsou, přijde po kliku „spustit“ a „cena“ e-mail; bez nich se jen zapisuje do D1).
+// Neukládá IP adresu. „zarizeni“ je otisk z IP a prohlížeče se solí, která platí jeden den a pak se maže.
+
+const VYCHOZI_PUVODY = ['https://navrhy.castable.cz'];
+const SLUG = /^[a-z0-9][a-z0-9-]{1,79}$/;
+const VID = /^[a-f0-9-]{8,40}$/;
+const CO = new Set(['spustit', 'cena', 'panel']);
+const MAX_TELO = 2000;
+const ROBOT = /bot\b|bot\/|crawl|spider|headless|preview|scan|monitor|curl|wget|python|axios|node-fetch|undici|go-http|okhttp|java\/|facebookexternalhit|whatsapp\/|slack-imgproxy|google-inspectiontool|googleother|seznam screenshot|barracuda|proofpoint|mimecast|symantec|zscaler|safelinks|lighthouse|pagespeed|gtmetrix/i;
+
+const fmt = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Prague', dateStyle: 'short', timeStyle: 'medium' });
+const praha = (d = new Date()) => fmt.format(d).replace(',', '');           // RRRR-MM-DD HH:MM:SS
+
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+function puvody(env) {
+  const p = (env.PUVODY || '').split(',').map((s) => s.trim()).filter(Boolean);
+  return p.length ? p : VYCHOZI_PUVODY;
+}
+
+function hlavicky(puvod) {
+  return {
+    'access-control-allow-origin': puvod,
+    'access-control-allow-methods': 'POST, OPTIONS',
+    'access-control-allow-headers': 'content-type',
+    'access-control-max-age': '86400',
+    vary: 'Origin',
+    'cache-control': 'no-store',
+  };
+}
+
+function odpoved(stav, data, puvod) {
+  return new Response(JSON.stringify(data), {
+    status: stav,
+    headers: { 'content-type': 'application/json; charset=utf-8', ...(puvod ? hlavicky(puvod) : { 'cache-control': 'no-store' }) },
+  });
+}
+
+async function sul(db, den) {
+  let r = await db.prepare('SELECT hodnota FROM sul WHERE den = ?').bind(den).first();
+  if (r) return r.hodnota;
+  const nova = hex(crypto.getRandomValues(new Uint8Array(16)));
+  await db.batch([
+    db.prepare('INSERT OR IGNORE INTO sul (den, hodnota) VALUES (?, ?)').bind(den, nova),
+    db.prepare('DELETE FROM sul WHERE den < ?').bind(den),       // včerejší sůl pryč: otisk už nejde spočítat znovu
+  ]);
+  r = await db.prepare('SELECT hodnota FROM sul WHERE den = ?').bind(den).first();
+  return r.hodnota;
+}
+
+async function otisk(db, den, req) {
+  const ip = req.headers.get('cf-connecting-ip') || '';
+  const ua = req.headers.get('user-agent') || '';
+  const s = await sul(db, den);
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${s}|${ip}|${ua}`));
+  return hex(h).slice(0, 12);
+}
+
+async function posli(env, predmet, text) {
+  if (!env.RESEND_API_KEY || !env.KOMU) return;
+  try {
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: env.ODESILATEL || 'Náhledy <objednavky@castablestudio.com>', to: [env.KOMU], subject: predmet, text }),
+    });
+  } catch (e) { /* e-mail je navíc, zápis v D1 už je */ }
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    const puvod = req.headers.get('origin') || '';
+    const povoleny = puvody(env).includes(puvod);
+
+    if (req.method === 'GET' && url.pathname === '/') {
+      return new Response('nahledy ok\n', { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+    }
+    if (req.method === 'OPTIONS') {
+      return povoleny ? new Response(null, { status: 204, headers: hlavicky(puvod) }) : new Response(null, { status: 403 });
+    }
+    if (req.method !== 'POST' || !['/o', '/d', '/k'].includes(url.pathname)) {
+      return odpoved(404, { ok: false, duvod: 'adresa' });
+    }
+    if (!povoleny) return odpoved(403, { ok: false, duvod: 'puvod' });
+
+    if (Number(req.headers.get('content-length') || 0) > MAX_TELO) return odpoved(413, { ok: false, duvod: 'velikost' }, puvod);
+    const telo = await req.text();
+    if (telo.length > MAX_TELO) return odpoved(413, { ok: false, duvod: 'velikost' }, puvod);
+    let d;
+    try { d = JSON.parse(telo); } catch (e) { return odpoved(400, { ok: false, duvod: 'json' }, puvod); }
+    if (!d || typeof d !== 'object' || typeof d.n !== 'string' || !SLUG.test(d.n)) {
+      return odpoved(400, { ok: false, duvod: 'nahled' }, puvod);
+    }
+    const vid = typeof d.v === 'string' && VID.test(d.v) ? d.v : null;
+
+    const db = env.DB;
+    const nahled = await db.prepare('SELECT firma FROM nahled WHERE slug = ? AND aktivni = 1').bind(d.n).first();
+    if (!nahled) return odpoved(404, { ok: false, duvod: 'nahled' }, puvod);
+
+    const cas = praha();
+    const den = cas.slice(0, 10);
+    const ua = req.headers.get('user-agent') || '';
+    const robot = d.w === 1 || ROBOT.test(ua) || !ua ? 1 : 0;
+    const nas = d.ja === 1 ? 1 : 0;
+
+    if (url.pathname === '/d') {
+      const s = Number.isFinite(d.s) ? Math.max(0, Math.min(7200, Math.round(d.s))) : null;
+      if (!vid || s === null) return odpoved(400, { ok: false, duvod: 'doba' }, puvod);
+      const r = await db.prepare('UPDATE otevreni SET doba = MAX(COALESCE(doba, 0), ?) WHERE vid = ? AND slug = ?').bind(s, vid, d.n).run();
+      return odpoved(200, { ok: true, zmeneno: r.meta.changes }, puvod);
+    }
+
+    if (url.pathname === '/o') {
+      if (!vid) return odpoved(400, { ok: false, duvod: 'vid' }, puvod);
+      const limit = Number(env.LIMIT_OTEVRENI) || 300;
+      const pocet = await db.prepare('SELECT COUNT(*) AS n FROM otevreni WHERE slug = ? AND den = ?').bind(d.n, den).first();
+      if (pocet.n >= limit) return odpoved(429, { ok: false, duvod: 'limit' }, puvod);
+      const z = await otisk(db, den, req);
+      const r = await db.prepare(
+        'INSERT OR IGNORE INTO otevreni (slug, vid, cas, den, mobil, zarizeni, robot, nas) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      ).bind(d.n, vid, cas, den, d.m === 1 ? 1 : 0, z, robot, nas).run();
+      return odpoved(200, { ok: true, novy: r.meta.changes === 1 }, puvod);
+    }
+
+    // /k
+    if (typeof d.co !== 'string' || !CO.has(d.co)) return odpoved(400, { ok: false, duvod: 'co' }, puvod);
+    const limit = Number(env.LIMIT_KLIK) || 30;
+    const pocet = await db.prepare('SELECT COUNT(*) AS n FROM klik WHERE slug = ? AND den = ?').bind(d.n, den).first();
+    if (pocet.n >= limit) return odpoved(429, { ok: false, duvod: 'limit' }, puvod);
+    const pozn = typeof d.pozn === 'string' ? d.pozn.trim().slice(0, 1000) : '';
+    const z = await otisk(db, den, req);
+    await db.prepare(
+      'INSERT INTO klik (slug, vid, cas, den, co, poznamka, zarizeni, robot, nas) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    ).bind(d.n, vid, cas, den, d.co, pozn || null, z, robot, nas).run();
+    if (d.co !== 'panel' && !nas && !robot) {
+      const co = d.co === 'spustit' ? 'chce spustit web' : 'se ptá na cenu';
+      ctx.waitUntil(posli(env, `Náhled ${d.n}: ${nahled.firma} ${co}`,
+        `${nahled.firma} (${d.n}) ${co}.\nČas: ${cas}\n${pozn ? `Poznámka: ${pozn}\n` : ''}Náhled: https://navrhy.castable.cz/${d.n}/\n`));
+    }
+    return odpoved(200, { ok: true }, puvod);
+  },
+};
