@@ -1,0 +1,221 @@
+/* psychoporadna.cz: náhled nového webu (10. 12. 2026). Tokeny ve třech vrstvách, viz DESIGN.md. */
+:root {
+  /* základ */
+  --papir-50: #f3f5f1;
+  --deska-200: #dfe5dc;
+  --deska-300: #c6cfc2;
+  --inkoust-950: #0d1b30;
+  --inkoust-900: #13253f;
+  --inkoust-600: #4a5a70;
+  --inkoust-400: #8b98a8;
+  --inkoust-500: #7d8a9b;
+  --bila: #ffffff;
+  --pecet-600: #a3283a; /* barva pečeti na spisu: jediná sytá barva, jen pro akci */
+  --pecet-700: #8f2232;
+  --modr-700: #084a8c; /* jeho modrá z dnešního webu, jen odkazy */
+  /* význam */
+  --pozadi: var(--papir-50);
+  --pozadi-deska: var(--deska-200);
+  --pozadi-tma: var(--inkoust-950);
+  --list: var(--bila);
+  --text: var(--inkoust-900);
+  --text-tlumeny: var(--inkoust-600);
+  --text-na-tme: var(--papir-50);
+  --text-na-tme-tlumeny: var(--inkoust-400);
+  --cara: var(--deska-300);
+  --akce: var(--pecet-600);
+  --akce-hover: var(--pecet-700);
+  --akce-text: var(--bila);
+  --odkaz: var(--modr-700);
+  /* prvek */
+  --tlacitko-pozadi: var(--akce);
+  --tlacitko-pozadi-hover: var(--akce-hover);
+  --tlacitko-text: var(--akce-text);
+  --zalozka-pozadi: var(--pozadi-deska);
+  --zalozka-aktivni: var(--list);
+  --zalozka-znacka: var(--akce);
+  --pole-okraj: var(--inkoust-500);
+  --pole-chyba: #b3261e;
+  /* písmo a rozměry */
+  --pismo-nadpis: 'Spectral', Georgia, serif;
+  --pismo-text: 'IBM Plex Sans', system-ui, sans-serif;
+  --m-1: 4px; --m-2: 8px; --m-3: 12px; --m-4: 16px; --m-5: 20px; --m-6: 24px; --m-8: 32px; --m-10: 40px; --m-12: 48px; --m-16: 64px; --m-24: 96px; --m-32: 128px;
+  --sirka: 1232px;
+  --okraj: clamp(20px, 5vw, 64px);
+  --roh: 2px;
+  --hlavicka-vyska: 76px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hlavicka-vyska) + 16px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--pozadi); color: var(--text); font: 400 17px/1.6 var(--pismo-text); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--pismo-nadpis); font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.skryte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.obal { width: min(100% - 2 * var(--okraj), var(--sirka)); margin-inline: auto; }
+.cislo { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.preskocit { position: absolute; left: var(--m-4); top: -60px; background: var(--list); padding: var(--m-2) var(--m-4); z-index: 20; }
+.preskocit:focus { top: var(--m-4); }
+:focus-visible { outline: 2px solid var(--akce); outline-offset: 3px; }
+
+/* tlačítka (Uiverse Allyhere: obrys s odstupem při fokusu) */
+.akce { display: inline-flex; align-items: center; gap: var(--m-3); min-height: 52px; padding: 0 var(--m-6); background: var(--tlacitko-pozadi); color: var(--tlacitko-text); border: 0; border-radius: var(--roh); font: 500 17px/1 var(--pismo-text); text-decoration: none; cursor: pointer; transition: background-color .2s; }
+.akce:hover { background: var(--tlacitko-pozadi-hover); }
+.akce .sipka { width: 18px; height: 18px; transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+.akce:hover .sipka { transform: translateX(4px); }
+.akce--mala { min-height: 44px; padding: 0 var(--m-4); font-size: 16px; }
+
+/* hlavička */
+.hlavicka { position: sticky; top: 0; z-index: 10; background: var(--pozadi); border-bottom: 1px solid var(--cara); }
+.hlavicka .obal { display: flex; align-items: center; gap: var(--m-8); min-height: var(--hlavicka-vyska); }
+.jmeno { display: grid; text-decoration: none; line-height: 1.2; }
+.jmeno strong { font: 600 21px/1.1 var(--pismo-nadpis); }
+.jmeno span { font-size: 14px; color: var(--text-tlumeny); }
+.menu { display: flex; gap: var(--m-6); margin-left: auto; }
+.menu a { text-decoration: none; font-size: 16px; padding-block: var(--m-2); border-bottom: 1px solid transparent; }
+.menu a:hover { border-bottom-color: currentColor; }
+.telefon { text-decoration: none; font-weight: 500; }
+
+/* úvod: lékař jako karta do spisu vlevo, nadpis vpravo */
+.uvod { padding-block: var(--m-16) var(--m-24); }
+.uvod .obal { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--m-16); align-items: end; }
+.karta { margin: 0; background: var(--list); padding: var(--m-3) var(--m-3) var(--m-5); border: 1px solid var(--cara); max-width: 340px; }
+.karta img { width: 100%; aspect-ratio: 338 / 290; object-fit: cover; object-position: 50% 0; filter: saturate(.4); } /* jeho fotka: hlava a ramena, košile ztlumená, ať nepřebije tlačítko */
+.karta-tel { margin-top: var(--m-3); padding-top: var(--m-3); border-top: 1px solid var(--cara); font-weight: 600; font-size: 17px; text-decoration: none; color: var(--text); }
+.karta-tel:hover { color: var(--odkaz); }
+.karta figcaption { display: grid; gap: var(--m-1); padding: var(--m-4) var(--m-2) 0; }
+.karta strong { font: 600 22px/1.15 var(--pismo-nadpis); }
+.karta span { font-size: 15px; line-height: 1.45; color: var(--text-tlumeny); }
+.uvod h1 { font-size: clamp(48px, 6.4vw, 96px); max-width: 11ch; }
+.perex { margin-top: var(--m-6); font-size: 20px; line-height: 1.55; max-width: 34em; }
+.tlacitka { display: flex; flex-wrap: wrap; align-items: center; gap: var(--m-3) var(--m-6); margin-top: var(--m-8); }
+.fakta { display: flex; flex-wrap: wrap; gap: var(--m-2) var(--m-6); margin: var(--m-10) 0 0; padding: var(--m-4) 0 0; list-style: none; border-top: 1px solid var(--cara); font-size: 15px; color: var(--text-tlumeny); }
+
+/* sekce */
+.hlava-sekce { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--m-16); align-items: end; margin-bottom: var(--m-12); }
+.hlava-sekce h2, .lekar h2, .objednat h2 { font-size: clamp(36px, 4.2vw, 60px); }
+.hlava-sekce p { color: var(--text-tlumeny); max-width: 40em; }
+
+/* podpisový prvek: průvodce situacemi jako rozdělovač spisu (Uiverse zanina-yassine: záložky z rádií).
+   Záložka a její list jdou v HTML za sebou: na počítači mřížka (záložky vlevo, list vpravo), na telefonu list hned pod záložkou. */
+.situace { background: var(--pozadi-deska); padding-block: var(--m-24); }
+.rozdelovac { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: repeat(7, auto) 1fr; row-gap: var(--m-1); align-items: start; }
+.zalozka { grid-column: 1; grid-row: var(--rada); position: relative; z-index: 1; display: flex; align-items: center; min-height: 52px; padding: var(--m-3) var(--m-6) var(--m-3) var(--m-5); background: var(--zalozka-pozadi); border: 1px solid var(--cara); border-right: 0; border-left: 4px solid transparent; margin-right: -1px; font-weight: 500; cursor: pointer; transition: background-color .2s; }
+.rozdelovac > label:first-of-type { margin-top: var(--m-6); }
+.zalozka:hover { background: color-mix(in srgb, var(--zalozka-aktivni) 55%, var(--zalozka-pozadi)); }
+.zalozka-pr:checked + .zalozka { background: var(--zalozka-aktivni); border-left-color: var(--zalozka-znacka); }
+.zalozka-pr:focus-visible + .zalozka { outline: 2px solid var(--akce); outline-offset: -2px; }
+/* list papíru; druhý list pod ním je ostrý posun, ne stín */
+.list { grid-column: 2; grid-row: 1 / -1; display: none; gap: var(--m-5); align-content: start; min-height: 412px; padding: var(--m-12); background: var(--list); border: 1px solid var(--cara); box-shadow: 10px 10px 0 -1px var(--list), 10px 10px 0 0 var(--cara); }
+.zalozka-pr:checked + .zalozka + .list { display: grid; animation: list .28s cubic-bezier(.2,.7,.2,1); }
+.list h3 { font-size: clamp(30px, 3vw, 42px); max-width: 16ch; }
+.list p { font-size: 19px; line-height: 1.6; max-width: 36em; }
+.list .akce { justify-self: start; margin-top: var(--m-4); }
+@keyframes list { from { opacity: 0; transform: translateY(6px); } }
+
+/* kdo může objednat */
+.kdo { padding-block: var(--m-24); }
+.kdo .obal { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--m-16); }
+.kdo h2 { font-size: clamp(36px, 4.2vw, 60px); }
+.kdo-text { display: grid; gap: var(--m-4); font-size: 19px; }
+.zadavatele { margin: 0 0 var(--m-4); font: 500 28px/1.3 var(--pismo-nadpis); max-width: 24ch; }
+
+/* postup: skutečné pořadí tří kroků, krátce nad kontakty */
+.kroky { margin: 0; padding: 0; list-style: none; counter-reset: krok; display: grid; gap: var(--m-3); }
+.kroky li { counter-increment: krok; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--m-2); }
+.kroky li::before { content: counter(krok) "."; font: 500 20px/1.4 var(--pismo-nadpis); color: var(--text-tlumeny); }
+
+/* lékař */
+.lekar { padding-block: var(--m-24); }
+.lekar .obal { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--m-16); align-items: center; }
+.lekar-text { display: grid; gap: var(--m-5); }
+.lekar-text p { font-size: 19px; max-width: 34em; }
+.kancelar { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: 1fr 1fr; gap: var(--m-3); max-width: 420px; justify-self: end; }
+.kancelar img { width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--cara); }
+.kancelar-hlavni { grid-row: 1 / 3; aspect-ratio: 200 / 356; }
+
+
+/* objednat (Uiverse Allyhere: pole s popiskem, chyba jen po pokusu o odeslání) */
+.objednat { background: var(--pozadi-deska); padding-block: var(--m-24); }
+.objednat .obal { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--m-16); align-items: start; }
+.objednat-info { display: grid; gap: var(--m-5); }
+.objednat-info > p { color: var(--text-tlumeny); max-width: 30em; }
+.kontakty { display: grid; gap: var(--m-3); margin: var(--m-4) 0 0; }
+.kontakty div { display: grid; grid-template-columns: 80px minmax(0, 1fr); }
+.kontakty dt { color: var(--text-tlumeny); }
+.kontakty dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.diskretne { font-family: var(--pismo-nadpis); font-size: 20px; }
+.formular { display: grid; gap: var(--m-5); padding: var(--m-10); background: var(--list); border: 1px solid var(--cara); }
+.vybrano:empty { display: none; }
+.vybrano { padding: var(--m-3) var(--m-4); background: var(--pozadi); border-left: 4px solid var(--akce); font-weight: 500; }
+.pole { display: grid; gap: var(--m-2); }
+.pole label { font-weight: 500; font-size: 16px; }
+.pole label span { font-weight: 400; color: var(--text-tlumeny); }
+.pole input, .pole select, .pole textarea { width: 100%; min-height: 52px; padding: var(--m-3) var(--m-4); border: 1px solid var(--pole-okraj); border-radius: var(--roh); background: var(--list); color: var(--text); font: 400 17px/1.4 var(--pismo-text); }
+.pole textarea { resize: vertical; }
+.pole :is(input, select, textarea):focus-visible { outline: 2px solid var(--akce); outline-offset: 2px; }
+.pole :is(input, textarea):user-invalid { border-color: var(--pole-chyba); }
+.pole-dve { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--m-4); }
+.formular .akce { justify-self: start; }
+.pozn { font-size: 15px; color: var(--text-tlumeny); }
+.hlaska:empty { display: none; }
+.hlaska { color: var(--text-tlumeny); }
+
+/* patička */
+.paticka { background: var(--pozadi-tma); color: var(--text-na-tme); padding-block: var(--m-12); font-size: 16px; }
+.paticka .obal { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--m-6) var(--m-16); }
+.paticka strong { font: 600 22px/1.2 var(--pismo-nadpis); }
+.paticka p { color: var(--text-na-tme-tlumeny); margin-top: var(--m-2); }
+.paticka .obal > div:nth-child(2) { display: grid; gap: var(--m-1); text-align: right; }
+.paticka a { text-decoration: none; }
+.paticka .podpis { grid-column: 1 / -1; padding-top: var(--m-6); border-top: 1px solid color-mix(in srgb, var(--text-na-tme) 18%, transparent); font-size: 14px; }
+
+@media (max-width: 1100px) {
+  .menu { display: none; }
+  .telefon { margin-left: auto; }
+}
+@media (max-width: 860px) {
+  :root { --hlavicka-vyska: 64px; }
+  body { font-size: 16px; }
+  .hlavicka .obal { gap: var(--m-4); }
+  .jmeno strong { font-size: 18px; }
+  .jmeno span { font-size: 13px; }
+  .telefon { display: none; }
+  .akce--mala { margin-left: auto; min-height: 40px; padding: 0 var(--m-3); font-size: 15px; }
+  /* telefon: nadpis, perex, karta lékaře s telefonem, tlačítko přes celou šířku */
+  .uvod { padding-block: var(--m-10) var(--m-16); }
+  .uvod .obal { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+  .uvod .text { display: contents; }
+  .uvod h1 { order: 1; }
+  .perex { order: 2; }
+  .karta { order: 3; margin-top: var(--m-8); display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--m-4); align-items: center; max-width: none; padding: var(--m-2); }
+  .tlacitka { order: 4; margin-top: var(--m-4); }
+  .tlacitka .akce { width: 100%; justify-content: center; }
+  .fakta { order: 5; margin-top: var(--m-8); }
+  .karta-tel { margin-top: var(--m-2); padding-top: var(--m-2); font-size: 16px; }
+  .karta figcaption { padding: 0; }
+  .karta strong { font-size: 19px; }
+  .karta span { font-size: 14px; }
+  .uvod h1 { font-size: clamp(44px, 12.5vw, 60px); }
+  .perex { font-size: 18px; }
+  .hlava-sekce, .kdo .obal, .lekar .obal, .objednat .obal { grid-template-columns: minmax(0, 1fr); gap: var(--m-6); }
+  .situace, .kdo, .lekar, .objednat { padding-block: var(--m-16); }
+  .kdo-text { font-size: 17px; }
+  .zadavatele { font-size: 24px; }
+  /* rozdělovač na telefonu: záložky pod sebou přes celou šířku, list hned pod vybranou */
+  .rozdelovac { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .zalozka { grid-column: 1; grid-row: auto; margin: 0; border-right: 1px solid var(--cara); min-height: 48px; padding: var(--m-2) var(--m-4); font-size: 16px; }
+  .rozdelovac > label:first-of-type { margin-top: 0; }
+  .list { grid-column: 1; grid-row: auto; min-height: 0; padding: var(--m-6); margin-bottom: var(--m-3); box-shadow: none; border-top: 0; }
+  .list p { font-size: 17px; }
+  .formular { padding: var(--m-6); }
+  .pole-dve { grid-template-columns: minmax(0, 1fr); }
+  .paticka .obal { grid-template-columns: minmax(0, 1fr); }
+  .paticka .obal > div:nth-child(2) { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
