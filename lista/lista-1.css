@@ -1,0 +1,85 @@
+/* Lišta nad náhledem webu (navrhy.castable.cz). Barvy z castable.cz: #111 pozadí, #f4f4f4 text, #a3a3a3 tlumený.
+   Stránka je obal: lišta nahoře, pod ní celý web firmy v rámu. Web sám se nemění. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden;
+  background: #111; color: #f4f4f4;
+  font: 400 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+.web { flex: 1 1 auto; min-height: 0; width: 100%; border: 0; display: block; background: #fff; }
+
+.lista { flex: 0 0 auto; position: relative; z-index: 2; background: #111; border-bottom: 1px solid #2a2a2a; }
+.lista__radek { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 10px 8px 20px; }
+.lista__text { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
+.lista__popis, .lista__slib { margin: 0; color: #a3a3a3; white-space: nowrap; }
+.lista__popis { overflow: hidden; text-overflow: ellipsis; }
+.lista__popis b { font-weight: 500; color: #f4f4f4; }
+.lista__slib::before { content: "·"; margin-right: 10px; color: #6b6b6b; }
+.lista__akce { flex: 0 0 auto; display: flex; gap: 8px; }
+
+.lista__btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid #3d3d3d;
+  background: transparent; color: #f4f4f4; font: inherit; font-weight: 500; line-height: 1; white-space: nowrap;
+  cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;
+}
+.lista__btn:hover { border-color: #7a7a7a; }
+.lista__btn--hlavni { background: #fff; border-color: #fff; color: #111; font-weight: 600; }
+.lista__btn--hlavni:hover { background: #e4e4e4; border-color: #e4e4e4; }
+.lista__btn:disabled { opacity: .6; cursor: default; }
+.lista__btn:focus-visible, .lista__skryt:focus-visible, .lista__ousko:focus-visible, .lista__pole:focus-visible, .lista__panel a:focus-visible, .lista__panel h2:focus-visible {
+  outline: 2px solid #fff; outline-offset: 2px;
+}
+.lista__skryt {
+  appearance: none; flex: 0 0 auto; width: 40px; height: 40px; border: 0; border-radius: 999px; background: transparent;
+  color: #a3a3a3; font: 400 22px/1 system-ui, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.lista__skryt:hover { color: #f4f4f4; background: #1c1c1c; }
+
+/* Skrytá lišta: zůstane jen malé tlačítko v rohu. */
+.lista__ousko {
+  appearance: none; display: none; position: fixed; z-index: 3; top: 10px; right: 10px; height: 36px; padding: 0 14px;
+  border: 1px solid #3d3d3d; border-radius: 999px; background: #111; color: #f4f4f4; font: inherit; font-weight: 500;
+  cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .28);
+}
+.lista-skryta .lista { display: none; }
+.lista-skryta .lista__ousko { display: inline-flex; align-items: center; }
+
+/* Panel pod lištou. */
+.lista__zaves { position: fixed; inset: 0; z-index: 1; background: rgba(0, 0, 0, .5); }
+.lista__panel {
+  position: absolute; top: 100%; right: 12px; width: min(440px, calc(100vw - 24px)); margin-top: 10px; padding: 20px;
+  background: #1c1c1c; border: 1px solid #2e2e2e; border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); overflow: auto;
+}
+.lista__panel[hidden], .lista__zaves[hidden] { display: none; }
+.lista__panel h2 { margin: 0 0 8px; font-size: 18px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; color: #fff; outline-offset: 4px; }
+.lista__panel p { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: #d6d6d6; }
+.lista__panel a { color: #fff; }
+.lista__popisek { display: block; margin: 0 0 6px; font-size: 14px; color: #d6d6d6; }
+.lista__pole {
+  display: block; width: 100%; min-height: 84px; margin: 0 0 16px; padding: 10px 12px; resize: vertical;
+  background: #111; color: #f4f4f4; border: 1px solid #3d3d3d; border-radius: 10px; font: inherit; font-size: 16px; line-height: 1.4;
+}
+.lista__panel .lista__akce { flex-wrap: wrap; }
+.lista__panel .lista__btn { height: 44px; }
+
+@media (max-width: 719.98px) {
+  .lista__radek { display: grid; grid-template-columns: 1fr 40px; grid-template-areas: "text text" "akce skryt"; gap: 6px 6px; min-height: 0; padding: 9px 6px 10px 12px; }
+  .lista__text { grid-area: text; padding-right: 6px; }
+  .lista__popis { display: none; }
+  .lista__slib { white-space: normal; font-size: 13px; line-height: 1.3; }
+  .lista__slib::before { content: none; }
+  .lista__skryt { grid-area: skryt; height: 44px; }
+  .lista > .lista__radek > .lista__akce { grid-area: akce; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .lista > .lista__radek > .lista__akce .lista__btn { height: 44px; padding: 0 8px; }
+  .lista > .lista__radek > .lista__akce .lista__btn--hlavni { order: -1; }
+  .lista__panel { left: 12px; right: 12px; width: auto; }
+}
+@media (max-width: 359.98px) {
+  .lista > .lista__radek > .lista__akce .lista__btn { font-size: 13px; padding: 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .lista__btn { transition: none; } }
