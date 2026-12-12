@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="cs" data-nahled="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ukázka: funkce, které webu přidají výsledek (Castable)</title>
+<style>
+:root { --fn-akcent:#1f5e3b; --fn-plocha:#f2f0ea; --fn-cara:#dcd8cf; --fn-roh:10px; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:#1b1d1f; background:#faf9f6; line-height:1.55; font-size:17px; }
+.pruh { background:#1b1d1f; color:#fff; font-size:14px; padding:10px 20px; text-align:center; }
+header, .blok, footer { max-width:1180px; margin:0 auto; padding:0 20px; }
+header { padding-top:56px; padding-bottom:24px; }
+h1 { font-size:clamp(30px,5vw,48px); line-height:1.08; letter-spacing:-.02em; margin:0 0 14px; max-width:16ch; }
+header p { max-width:60ch; color:#4d5257; margin:0; }
+nav { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+nav a { color:#1b1d1f; background:#fff; border:1px solid #dcd8cf; border-radius:99px; padding:10px 16px; text-decoration:none; font-weight:600; font-size:15px; min-height:44px; display:inline-flex; align-items:center; }
+.blok { display:grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap:48px; padding-top:56px; padding-bottom:56px; border-top:1px solid #e6e2d9; align-items:start; }
+.znacka { font-weight:700; color:#1f5e3b; margin:0 0 6px; font-size:15px; }
+.blok h2 { font-size:clamp(26px,3.6vw,36px); line-height:1.12; letter-spacing:-.015em; margin:0 0 12px; }
+.uvod { color:#4d5257; margin:0 0 20px; }
+.prinos h3 { font-size:16px; margin:18px 0 6px; }
+.prinos ul { margin:0; padding-left:20px; }
+.prinos li { margin-bottom:6px; }
+.vyber { display:block; margin-top:24px; font-weight:600; font-size:15px; }
+.vyber select { display:block; margin-top:6px; font:inherit; font-weight:400; padding:12px 14px; border:1.5px solid #dcd8cf; border-radius:10px; background:#fff; min-height:48px; width:100%; max-width:320px; }
+.text { position:sticky; top:24px; }
+footer { padding-top:32px; padding-bottom:56px; border-top:1px solid #e6e2d9; color:#4d5257; font-size:15px; }
+@media (max-width: 900px) { .blok { grid-template-columns:minmax(0,1fr); gap:24px; } .text { position:static; } }
+/* Bloky A (servisní připomínky) a B (poptávka s rozpočtem). Barvy a písmo bere z webu přes proměnné:
+   --fn-akcent, --fn-akcent-text, --fn-text, --fn-tlumene, --fn-pozadi, --fn-plocha, --fn-cara, --fn-pismo, --fn-nadpisy, --fn-roh */
+.fn-poptavka, .fn-pripominky {
+  --_a: var(--fn-akcent, #1f5e3b); --_at: var(--fn-akcent-text, #fff); --_t: var(--fn-text, #1b1d1f);
+  --_m: var(--fn-tlumene, #5b6166); --_bg: var(--fn-pozadi, #fff); --_p: var(--fn-plocha, #f4f3ef);
+  --_c: var(--fn-cara, #d9d6cf); --_r: var(--fn-roh, 10px);
+  font-family: var(--fn-pismo, system-ui, -apple-system, "Segoe UI", sans-serif); color: var(--_t);
+  background: var(--_bg); border: 1px solid var(--_c); border-radius: calc(var(--_r) + 8px);
+  position: relative; padding: clamp(20px, 4vw, 40px); max-width: 720px; margin: 0 auto; box-sizing: border-box; line-height: 1.5; font-size: 17px;
+}
+.fn-poptavka *, .fn-pripominky * { box-sizing: border-box; }
+.fn-nadpis { font-family: var(--fn-nadpisy, inherit); font-size: clamp(24px, 4.4vw, 34px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+.fn-podnadpis { margin: 0 0 20px; color: var(--_m); }
+.fn-prubeh { height: 4px; background: var(--_p); border-radius: 4px; overflow: hidden; margin-bottom: 24px; }
+.fn-prubeh span { display: block; height: 100%; width: 0; background: var(--_a); transition: width .3s ease; }
+.fn-otazka { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fn-otazka legend { font-size: 20px; font-weight: 650; margin-bottom: 16px; padding: 0; }
+.fn-cislo { display: block; font-size: 14px; font-weight: 500; color: var(--_m); margin-bottom: 4px; }
+.fn-volby { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.fn-volba { text-align: left; font: inherit; color: inherit; background: var(--_bg); border: 1.5px solid var(--_c); border-radius: var(--_r);
+  padding: 14px 16px; min-height: 56px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: border-color .15s, background .15s; }
+.fn-volba strong { font-weight: 600; }
+.fn-volba span { font-size: 15px; color: var(--_m); }
+.fn-volba:hover { border-color: var(--_a); }
+.fn-volba[aria-pressed="true"] { border-color: var(--_a); background: var(--_p); }
+.fn-volba:focus-visible, .fn-dal:focus-visible, .fn-zpet:focus-visible, .fn-poptavka input:focus-visible, .fn-pripominky input:focus-visible, .fn-pripominky select:focus-visible, .fn-zalozka:focus-visible {
+  outline: 3px solid var(--_a); outline-offset: 2px; }
+.fn-cislo-pole { display: flex; align-items: center; gap: 10px; }
+.fn-cislo-pole input { font: inherit; font-size: 22px; width: 160px; padding: 12px 14px; border: 1.5px solid var(--_c); border-radius: var(--_r); background: var(--_bg); color: inherit; }
+.fn-jednotka { font-size: 18px; color: var(--_m); }
+.fn-napoveda { color: var(--_m); font-size: 15px; margin: 10px 0 0; }
+.fn-chyba { color: #b3261e; font-size: 15px; min-height: 1px; margin: 8px 0 0; }
+.fn-chyba:empty { margin: 0; }
+.fn-akce { display: flex; gap: 10px; justify-content: space-between; margin-top: 20px; flex-wrap: wrap; }
+.fn-dal { font: inherit; font-weight: 600; background: var(--_a); color: var(--_at); border: 0; border-radius: var(--_r); padding: 14px 22px; min-height: 48px; cursor: pointer; margin-left: auto; }
+.fn-zpet { font: inherit; background: none; border: 0; color: var(--_m); padding: 14px 4px; min-height: 48px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.fn-vysledek { background: var(--_p); border-radius: var(--_r); padding: 20px; margin-bottom: 20px; }
+.fn-vysledek-popis { margin: 0; color: var(--_m); font-size: 15px; }
+.fn-cena { font-family: var(--fn-nadpisy, inherit); font-size: clamp(26px, 5vw, 36px); font-weight: 700; margin: 4px 0; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.fn-poznamka { margin: 0; font-size: 15px; color: var(--_m); }
+.fn-ukazka { margin: 10px 0 0; font-size: 14px; color: var(--_m); border-left: 3px solid var(--_a); padding-left: 10px; }
+.fn-kontakt h3, .fn-hotovo h3 { font-size: 20px; margin: 0 0 6px; }
+.fn-shrnuti { color: var(--_m); font-size: 15px; margin: 0 0 14px; }
+.fn-kontakt label, .fn-pripominky label { display: block; font-weight: 600; font-size: 15px; margin: 12px 0 4px; }
+.fn-nepovinne { font-weight: 400; color: var(--_m); }
+.fn-kontakt input:not([type="file"]), .fn-pripominky input:not([type="checkbox"]), .fn-pripominky select {
+  font: inherit; width: 100%; padding: 12px 14px; border: 1.5px solid var(--_c); border-radius: var(--_r); background: var(--_bg); color: inherit; min-height: 48px; }
+.fn-kontakt input[type="file"] { font: inherit; font-size: 15px; max-width: 100%; }
+.fn-kontakt .fn-dal { margin-top: 18px; width: 100%; }
+.fn-hotovo { outline: none; }
+.fn-skryte { position: absolute !important; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* A: servisní připomínky */
+.fn-zalozky { display: flex; gap: 4px; background: var(--_p); padding: 4px; border-radius: calc(var(--_r) + 4px); margin-bottom: 20px; }
+.fn-zalozka { flex: 1; font: inherit; font-size: 15px; font-weight: 600; background: none; border: 0; border-radius: var(--_r); padding: 10px 8px; min-height: 44px; cursor: pointer; color: var(--_m); }
+.fn-zalozka[aria-selected="true"] { background: var(--_bg); color: var(--_t); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.fn-souhlas { display: flex; gap: 10px; align-items: flex-start; font-weight: 400 !important; font-size: 15px !important; margin-top: 14px !important; }
+.fn-souhlas input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--_a); }
+.fn-pripominky form .fn-dal { margin-top: 18px; width: 100%; }
+.fn-mail { border: 1px solid var(--_c); border-radius: var(--_r); overflow: hidden; background: #fff; color: #1b1d1f; }
+.fn-mail-hlava { background: var(--_p); padding: 12px 16px; font-size: 14px; color: var(--_m); border-bottom: 1px solid var(--_c); }
+.fn-mail-hlava b { color: var(--_t); font-weight: 600; }
+.fn-mail-telo { padding: 18px 16px; font-size: 16px; }
+.fn-mail-telo p { margin: 0 0 12px; }
+.fn-mail-tlacitko { display: inline-block; background: var(--_a); color: var(--_at); text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: var(--_r); }
+.fn-mail-pata { font-size: 13px; color: var(--_m); border-top: 1px solid var(--_c); padding: 10px 16px; }
+.fn-tabulka-obal { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--_c); border-radius: var(--_r); }
+.fn-tabulka { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+.fn-tabulka th, .fn-tabulka td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--_c); }
+.fn-tabulka th { font-size: 13px; color: var(--_m); font-weight: 600; background: var(--_p); }
+.fn-tabulka tr:last-child td { border-bottom: 0; }
+.fn-stitek { display: inline-block; font-size: 13px; padding: 2px 8px; border-radius: 99px; background: var(--_p); white-space: nowrap; }
+.fn-stitek.fn-brzy { background: var(--_a); color: var(--_at); }
+.fn-souhrn-cisla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.fn-souhrn-cisla div { background: var(--_p); border-radius: var(--_r); padding: 12px; }
+.fn-souhrn-cisla b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.fn-souhrn-cisla span { display: block; font-size: 13px; line-height: 1.3; color: var(--_m); }
+@media (max-width: 480px) {
+  .fn-poptavka, .fn-pripominky { border-radius: var(--_r); font-size: 16px; }
+  .fn-souhrn-cisla { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .fn-souhrn-cisla b { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .fn-prubeh span, .fn-volba { transition: none; } }
+@media (max-width: 560px) {
+  .fn-tabulka { min-width: 0; }
+  .fn-tabulka th:nth-child(2), .fn-tabulka td:nth-child(2) { display: none; }
+  .fn-tabulka th, .fn-tabulka td { padding: 10px 8px; }
+}
+
+</style>
+</head>
+<body>
+<div class="pruh">Ukázka Castable. Firma i zákazníci jsou vymyšlení, ceny jsou ukázkové. Nic se neodesílá.</div>
+<header>
+  <h1>Web, který majiteli šetří čas</h1>
+  <p>Dvě funkce, které dáme do náhledu webu každé firmy podle oboru. Obě běží rovnou na jejím webu, s jejími službami. Vyzkoušejte je jako zákazník.</p>
+  <nav aria-label="Funkce"><a href="#poptavka">Poptávka s cenou</a><a href="#pripominky">Servisní připomínky</a></nav>
+</header>
+<main>
+<section class="blok" id="poptavka">
+  <div class="text">
+    <p class="znacka">Funkce B</p>
+    <h2>Poptávka, ve které je všechno</h2>
+    <p class="uvod">Zákazník odpoví na tři nebo čtyři otázky, hned vidí orientační cenu a pošle poptávku i s fotkou. Majitel dostane hotové zadání.</p>
+    <div class="prinos"><h3>Ušetří majiteli čas</h3><ul><li>Nejezdíte na obhlídky k lidem, kterým je cena moc vysoká. Rozpětí vidí dřív, než vám zavolají.</li><li>Žádné volání tam a zpátky kvůli rozměrům a fotkám. Všechno je v poptávce.</li><li>Odpovídáte jen na poptávky, které dávají smysl.</li></ul><h3>Přinese peníze</h3><ul><li>Zákazník, který v noci hledá cenu, nechá poptávku vám, a ne firmě, která cenu neukáže.</li></ul></div>
+    <label class="vyber">Obor <select data-prepinac="poptavka"><option value="strechy">Střechy</option><option value="okna">Okna</option><option value="vrata">Brány a vrata</option><option value="kuchyne">Kuchyně a truhláři</option><option value="rekonstrukce">Rekonstrukce</option><option value="energie">Fotovoltaika</option></select></label>
+  </div>
+  <div class="zive"><div class="ob" data-ob="strechy"><div class="fn-poptavka" data-firma="Ukázková firma s.r.o." data-web="ukazkova-firma.cz"></div><script type="application/json" class="fn-poptavka-nastaveni">{"nadpis": "Kolik bude stát nová střecha?", "podnadpis": "Čtyři otázky a hned uvidíte orientační cenu. Pak pošlete poptávku i s fotkou.", "kroky": [{"id": "prace", "kratce": "Práce", "otazka": "Co potřebujete?", "moznosti": [{"text": "Nová střecha", "popis": "novostavba nebo úplná výměna", "za_jednotku": [1900, 3600]}, {"text": "Výměna krytiny", "popis": "krov zůstává", "za_jednotku": [1300, 2600]}, {"text": "Oprava", "popis": "zatéká, posunuté tašky", "za_jednotku": [250, 700]}]}, {"id": "plocha", "kratce": "Plocha", "otazka": "Jak velká je střecha?", "typ": "cislo", "jednotka": "m²", "min": 10, "max": 2000, "vychozi": 150, "napoveda": "Stačí odhad. Rodinný dům mívá 120 až 200 m² střechy."}, {"id": "krytina", "kratce": "Krytina", "otazka": "Jakou krytinu chcete?", "moznosti": [{"text": "Betonová taška", "koef": 1}, {"text": "Pálená taška", "koef": 1.2}, {"text": "Plech", "koef": 0.9}, {"text": "Ještě nevím", "koef": 1.05}]}, {"id": "tvar", "kratce": "Tvar", "otazka": "Jaký má střecha tvar?", "moznosti": [{"text": "Sedlová", "popis": "dvě plochy", "koef": 1}, {"text": "Valbová", "popis": "čtyři plochy", "koef": 1.12}, {"text": "Členitá", "popis": "vikýře, úžlabí", "koef": 1.25}]}], "cena": {"poznamka": "Orientační rozpětí včetně materiálu a práce. Přesnou cenu řekneme po obhlídce.", "minimum": 5000}, "fotka": "Fotka střechy", "odeslat": "Poslat poptávku"}</script></div><div class="ob" data-ob="okna" hidden><div class="fn-poptavka" data-firma="Ukázková firma s.r.o." data-web="ukazkova-firma.cz"></div><script type="application/json" class="fn-poptavka-nastaveni">{"nadpis": "Kolik budou stát nová okna?", "podnadpis": "Tři otázky a hned uvidíte orientační cenu včetně montáže.", "kroky": [{"id": "pocet", "kratce": "Oken", "otazka": "Kolik oken chcete vyměnit?", "typ": "cislo", "jednotka": "oken", "min": 1, "max": 200, "vychozi": 8, "napoveda": "Balkonové dveře počítejte jako dvě okna."}, {"id": "material", "kratce": "Materiál", "otazka": "Z čeho mají být?", "moznosti": [{"text": "Plast", "za_jednotku": [9000, 15000]}, {"text": "Dřevo", "za_jednotku": [16000, 26000]}, {"text": "Hliník", "za_jednotku": [20000, 34000]}]}, {"id": "sklo", "kratce": "Sklo", "otazka": "Jaké zasklení?", "moznosti": [{"text": "Dvojsklo", "koef": 1}, {"text": "Trojsklo", "popis": "tepleji, tišeji", "koef": 1.12}]}], "cena": {"poznamka": "Orientační rozpětí pro okno běžné velikosti s montáží. Přesnou cenu řekneme po zaměření.", "minimum": 9000}, "fotka": "Fotka oken", "odeslat": "Poslat poptávku"}</script></div><div class="ob" data-ob="vrata" hidden><div class="fn-poptavka" data-firma="Ukázková firma s.r.o." data-web="ukazkova-firma.cz"></div><script type="application/json" class="fn-poptavka-nastaveni">{"nadpis": "Kolik bude stát brána nebo vrata?", "podnadpis": "Tři otázky a hned uvidíte orientační cenu.", "kroky": [{"id": "typ", "kratce": "Typ", "otazka": "Co potřebujete?", "moznosti": [{"text": "Posuvná brána", "za_jednotku": [60000, 120000]}, {"text": "Křídlová brána", "za_jednotku": [35000, 80000]}, {"text": "Garážová vrata", "za_jednotku": [40000, 90000]}]}, {"id": "pohon", "kratce": "Pohon", "otazka": "Chcete pohon na dálkové ovládání?", "moznosti": [{"text": "Ano", "navic": [15000, 30000]}, {"text": "Ne", "navic": [0, 0]}]}, {"id": "montaz", "kratce": "Montáž", "otazka": "Je hotový podklad (základ, sloupky)?", "moznosti": [{"text": "Ano"}, {"text": "Ne, potřebuji i to", "navic": [10000, 25000]}, {"text": "Nevím", "navic": [0, 15000]}]}], "cena": {"poznamka": "Orientační rozpětí s montáží. Přesnou cenu řekneme po obhlídce."}, "fotka": "Fotka místa", "odeslat": "Poslat poptávku"}</script></div><div class="ob" data-ob="kuchyne" hidden><div class="fn-poptavka" data-firma="Ukázková firma s.r.o." data-web="ukazkova-firma.cz"></div><script type="application/json" class="fn-poptavka-nastaveni">{"nadpis": "Kolik bude stát kuchyň na míru?", "podnadpis": "Tři otázky a hned uvidíte orientační cenu. Pak pošlete fotku nebo plánek.", "kroky": [{"id": "delka", "kratce": "Délka linky", "otazka": "Jak dlouhá má být linka?", "typ": "cislo", "jednotka": "m", "min": 1, "max": 30, "vychozi": 4, "napoveda": "U kuchyně do L sečtěte obě strany."}, {"id": "tvar", "kratce": "Tvar", "otazka": "Jaký tvar?", "moznosti": [{"text": "Rovná", "za_jednotku": [28000, 45000]}, {"text": "Do L", "za_jednotku": [32000, 52000]}, {"text": "S ostrůvkem", "za_jednotku": [38000, 62000], "navic": [30000, 60000]}]}, {"id": "dvirka", "kratce": "Dvířka", "otazka": "Jaká dvířka?", "moznosti": [{"text": "Lamino", "koef": 1}, {"text": "Lak", "koef": 1.25}, {"text": "Masiv", "koef": 1.45}]}], "cena": {"poznamka": "Orientační rozpětí bez spotřebičů, s montáží. Přesnou cenu řekneme po zaměření."}, "fotka": "Fotka nebo plánek kuchyně", "odeslat": "Poslat poptávku"}</script></div><div class="ob" data-ob="rekonstrukce" hidden><div class="fn-poptavka" data-firma="Ukázková firma s.r.o." data-web="ukazkova-firma.cz"></div><script type="application/json" class="fn-poptavka-nastaveni">{"nadpis": "Kolik bude stát rekonstrukce?", "podnadpis": "Tři otázky a hned uvidíte orientační cenu.", "kroky": [{"id": "co", "kratce": "Co", "otazka": "Co chcete předělat?", "moznosti": [{"text": "Koupelna", "popis": "včetně WC", "za_jednotku": [22000, 38000]}, {"text": "Celý byt", "za_jednotku": [9000, 16000]}, {"text": "Kuchyň a podlahy", "za_jednotku": [5000, 9000]}]}, {"id": "plocha", "kratce": "Plocha", "otazka": "Jak velká plocha?", "typ": "cislo", "jednotka": "m²", "min": 2, "max": 500, "vychozi": 6, "napoveda": "Koupelna mívá 4 až 8 m², byt 2+1 kolem 55 m²."}, {"id": "rozsah", "kratce": "Rozsah", "otazka": "Jak velký zásah?", "moznosti": [{"text": "Jen povrchy", "popis": "obklady, podlahy, malování", "koef": 0.8}, {"text": "I rozvody", "popis": "voda, elektřina", "koef": 1}, {"text": "Od holých zdí", "koef": 1.25}]}], "cena": {"poznamka": "Orientační rozpětí s materiálem a prací. Přesnou cenu řekneme po obhlídce.", "minimum": 30000}, "fotka": "Fotky prostoru", "odeslat": "Poslat poptávku"}</script></div><div class="ob" data-ob="energie" hidden><div class="fn-poptavka" data-firma="Ukázková firma s.r.o." data-web="ukazkova-firma.cz"></div><script type="application/json" class="fn-poptavka-nastaveni">{"nadpis": "Jak velkou elektrárnu potřebujete?", "podnadpis": "Tři otázky a hned uvidíte velikost a orientační cenu.", "kroky": [{"id": "spotreba", "kratce": "Spotřeba", "otazka": "Kolik elektřiny ročně spotřebujete?", "typ": "cislo", "jednotka": "MWh", "min": 1, "max": 100, "vychozi": 4, "napoveda": "Najdete ve vyúčtování. Rodinný dům mívá 3 až 6 MWh."}, {"id": "baterie", "kratce": "Baterie", "otazka": "Chcete baterii?", "moznosti": [{"text": "Ano", "za_jednotku": [34000, 46000], "navic": [80000, 140000]}, {"text": "Ne", "za_jednotku": [30000, 42000]}]}, {"id": "strecha", "kratce": "Střecha", "otazka": "Jaká je střecha?", "moznosti": [{"text": "Šikmá, taška", "koef": 1}, {"text": "Plechová", "koef": 0.95}, {"text": "Rovná", "koef": 1.08}]}], "cena": {"poznamka": "Orientační rozpětí před dotací. Přesnou cenu a možnou dotaci řekneme po obhlídce."}, "fotka": "Fotka střechy", "odeslat": "Poslat poptávku"}</script></div></div>
+</section>
+<section class="blok" id="pripominky">
+  <div class="text">
+    <p class="znacka">Funkce A</p>
+    <h2>Zákazníci se vrací na servis sami</h2>
+    <p class="uvod">Web hlídá, komu se blíží servis nebo kontrola, a pošle mu připomínku za firmu. Zákazník klikne a vybere si termín.</p>
+    <div class="prinos"><h3>Ušetří majiteli čas</h3><ul><li>Nemusíte si pamatovat, komu kdy zavolat kvůli servisu, ani to hledat v sešitě.</li><li>Zákazník se ozve sám a termín si vybere. Vy ho jen potvrdíte.</li><li>Seznam zákazníků máte na jednom místě, i ty, co se zapíšou sami.</li></ul><h3>Přinese peníze</h3><ul><li>Každý rok se vám vrátí zákazníci, kterým jste kdy něco dělali, místo aby hledali jinou firmu.</li></ul></div>
+    <label class="vyber">Obor <select data-prepinac="pripominky"><option value="topeni">Topenáři a instalatéři</option><option value="kamna">Krby a kamna</option><option value="elektro">Elektrikáři</option><option value="bazeny">Bazény</option></select></label>
+  </div>
+  <div class="zive"><div class="ob" data-ob="topeni"><div class="fn-pripominky" data-firma="Ukázková firma s.r.o." data-web="ukazkova-firma.cz"></div><script type="application/json" class="fn-pripominky-nastaveni">{"nadpis": "Pohlídáme vám servis kotle", "podnadpis": "Řekněte, co máte, a my se ozveme sami, když bude čas na servis nebo kontrolu.", "otazka_zarizeni": "Co máte doma?", "zarizeni": [{"text": "Plynový kotel", "interval_mesicu": 12, "kontrola": "roční servis plynového kotle", "duvod": "Výrobci ho doporučují jednou za rok a bez něj může propadnout záruka."}, {"text": "Kotel na tuhá paliva", "interval_mesicu": 36, "kontrola": "kontrola kotle na tuhá paliva", "duvod": "Ze zákona o ochraně ovzduší ji musíte mít aspoň jednou za tři roky."}, {"text": "Tepelné čerpadlo", "interval_mesicu": 12, "kontrola": "roční servis tepelného čerpadla", "duvod": "Pravidelný servis drží spotřebu nízko a hlídá záruku."}, {"text": "Klimatizace", "interval_mesicu": 12, "kontrola": "servis klimatizace před létem", "duvod": "Vyčištěná jednotka chladí lépe a nesmrdí.", "mesic": 3}], "predmet": "Blíží se {kontrola}", "vyzva": "Stačí kliknout a vybrat si termín. Ozveme se a potvrdíme ho.", "tlacitko": "Vybrat termín servisu", "ukazka": [{"jmeno": "Novákovi", "obec": "Mělník", "z": 0, "pred_mesici": 11}, {"jmeno": "J. Dvořák", "obec": "Neratovice", "z": 1, "pred_mesici": 34}, {"jmeno": "Svobodovi", "obec": "Kralupy", "z": 2, "pred_mesici": 10}, {"jmeno": "P. Černá", "obec": "Libiš", "z": 0, "pred_mesici": 13}, {"jmeno": "Kučerovi", "obec": "Obříství", "z": 3, "pred_mesici": 9}, {"jmeno": "M. Veselý", "obec": "Mělník", "z": 0, "pred_mesici": 6}, {"jmeno": "Horákovi", "obec": "Kostelec n. L.", "z": 2, "pred_mesici": 4}]}</script></div><div class="ob" data-ob="kamna" hidden><div class="fn-pripominky" data-firma="Ukázková firma s.r.o." data-web="ukazkova-firma.cz"></div><script type="application/json" class="fn-pripominky-nastaveni">{"nadpis": "Pohlídáme vám kontrolu komína", "podnadpis": "Řekněte, čím topíte, a před topnou sezónou se ozveme sami.", "otazka_zarizeni": "Čím topíte?", "zarizeni": [{"text": "Krbová kamna na dřevo", "interval_mesicu": 12, "kontrola": "kontrola a čištění komína", "duvod": "Kontrolu spalinové cesty předepisuje vyhláška 34/2016 Sb. a chce ji i pojišťovna.", "mesic": 8}, {"text": "Krbová vložka", "interval_mesicu": 12, "kontrola": "kontrola a čištění komína", "duvod": "Kontrolu spalinové cesty předepisuje vyhláška 34/2016 Sb. a chce ji i pojišťovna.", "mesic": 8}, {"text": "Plynový spotřebič", "interval_mesicu": 12, "kontrola": "kontrola spalinové cesty", "duvod": "Kontrolu předepisuje vyhláška 34/2016 Sb.", "mesic": 8}], "predmet": "Před sezónou: {kontrola}", "vyzva": "Stačí kliknout a vybrat si termín.", "tlacitko": "Vybrat termín", "ukazka": [{"jmeno": "Novákovi", "obec": "Mělník", "z": 0, "pred_mesici": 11}, {"jmeno": "J. Dvořák", "obec": "Neratovice", "z": 1, "pred_mesici": 12}, {"jmeno": "Svobodovi", "obec": "Kralupy", "z": 0, "pred_mesici": 5}]}</script></div><div class="ob" data-ob="elektro" hidden><div class="fn-pripominky" data-firma="Ukázková firma s.r.o." data-web="ukazkova-firma.cz"></div><script type="application/json" class="fn-pripominky-nastaveni">{"nadpis": "Pohlídáme vám revizi", "podnadpis": "Řekněte, co máte, a když se bude blížit revize nebo servis, ozveme se sami.", "otazka_zarizeni": "Co máte?", "zarizeni": [{"text": "Elektroinstalace v domě", "interval_mesicu": 60, "kontrola": "revize elektroinstalace", "duvod": "Pravidelná revize odhalí závadu dřív, než něco shoří, a chce ji pojišťovna."}, {"text": "Fotovoltaika", "interval_mesicu": 24, "kontrola": "revize fotovoltaiky", "duvod": "Kontrola spojů a střídače drží výrobu a hlídá záruku."}, {"text": "Nabíječka auta (wallbox)", "interval_mesicu": 12, "kontrola": "kontrola nabíječky", "duvod": "Kontrola ochran a spojů u zařízení, které jede na plný výkon."}], "predmet": "Blíží se {kontrola}", "vyzva": "Stačí kliknout a vybrat si termín.", "tlacitko": "Vybrat termín", "ukazka": [{"jmeno": "Novákovi", "obec": "Mělník", "z": 0, "pred_mesici": 58}, {"jmeno": "J. Dvořák", "obec": "Neratovice", "z": 1, "pred_mesici": 23}, {"jmeno": "Svobodovi", "obec": "Kralupy", "z": 2, "pred_mesici": 11}]}</script></div><div class="ob" data-ob="bazeny" hidden><div class="fn-pripominky" data-firma="Ukázková firma s.r.o." data-web="ukazkova-firma.cz"></div><script type="application/json" class="fn-pripominky-nastaveni">{"nadpis": "Pohlídáme vám bazén", "podnadpis": "Ozveme se sami na jaře kvůli zprovoznění a na podzim kvůli zazimování.", "otazka_zarizeni": "Jaký máte bazén?", "zarizeni": [{"text": "Venkovní bazén", "interval_mesicu": 12, "kontrola": "jarní zprovoznění bazénu", "duvod": "Kdo se objedná brzy, má bazén čistý na první teplé dny.", "mesic": 2}, {"text": "Zastřešený bazén", "interval_mesicu": 12, "kontrola": "roční servis filtrace a technologie", "duvod": "Servis filtrace hlídá vodu a spotřebu."}], "predmet": "Blíží se {kontrola}", "vyzva": "Stačí kliknout a vybrat si termín.", "tlacitko": "Vybrat termín", "ukazka": [{"jmeno": "Novákovi", "obec": "Mělník", "z": 0, "pred_mesici": 11}, {"jmeno": "J. Dvořák", "obec": "Neratovice", "z": 1, "pred_mesici": 10}]}</script></div></div>
+</section>
+</main>
+<footer>Castable, ukázka funkcí 12. 12. 2026. Pravidla pro maily zákazníkům: každý mail s odhlášením jedním klikem, posílá se jen lidem, kteří u firmy koupili nebo souhlasili.</footer>
+<script>/* Blok B: poptávka s rozpětím ceny (Castable, 12. 12. 2026; LADENI-2026-12-12.md).
+   Na stránce: <div class="fn-poptavka" data-firma="Název firmy"></div>
+   a hned za ním <script type="application/json" class="fn-poptavka-nastaveni">{… obsah funkce/obory/<obor>.json …}<\/script>
+   Bez závislostí, bez sítě. Na náhledu (data-nahled="1" na <html> nebo na bloku) formulář nic neodešle, jen ukáže, co se stane.
+*/
+(function () {
+  'use strict';
+  var fmt = function (n) { return Math.round(n).toLocaleString('cs-CZ').replace(/ /g, ' ') + ' Kč'; };
+  var zaokrouhli = function (n) {
+    var k = n < 20000 ? 500 : n < 200000 ? 1000 : 10000;
+    return Math.round(n / k) * k;
+  };
+  var el = function (tag, attrs, html) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (attrs[k] !== null && attrs[k] !== undefined) e.setAttribute(k, attrs[k]); }
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  function spocitej(N, odp) {
+    var c = N.cena, min = c.zaklad_od || 0, max = c.zaklad_do || 0, mnozstvi = 1, koef = 1, prip_od = 0, prip_do = 0;
+    N.kroky.forEach(function (k) {
+      var v = odp[k.id];
+      if (v === undefined || v === '') return;
+      if (k.typ === 'cislo') { mnozstvi *= Math.max(k.min || 0, Number(v) || 0); return; }
+      var m = k.moznosti[Number(v)];
+      if (!m) return;
+      if (m.za_jednotku) { min += m.za_jednotku[0]; max += m.za_jednotku[1]; }
+      if (m.koef) koef *= m.koef;
+      if (m.navic) { prip_od += m.navic[0]; prip_do += m.navic[1]; }
+    });
+    var od = zaokrouhli(min * mnozstvi * koef + prip_od), do_ = zaokrouhli(max * mnozstvi * koef + prip_do);
+    if (c.minimum) { od = Math.max(od, c.minimum); do_ = Math.max(do_, od); }
+    return [od, do_];
+  }
+
+  function postav(box) {
+    var src = box.nextElementSibling;
+    if (!src || !src.classList.contains('fn-poptavka-nastaveni')) return;
+    var N = JSON.parse(src.textContent);
+    var nahled = box.getAttribute('data-nahled') === '1' || document.documentElement.getAttribute('data-nahled') === '1';
+    var firma = box.getAttribute('data-firma') || 'firma';
+    var odp = {}, krok = 0, n = N.kroky.length;
+    box.innerHTML = '';
+    var hl = el('div', { class: 'fn-hlava' });
+    hl.appendChild(el('h2', { class: 'fn-nadpis', id: 'fn-poptavka-nadpis' }, esc(N.nadpis)));
+    hl.appendChild(el('p', { class: 'fn-podnadpis' }, esc(N.podnadpis)));
+    box.appendChild(hl);
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-labelledby', 'fn-poptavka-nadpis');
+    var prubeh = el('div', { class: 'fn-prubeh', 'aria-hidden': 'true' }, '<span></span>');
+    box.appendChild(prubeh);
+    var telo = el('div', { class: 'fn-telo', 'aria-live': 'polite' });
+    box.appendChild(telo);
+
+    function vykresli() {
+      prubeh.firstChild.style.width = Math.round((krok / (n + 1)) * 100) + '%';
+      telo.innerHTML = '';
+      if (krok < n) return otazka(N.kroky[krok]);
+      return vysledek();
+    }
+
+    function tlacitka(zpet, dal, dalText) {
+      var r = el('div', { class: 'fn-akce' });
+      if (zpet) { var z = el('button', { type: 'button', class: 'fn-zpet' }, 'Zpět'); z.onclick = function () { krok--; vykresli(); }; r.appendChild(z); }
+      if (dal) { var d = el('button', { type: 'button', class: 'fn-dal' }, dalText || 'Pokračovat'); d.onclick = dal; r.appendChild(d); }
+      return r;
+    }
+
+    function otazka(k) {
+      var f = el('fieldset', { class: 'fn-otazka' });
+      f.appendChild(el('legend', {}, '<span class="fn-cislo">' + (krok + 1) + ' z ' + n + '</span>' + esc(k.otazka)));
+      if (k.typ === 'cislo') {
+        var id = 'fn-' + k.id;
+        var w = el('div', { class: 'fn-cislo-pole' });
+        var inp = el('input', { type: 'number', inputmode: 'numeric', id: id, min: k.min || 1, max: k.max || 100000, step: k.krok || 1, value: odp[k.id] || k.vychozi || '' });
+        w.appendChild(el('label', { for: id, class: 'fn-skryte' }, esc(k.otazka)));
+        w.appendChild(inp);
+        w.appendChild(el('span', { class: 'fn-jednotka' }, esc(k.jednotka || '')));
+        f.appendChild(w);
+        if (k.napoveda) f.appendChild(el('p', { class: 'fn-napoveda' }, esc(k.napoveda)));
+        var chyba = el('p', { class: 'fn-chyba', role: 'alert' });
+        f.appendChild(chyba);
+        telo.appendChild(f);
+        telo.appendChild(tlacitka(krok > 0, function () {
+          var v = Number(inp.value);
+          if (!v || v < (k.min || 1)) { chyba.textContent = 'Zadejte prosím číslo, stačí odhad.'; inp.focus(); return; }
+          odp[k.id] = v; krok++; vykresli();
+        }));
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); telo.querySelector('.fn-dal').click(); } });
+        setTimeout(function () { inp.focus({ preventScroll: true }); }, 0);
+      } else {
+        var g = el('div', { class: 'fn-volby' });
+        k.moznosti.forEach(function (m, i) {
+          var b = el('button', { type: 'button', class: 'fn-volba', 'aria-pressed': String(odp[k.id] === i) },
+            '<strong>' + esc(m.text) + '</strong>' + (m.popis ? '<span>' + esc(m.popis) + '</span>' : ''));
+          b.onclick = function () { odp[k.id] = i; krok++; vykresli(); };
+          g.appendChild(b);
+        });
+        f.appendChild(g);
+        telo.appendChild(f);
+        if (krok > 0) telo.appendChild(tlacitka(true));
+      }
+    }
+
+    function vysledek() {
+      var r = spocitej(N, odp);
+      var v = el('div', { class: 'fn-vysledek' });
+      v.appendChild(el('p', { class: 'fn-vysledek-popis' }, esc(N.vysledek_nadpis || 'Orientační cena')));
+      v.appendChild(el('p', { class: 'fn-cena' }, fmt(r[0]) + ' až ' + fmt(r[1])));
+      v.appendChild(el('p', { class: 'fn-poznamka' }, esc(N.cena.poznamka || 'Přesnou cenu řekneme po obhlídce.')));
+      if (nahled) v.appendChild(el('p', { class: 'fn-ukazka' }, 'Ukázka: ceny v kalkulačce jsou ukázkové. Na vašem webu si je nastavíte podle sebe.'));
+      telo.appendChild(v);
+      var shrnuti = N.kroky.map(function (k) {
+        var x = odp[k.id];
+        return k.typ === 'cislo' ? k.kratce + ': ' + x + ' ' + (k.jednotka || '') : k.kratce + ': ' + k.moznosti[x].text;
+      });
+      var veta = N.kroky.map(function (k) {
+        var x = odp[k.id];
+        return k.typ === 'cislo' ? x + '\u00a0' + (k.jednotka || '') : k.moznosti[x].text.toLowerCase();
+      }).join(', ');
+      var form = el('form', { class: 'fn-kontakt', novalidate: '' });
+      form.innerHTML =
+        '<h3>Chcete přesnou nabídku?</h3>' +
+        '<p class="fn-shrnuti">' + shrnuti.map(esc).join(' · ') + '</p>' +
+        '<label for="fn-jmeno">Jméno</label><input id="fn-jmeno" name="jmeno" autocomplete="name" required>' +
+        '<label for="fn-tel">Telefon</label><input id="fn-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required>' +
+        '<label for="fn-mail">E-mail <span class="fn-nepovinne">(nepovinné)</span></label><input id="fn-mail" name="email" type="email" autocomplete="email">' +
+        (N.fotka ? '<label for="fn-foto">' + esc(N.fotka) + ' <span class="fn-nepovinne">(nepovinné)</span></label><input id="fn-foto" name="foto" type="file" accept="image/*" multiple>' : '') +
+        '<input class="fn-skryte" tabindex="-1" autocomplete="off" name="web" aria-hidden="true">' +
+        '<p class="fn-chyba" role="alert"></p>' +
+        '<button type="submit" class="fn-dal">' + esc(N.odeslat || 'Poslat poptávku') + '</button>';
+      form.onsubmit = function (e) {
+        e.preventDefault();
+        var j = form.jmeno.value.trim(), t = form.telefon.value.replace(/\s/g, '');
+        var ch = form.querySelector('.fn-chyba');
+        if (!j) { ch.textContent = 'Napište prosím jméno.'; form.jmeno.focus(); return; }
+        if (!/^\+?\d{9,12}$/.test(t)) { ch.textContent = 'Zkontrolujte prosím telefon, stačí 9 číslic.'; form.telefon.focus(); return; }
+        ch.textContent = '';
+        telo.innerHTML = '';
+        var hot = el('div', { class: 'fn-hotovo', tabindex: '-1' });
+        hot.innerHTML = nahled
+          ? '<h3>Takhle to bude fungovat</h3><p>Na hotovém webu teď ' + esc(firma) + ' dostane e-mail i SMS se jménem a telefonem zákazníka, s tím, co chce (' + esc(veta) + '), s fotkou a s odhadem ' + fmt(r[0]) + ' až ' + fmt(r[1]) + '. Zákazníkovi přijde potvrzení, že se mu ozvete.</p><p class="fn-ukazka">Na náhledu se nic neodesílá.</p>'
+          : '<h3>Děkujeme, poptávka je odeslaná</h3><p>Ozveme se vám co nejdřív na ' + esc(t) + '.</p>';
+        telo.appendChild(hot);
+        prubeh.firstChild.style.width = '100%';
+        hot.focus();
+      };
+      telo.appendChild(form);
+      telo.appendChild(tlacitka(true));
+    }
+    vykresli();
+  }
+  var spust = function () { Array.prototype.forEach.call(document.querySelectorAll('.fn-poptavka'), postav); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', spust); else spust();
+  window.fnPoptavkaSpocitej = spocitej;
+})();
+</script>
+<script>/* Blok A: servisní připomínky (Castable, 12. 12. 2026; LADENI-2026-12-12.md).
+   Na stránce: <div class="fn-pripominky" data-firma="Název firmy" data-web="firma.cz"></div>
+   a hned za ním <script type="application/json" class="fn-pripominky-nastaveni">{… funkce/obory/<obor>.json …}<\/script>
+   Dvě záložky: „Pro zákazníka“ (zákazník si nechá hlídat termín a vidí, jaký mail mu přijde) a „Pro vás“ (přehled pro firmu).
+   Na náhledu (data-nahled="1") se nic neukládá ani neodesílá a přehled pro firmu ukazuje ukázková data s popiskem.
+*/
+(function () {
+  'use strict';
+  var MES = ['lednu', 'únoru', 'březnu', 'dubnu', 'květnu', 'červnu', 'červenci', 'srpnu', 'září', 'říjnu', 'listopadu', 'prosinci'];
+  var MES1 = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var el = function (tag, attrs, html) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  };
+  // měsíc jako číslo rok*12+měsíc (0–11)
+  var dnes = function () { var d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
+  var vMesici = function (m) { return 'v ' + MES[m % 12] + ' ' + Math.floor(m / 12); };
+  var mesic = function (m) { return MES1[m % 12] + ' ' + Math.floor(m / 12); };
+
+  // z.mesic (0–11): sezónní věc (komín v září, bazén v březnu), připomínka vždy v tom měsíci
+  function dalsi(posledni, interval, mesicVRoce) {
+    var t = dnes(), d = posledni + interval;
+    if (mesicVRoce !== undefined) {
+      var m = posledni + interval - 6;
+      while (m % 12 !== mesicVRoce) m++;
+      if (m <= t) return { kdy: t + 1, po_terminu: true };
+      return { kdy: m, po_terminu: false };
+    }
+    if (d <= t) return { kdy: t + 1, po_terminu: true };
+    return { kdy: d, po_terminu: false };
+  }
+
+  function mail(N, firma, web, z, kdy, po) {
+    var co = z.text.toLowerCase();
+    var veta = po ? 'Podle našich záznamů je ' + esc(z.kontrola) + ' už po termínu.' :
+      esc(z.kontrola.charAt(0).toUpperCase() + z.kontrola.slice(1)) + ' vám vychází ' + vMesici(kdy) + '.';
+    return '<div class="fn-mail" aria-label="Ukázka e-mailu, který zákazníkovi přijde">' +
+      '<div class="fn-mail-hlava">Od: <b>' + esc(firma) + '</b><br>Předmět: <b>' + esc(N.predmet.replace('{kontrola}', z.kontrola)) + '</b></div>' +
+      '<div class="fn-mail-telo"><p>Dobrý den,</p><p>' + veta + ' ' + esc(z.duvod) + '</p>' +
+      '<p>' + esc(N.vyzva) + '</p><p><a class="fn-mail-tlacitko" href="#" onclick="return false">' + esc(N.tlacitko) + '</a></p></div>' +
+      '<div class="fn-mail-pata">Připomínku jste si nastavili na webu ' + esc(web) + '. Další už nechcete? Odhlásíte se jedním klikem.</div></div>';
+  }
+
+  function postav(box) {
+    var src = box.nextElementSibling;
+    if (!src || !src.classList.contains('fn-pripominky-nastaveni')) return;
+    var N = JSON.parse(src.textContent);
+    var nahled = box.getAttribute('data-nahled') === '1' || document.documentElement.getAttribute('data-nahled') === '1';
+    var firma = box.getAttribute('data-firma') || 'firma', web = box.getAttribute('data-web') || 'webu firmy';
+    var uid = 'fnp' + Math.random().toString(36).slice(2, 7);
+    box.innerHTML = '';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-labelledby', uid + '-h');
+    box.appendChild(el('h2', { class: 'fn-nadpis', id: uid + '-h' }, esc(N.nadpis)));
+    box.appendChild(el('p', { class: 'fn-podnadpis' }, esc(N.podnadpis)));
+    var zal = el('div', { class: 'fn-zalozky', role: 'tablist', 'aria-label': 'Pohled' });
+    var p1 = el('div', { role: 'tabpanel', id: uid + '-p1', 'aria-labelledby': uid + '-t1' });
+    var p2 = el('div', { role: 'tabpanel', id: uid + '-p2', 'aria-labelledby': uid + '-t2', hidden: '' });
+    var t1 = el('button', { type: 'button', role: 'tab', class: 'fn-zalozka', id: uid + '-t1', 'aria-controls': uid + '-p1', 'aria-selected': 'true' }, 'Pro zákazníka');
+    var t2 = el('button', { type: 'button', role: 'tab', class: 'fn-zalozka', id: uid + '-t2', 'aria-controls': uid + '-p2', 'aria-selected': 'false', tabindex: '-1' }, 'Pro vás: přehled');
+    var prepni = function (k) {
+      [[t1, p1], [t2, p2]].forEach(function (x, i) {
+        var on = i === k;
+        x[0].setAttribute('aria-selected', String(on)); x[0].tabIndex = on ? 0 : -1;
+        if (on) x[1].removeAttribute('hidden'); else x[1].setAttribute('hidden', '');
+      });
+    };
+    t1.onclick = function () { prepni(0); }; t2.onclick = function () { prepni(1); };
+    zal.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var k = t1.getAttribute('aria-selected') === 'true' ? 1 : 0; prepni(k); (k ? t2 : t1).focus(); }
+    });
+    zal.appendChild(t1); zal.appendChild(t2);
+    if (nahled) box.appendChild(zal);
+    box.appendChild(p1);
+    if (nahled) box.appendChild(p2);
+
+    // zákazník
+    var t = dnes(), roky = '';
+    for (var m = t; m > t - 48; m--) roky += '<option value="' + m + '"' + (m === t - 11 ? ' selected' : '') + '>' + mesic(m) + '</option>';
+    var f = el('form', { novalidate: '' });
+    f.innerHTML =
+      '<label for="' + uid + '-z">' + esc(N.otazka_zarizeni) + '</label><select id="' + uid + '-z" name="z">' +
+      N.zarizeni.map(function (z, i) { return '<option value="' + i + '">' + esc(z.text) + '</option>'; }).join('') + '</select>' +
+      '<label for="' + uid + '-k">Kdy byl poslední servis nebo kontrola?</label><select id="' + uid + '-k" name="k">' + roky + '</select>' +
+      '<label for="' + uid + '-e">E-mail</label><input id="' + uid + '-e" name="e" type="email" autocomplete="email" inputmode="email" required>' +
+      '<label class="fn-souhlas"><input type="checkbox" name="s" required> <span>Souhlasím, že mi ' + esc(firma) + ' pošle připomínku servisu. Odhlásit se můžu jedním klikem v každém e-mailu.</span></label>' +
+      '<input class="fn-skryte" tabindex="-1" autocomplete="off" name="web" aria-hidden="true">' +
+      '<p class="fn-chyba" role="alert"></p>' +
+      '<button type="submit" class="fn-dal">' + esc(N.odeslat || 'Hlídat mi termín') + '</button>';
+    var vys = el('div', { 'aria-live': 'polite' });
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var ch = f.querySelector('.fn-chyba');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.e.value.trim())) { ch.textContent = 'Zkontrolujte prosím e-mail.'; f.e.focus(); return; }
+      if (!f.s.checked) { ch.textContent = 'Bez souhlasu vám připomínku poslat nemůžeme.'; f.s.focus(); return; }
+      ch.textContent = '';
+      var z = N.zarizeni[Number(f.z.value)], r = dalsi(Number(f.k.value), z.interval_mesicu, z.mesic);
+      vys.innerHTML = '<div class="fn-vysledek"><p class="fn-vysledek-popis">Hotovo</p><p class="fn-cena" style="font-size:clamp(22px,4vw,28px)">' +
+        (r.po_terminu ? 'Servis je po termínu, ozveme se hned' : 'Ozveme se ' + vMesici(r.kdy)) + '</p>' +
+        '<p class="fn-poznamka">Tenhle e-mail vám přijde:</p></div>' + mail(N, firma, web, z, r.kdy, r.po_terminu) +
+        (nahled ? '<p class="fn-ukazka">Na náhledu se nic neukládá ani neodesílá. Na hotovém webu se zákazník zapíše do vašeho seznamu a mail odejde sám.</p>' : '');
+      f.hidden = true;
+      vys.setAttribute('tabindex', '-1'); vys.focus();
+    };
+    p1.appendChild(f); p1.appendChild(vys);
+
+    // firma
+    if (nahled) {
+      var U = (N.ukazka || []).map(function (u) {
+        var z = N.zarizeni[u.z], r = dalsi(t - u.pred_mesici, z.interval_mesicu, z.mesic);
+        return { jmeno: u.jmeno, obec: u.obec, co: z.text, kdy: r.kdy, po: r.po_terminu };
+      }).sort(function (a, b) { return (b.po - a.po) || (a.kdy - b.kdy); });
+      var tento = U.filter(function (u) { return u.kdy <= t + 1; }).length;
+      var tri = U.filter(function (u) { return u.kdy <= t + 3; }).length;
+      p2.innerHTML = '<div class="fn-souhrn-cisla"><div><span>Zákazníci v seznamu</span><b>' + U.length + '</b></div>' +
+        '<div><span>Připomínky do konce příštího měsíce</span><b>' + tento + '</b></div><div><span>Připomínky do 3 měsíců</span><b>' + tri + '</b></div></div>' +
+        '<div class="fn-tabulka-obal"><table class="fn-tabulka"><caption class="fn-skryte">Komu a kdy připomínka odejde</caption>' +
+        '<thead><tr><th scope="col">Zákazník</th><th scope="col">Obec</th><th scope="col">Co</th><th scope="col">Připomínka</th></tr></thead><tbody>' +
+        U.map(function (u) {
+          return '<tr><td>' + esc(u.jmeno) + '</td><td>' + esc(u.obec) + '</td><td>' + esc(u.co) + '</td><td><span class="fn-stitek' + (u.kdy <= t + 1 ? ' fn-brzy' : '') + '">' + (u.po ? 'po termínu' : mesic(u.kdy)) + '</span></td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<p class="fn-ukazka">Ukázková data. Na vašem webu tu budou vaši zákazníci: ti, co se zapíšou sami, i seznam, který nám pošlete (stačí tabulka s e-mailem a datem posledního servisu). Kdo se objedná, zobrazí se vám jako nová zakázka.</p>';
+    }
+  }
+  var spust = function () { Array.prototype.forEach.call(document.querySelectorAll('.fn-pripominky'), postav); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', spust); else spust();
+  window.fnPripominkyDalsi = dalsi;
+})();
+</script>
+<script>
+document.querySelectorAll('[data-prepinac]').forEach(function (s) {
+  s.addEventListener('change', function () {
+    document.querySelectorAll('#' + s.dataset.prepinac + ' .ob').forEach(function (o) { o.hidden = o.dataset.ob !== s.value; });
+  });
+});
+</script>
+</body>
+</html>
