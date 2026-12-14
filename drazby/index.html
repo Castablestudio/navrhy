@@ -166,7 +166,7 @@ footer p{margin:6px 0}
     <div class="stat" id="stat">Načítám data…</div>
   </div>
 </header>
-<p class="lead">Byty, domy a spoluvlastnické podíly z exekučních a dobrovolných dražeb. U každé dražby vidíte <strong>nejnižší podání proti odhadu znalce</strong>, jistotu, termín prohlídky a <strong>závady, které po dražbě zůstanou</strong>, s odkazem na vyhlášku.</p>
+<p class="lead">Byty, domy a spoluvlastnické podíly z exekučních, dobrovolných a insolvenčních dražeb. U každé dražby vidíte <strong>nejnižší podání proti odhadu znalce</strong>, jistotu, termín prohlídky a <strong>závady, které po dražbě zůstanou</strong>, s odkazem na vyhlášku.</p>
 
 <div class="filters" id="filters">
   <div class="f-in">
@@ -233,7 +233,7 @@ footer p{margin:6px 0}
 "use strict";
 const MAIL = "josef@castablestudio.com";
 const TYP = {byt:"Byt",dum:"Dům",rekreace:"Rekreační objekt",komercni:"Komerční",pozemek:"Pozemek",garaz:"Garáž",ostatni:"Ostatní"};
-const PORTAL = {exdrazby:"Exdražby",portaldrazeb:"Portál dražeb",okdrazby:"OK dražby"};
+const PORTAL = {exdrazby:"Exdražby",portaldrazeb:"Portál dražeb",okdrazby:"OK dražby",prokonzulta:"Prokonzulta"};
 const DEF_TYP = ["byt","dum","rekreace","komercni"];
 const $ = s => document.querySelector(s);
 const fmt = n => n==null ? "–" : new Intl.NumberFormat("cs-CZ").format(Math.round(n));
