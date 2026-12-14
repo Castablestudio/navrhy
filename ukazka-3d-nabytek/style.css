@@ -1,0 +1,37 @@
+:root { --pozadi: #ece8e2; --text: #2b2724; --tlumeny: #6f675f; --linka: #d6cfc6; --akcent: #2b2724; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--pozadi); color: var(--text); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.pruh { background: var(--text); color: #ece8e2; font-size: 13px; text-align: center; padding: 8px 16px; }
+.stranka { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); min-height: calc(100vh - 34px); }
+.scena { position: relative; min-height: 420px; }
+#platno { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#platno:active { cursor: grabbing; }
+.napoveda { position: absolute; left: 24px; bottom: 16px; margin: 0; font-size: 13px; color: var(--tlumeny); }
+.panel { padding: 48px 40px 40px; border-left: 1px solid var(--linka); background: #f4f1ec; }
+.kategorie { margin: 0 0 6px; font-size: 14px; color: var(--tlumeny); }
+h1 { margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.01em; }
+.rozmer { margin: 8px 0 0; color: var(--tlumeny); font-variant-numeric: tabular-nums; }
+.cena { margin: 20px 0 28px; display: flex; flex-direction: column; gap: 4px; }
+.cena span { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cena small { font-size: 12px; color: var(--tlumeny); }
+fieldset { border: 0; margin: 0 0 22px; padding: 0; }
+legend { font-size: 14px; font-weight: 500; margin-bottom: 10px; padding: 0; }
+legend span { font-weight: 400; color: var(--tlumeny); margin-left: 6px; }
+.volby { display: flex; flex-wrap: wrap; gap: 8px; }
+.volby button { font: inherit; font-size: 14px; color: var(--text); background: #fff; border: 1px solid var(--linka); border-radius: 8px; padding: 9px 13px; cursor: pointer; transition: border-color .15s, background .15s; }
+.volby button:hover { border-color: #a99f94; }
+.volby button[aria-pressed="true"] { border-color: var(--akcent); box-shadow: inset 0 0 0 1px var(--akcent); }
+.volby button:focus-visible, .kosik:focus-visible { outline: 2px solid var(--akcent); outline-offset: 2px; }
+.vzorky button { padding: 3px; border-radius: 50%; width: 46px; height: 46px; }
+.vzorky img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.kosik { font: inherit; font-weight: 500; width: 100%; margin-top: 6px; padding: 15px; border: 0; border-radius: 10px; background: var(--akcent); color: #f4f1ec; cursor: pointer; }
+.hlaska { min-height: 20px; font-size: 13px; color: var(--tlumeny); margin: 10px 0 0; }
+.vysvetleni { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--linka); font-size: 14px; line-height: 1.55; color: #4a433d; }
+.vysvetleni h2 { font-size: 15px; font-weight: 600; margin: 0 0 8px; color: var(--text); }
+.vysvetleni p { margin: 0 0 10px; }
+@media (max-width: 860px) {
+  .stranka { grid-template-columns: 1fr; }
+  .scena { height: 58vh; min-height: 340px; }
+  .panel { border-left: 0; border-top: 1px solid var(--linka); padding: 28px 20px 32px; }
+  h1 { font-size: 28px; }
+}

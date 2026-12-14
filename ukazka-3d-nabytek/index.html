@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukázka 3D konfigurátoru nábytku · Castable</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="pruh">Ukázka 3D konfigurátoru pro e-shopy s nábytkem · připravil Castable</div>
+<main class="stranka">
+  <section class="scena" aria-label="3D náhled stolu">
+    <canvas id="platno"></canvas>
+    <p class="napoveda">Táhnutím stůl otočíte, kolečkem nebo dvěma prsty přiblížíte.</p>
+  </section>
+  <section class="panel">
+    <p class="kategorie">Jídelní stůl z masivu</p>
+    <h1>Stůl na míru</h1>
+    <p class="rozmer" id="rozmer">180 × 90 × 76 cm</p>
+    <div class="cena"><span id="cena">26 000 Kč</span><small>ukázková cena, na vašem e-shopu podle vašeho ceníku</small></div>
+
+    <fieldset>
+      <legend>Délka</legend>
+      <div class="volby" data-volba="delka">
+        <button type="button" data-v="140">140 cm</button><button type="button" data-v="160">160 cm</button><button type="button" data-v="180" aria-pressed="true">180 cm</button><button type="button" data-v="200">200 cm</button><button type="button" data-v="220">220 cm</button><button type="button" data-v="240">240 cm</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Šířka</legend>
+      <div class="volby" data-volba="sirka">
+        <button type="button" data-v="80">80 cm</button><button type="button" data-v="90" aria-pressed="true">90 cm</button><button type="button" data-v="100">100 cm</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Dřevo <span id="drevo-nazev">Dub</span></legend>
+      <div class="volby vzorky" data-volba="drevo">
+        <button type="button" data-v="dub" aria-pressed="true" title="Dub"><img src="drevo/dub.jpg" alt="Dub"></button>
+        <button type="button" data-v="beleny" title="Bělený dub"><img src="drevo/beleny.jpg" alt="Bělený dub"></button>
+        <button type="button" data-v="moreny" title="Mořený dub"><img src="drevo/moreny.jpg" alt="Mořený dub"></button>
+        <button type="button" data-v="jasan" title="Jasan"><img src="drevo/jasan.jpg" alt="Jasan"></button>
+        <button type="button" data-v="orech" title="Ořech"><img src="drevo/orech.jpg" alt="Ořech"></button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Podnož</legend>
+      <div class="volby" data-volba="podnoz">
+        <button type="button" data-v="drevo" aria-pressed="true">Dřevěné nohy</button><button type="button" data-v="ocel">Ocelová podnož</button>
+      </div>
+    </fieldset>
+
+    <button type="button" class="kosik" id="kosik">Přidat do košíku</button>
+    <p class="hlaska" id="hlaska" role="status"></p>
+
+    <div class="vysvetleni">
+      <h2>Co tu vidíte</h2>
+      <p>Takhle může fungovat produktová stránka na vašem e-shopu. Zákazník si zvolí rozměr, dřevo a podnož a hned vidí přesně ten kus, který si objedná, i s cenou.</p>
+      <p>Na vašem e-shopu by tu byly vaše výrobky, vaše varianty a váš ceník. Nemusíte kvůli tomu fotit žádnou další variantu.</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
