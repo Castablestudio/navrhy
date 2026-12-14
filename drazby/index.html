@@ -440,7 +440,7 @@ function openD(id){
         ${r.podil?`<div class="row"><span class="tag warn">Podíl</span><div>Dražba se týká spoluvlastnického podílu ${r.podil!=="podíl"?esc(r.podil):""}. Zbytek patří jiným spoluvlastníkům.</div></div>`:""}
         <div class="row"><span class="tag ${zv.cls}">${r.zavady?(r.zavady_nic?"Závady":"Pozor"):"Závady"}</span><div>${r.zavady?`<div>${zv.txt}. Z vyhlášky:</div><p class="q">${esc(r.zavady)}</p>`:"Ve vyhlášce jsme tuto část automaticky nenašli. Ověřte ji ve vyhlášce."}</div></div>
         ${nj?`<div class="row"><span class="tag ${nj.cls}">Nájem</span><div>Z vyhlášky:<p class="q">${esc(r.najem)}</p></div></div>`:""}
-        ${r.uzivani?`<div class="row"><span class="tag warn">Kdo tam bydlí</span><div>Z vyhlášky:<p class="q">${esc(r.uzivani)}</p></div></div>`:""}
+        ${r.uzivani?`<div class="row"><span class="tag">Užívání</span><div>Z vyhlášky:<p class="q">${esc(r.uzivani)}</p></div></div>`:""}
         <div class="row"><span class="tag ${pr.cls}">Prohlídka</span><div>${r.prohlidka?`<p class="q" style="margin-top:0">${esc(r.prohlidka)}</p>`:"Termín prohlídky jsme ve vyhlášce nenašli. Zeptejte se dražebníka."}</div></div>
       </div>
       <div class="box"><h3>Dokumenty a dražebník</h3>
