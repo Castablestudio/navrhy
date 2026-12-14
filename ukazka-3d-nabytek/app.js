@@ -23,7 +23,7 @@ kamera.position.set(-2.6, 1.9, 3.6)
 const ovl = new OrbitControls(kamera, platno)
 ovl.target.set(0, 0.42, 0); ovl.enableDamping = true; ovl.enablePan = false
 ovl.minDistance = 2.2; ovl.maxDistance = 8.5; ovl.maxPolarAngle = Math.PI * 0.48
-ovl.autoRotate = true; ovl.autoRotateSpeed = 0.6
+ovl.autoRotate = true; ovl.autoRotateSpeed = 0.8
 ovl.addEventListener('start', () => { ovl.autoRotate = false })
 
 const slunce = new THREE.DirectionalLight(0xfff4e8, 2.4)
@@ -128,7 +128,7 @@ function velikost() {
 }
 new ResizeObserver(velikost).observe(platno)
 nastavDrevo(); postav(L, W); popisky(); velikost()
-renderer.setAnimationLoop(() => {
+function snimek(dt) {
   const cL = stav.delka / 100, cW = stav.sirka / 100
   if (Math.abs(cL - L) > 0.0005 || Math.abs(cW - W) > 0.0005) {
     L += (cL - L) * 0.14; W += (cW - W) * 0.14
@@ -136,6 +136,9 @@ renderer.setAnimationLoop(() => {
     if (Math.abs(cW - W) < 0.0005) W = cW
     postav(L, W)
   }
-  ovl.update(); renderer.render(scene, kamera)
-})
+  ovl.update(typeof dt === "number" && dt < 1 ? dt : null); renderer.render(scene, kamera)
+}
+// ?video: snímky po jednom (natáčení videa do mailu), jinak běží sama
+if (location.search.includes('video')) { ovl.autoRotateSpeed = 0.4; window.__snimek = () => snimek(1 / 24) }
+else renderer.setAnimationLoop(snimek)
 window.__stav = stav
