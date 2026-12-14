@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dražby nemovitostí: přehled pro výkupníky a investory</title>
+<meta name="description" content="Připravované dražby bytů, domů a podílů v celé ČR na jednom místě: nejnižší podání proti odhadu, jistota, prohlídky a závady z dražebních vyhlášek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+<style>
+:root{
+  --bg:#f4f2ee; --panel:#fff; --ink:#1b1d1f; --ink2:#4a4f55; --ink3:#7b8188; --line:#e2dfd8; --line2:#d2cec5;
+  --acc:#0f5c4a; --acc-bg:#e3f0ec; --warn:#8a5a00; --warn-bg:#fbf0d9; --bad:#9b2c1f; --bad-bg:#f8e4e0; --ok:#1f6b3a; --ok-bg:#e4f2e8;
+  --r:10px; --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--acc)}
+button,select,input{font:inherit;color:inherit}
+header.top{background:#16201d;color:#f1efe9;padding:14px 20px}
+.top-in{max-width:1500px;margin:0 auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand small{display:block;font-weight:400;font-size:13px;color:#b9c2bd;letter-spacing:0}
+.stat{margin-left:auto;font-size:13px;color:#c9d1cd;text-align:right}
+.stat b{color:#fff;font-weight:600}
+.lead{max-width:1500px;margin:0 auto;padding:16px 20px 4px;color:var(--ink2);font-size:14.5px}
+.lead strong{color:var(--ink)}
+
+/* filtry */
+.filters{position:sticky;top:0;z-index:500;background:rgba(244,242,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.f-in{max-width:1500px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:end}
+.fld{display:flex;flex-direction:column;gap:3px}
+.fld label,.fld .lbl{font-size:11.5px;color:var(--ink3);font-weight:500;text-transform:none}
+select,input[type=number],input[type=search]{height:36px;border:1px solid var(--line2);border-radius:8px;background:#fff;padding:0 10px;min-width:0}
+input[type=search]{width:170px}
+input[type=number]{width:118px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{height:36px;padding:0 11px;border:1px solid var(--line2);background:#fff;border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:6px;height:36px;font-size:14px;cursor:pointer;padding:0 4px}
+.chk input{width:16px;height:16px;accent-color:var(--acc)}
+.f-more{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.reset{height:36px;background:none;border:0;color:var(--ink2);text-decoration:underline;cursor:pointer;padding:0 4px}
+
+.bar{max-width:1500px;margin:0 auto;padding:12px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.count{font-weight:600;font-size:16px}
+.count span{font-weight:400;color:var(--ink3);font-size:14px}
+.bar .sp{flex:1}
+.btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:#fff;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:14px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn svg{width:16px;height:16px}
+.viewtog{display:none}
+
+/* hlavní rozvržení */
+main{max-width:1500px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 44%;gap:16px;align-items:start}
+#map{position:sticky;top:120px;height:calc(100vh - 140px);border-radius:var(--r);border:1px solid var(--line);overflow:hidden;background:#e8e6e1}
+.list{display:flex;flex-direction:column;gap:10px;min-width:0}
+.empty{background:#fff;border:1px dashed var(--line2);border-radius:var(--r);padding:30px;text-align:center;color:var(--ink2)}
+
+/* karta */
+.card{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.card:hover,.card.hl{border-color:#9fb8ae;box-shadow:0 2px 14px rgba(15,92,74,.12)}
+.card .ph{position:relative;background:#ddd9d1;min-height:150px}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .ph .noimg{position:absolute;inset:0;display:grid;place-items:center;color:#8d877c;font-size:12.5px}
+.card .ph .cnt{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11.5px;padding:1px 6px;border-radius:5px}
+.card .bd{padding:12px 14px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.c-top{display:flex;gap:8px;align-items:flex-start}
+.c-title{font-weight:600;font-size:15.5px;line-height:1.3;margin:0}
+.c-loc{color:var(--ink2);font-size:13.5px}
+.star{margin-left:auto;background:none;border:0;cursor:pointer;padding:2px;color:#b5afa4;flex:none}
+.star[aria-pressed=true]{color:#c88a00}
+.star svg{width:20px;height:20px;display:block}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:4px 18px;align-items:end;justify-content:start}
+.nums .k{font-size:11.5px;color:var(--ink3)}
+.nums .v{font-weight:600;font-size:15px}
+.nums .v.big{font-size:19px;letter-spacing:-.01em}
+.disc{display:inline-block;background:var(--acc-bg);color:var(--acc);font-weight:700;border-radius:6px;padding:1px 7px;font-size:14px}
+.when{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:13.5px}
+.when b{font-weight:600}
+.when .soon{color:var(--bad);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12.5px;padding:2px 8px;border-radius:6px;background:#efede8;color:var(--ink2);white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.new{background:#16201d;color:#fff}
+.more{margin:6px 0 0;text-align:center}
+
+/* detail */
+dialog{border:0;padding:0;border-radius:14px;width:min(980px,96vw);max-height:94vh;box-shadow:0 20px 60px rgba(0,0,0,.3);background:var(--bg)}
+dialog::backdrop{background:rgba(20,24,22,.55)}
+.d-head{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;gap:12px;align-items:flex-start}
+.d-head h2{margin:0;font-size:19px;line-height:1.25}
+.d-head .c-loc{margin-top:3px}
+.d-x{margin-left:auto;background:#f0eee9;border:0;border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:20px;line-height:1;flex:none}
+.d-body{padding:16px 18px 22px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.gal{display:flex;flex-direction:column;gap:6px}
+.gal .main{aspect-ratio:4/3;background:#ddd9d1;border-radius:10px;overflow:hidden;position:relative}
+.gal .main img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .navb{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.55);color:#fff;border:0;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
+.gal .navb.p{left:8px}.gal .navb.n{right:8px}
+.thumbs{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
+.thumbs img{width:64px;height:48px;object-fit:cover;border-radius:5px;cursor:pointer;opacity:.7;flex:none}
+.thumbs img.on{opacity:1;outline:2px solid var(--acc)}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.box h3{margin:0 0 8px;font-size:13px;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14px}
+.kv dt{color:var(--ink2)}
+.kv dd{margin:0;font-weight:600;text-align:right}
+.kv dd.l{text-align:left;font-weight:500}
+.side{display:flex;flex-direction:column;gap:12px}
+.full{grid-column:1/-1}
+.q{margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--line2);background:#faf9f6;font-size:13.5px;color:var(--ink2);border-radius:0 6px 6px 0}
+.risk{display:flex;flex-direction:column;gap:10px}
+.risk .row{display:flex;gap:10px;align-items:flex-start}
+.risk .row .tag{flex:none;margin-top:1px}
+.risk .row div{min-width:0}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.desc{font-size:14px;color:var(--ink2);white-space:pre-line;max-height:220px;overflow:auto}
+#dmap{height:220px;border-radius:8px}
+.note{font-size:12.5px;color:var(--ink3)}
+footer{max-width:1500px;margin:0 auto;padding:10px 20px 40px;color:var(--ink3);font-size:13px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16201d;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:3000}
+.toast.on{opacity:1}
+.mk{background:var(--acc);color:#fff;border-radius:6px;padding:2px 6px;font:600 12px "IBM Plex Sans",sans-serif;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.35);border:1px solid #fff;transform:translate(-50%,-50%);display:inline-block}
+.mk.hl{background:#c88a00}
+.leaflet-popup-content{margin:10px 12px;font:13.5px/1.4 "IBM Plex Sans",sans-serif}
+.pp b{display:block;font-size:14px;margin-bottom:2px}
+.pp button{margin-top:6px}
+
+@media (max-width:1100px){
+  main{grid-template-columns:1fr}
+  #map{position:relative;top:0;height:60vh;display:none}
+  body.mapview #map{display:block}
+  body.mapview .list{display:none}
+  .viewtog{display:inline-flex}
+}
+@media (max-width:640px){
+  .card{grid-template-columns:1fr}
+  .card .ph{min-height:180px}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .d-body{grid-template-columns:1fr}
+  .stat{margin-left:0;text-align:left}
+  input[type=search]{width:100%}
+  .f-in{padding:8px 12px}
+  .bar,main,.lead,footer{padding-left:12px;padding-right:12px}
+  .fold{display:none}
+  body.fopen .fold{display:flex}
+}
+@media (min-width:641px){.ftog{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">Přehled dražeb nemovitostí<small>Připravované dražby v celé ČR na jednom místě, s údaji z dražebních vyhlášek</small></div>
+    <div class="stat" id="stat">Načítám data…</div>
+  </div>
+</header>
+<p class="lead">Byty, domy a spoluvlastnické podíly z exekučních a dobrovolných dražeb. U každé dražby vidíte <strong>nejnižší podání proti odhadu znalce</strong>, jistotu, termín prohlídky a <strong>závady, které po dražbě zůstanou</strong>, s odkazem na vyhlášku.</p>
+
+<div class="filters" id="filters">
+  <div class="f-in">
+    <div class="fld"><label for="f-kraj">Kraj</label><select id="f-kraj"><option value="">Celá ČR</option></select></div>
+    <div class="fld"><label for="f-okres">Okres</label><select id="f-okres"><option value="">Všechny okresy</option></select></div>
+    <div class="fld"><span class="lbl">Typ</span>
+      <div class="chips" id="f-typ" role="group" aria-label="Typ nemovitosti">
+        <button class="chip" data-v="byt" aria-pressed="false">Byty</button>
+        <button class="chip" data-v="dum" aria-pressed="false">Domy</button>
+        <button class="chip" data-v="rekreace" aria-pressed="false">Rekreační</button>
+        <button class="chip" data-v="komercni" aria-pressed="false">Komerční</button>
+        <button class="chip" data-v="pozemek" aria-pressed="false">Pozemky</button>
+        <button class="chip" data-v="garaz" aria-pressed="false">Garáže a ostatní</button>
+      </div>
+    </div>
+    <button class="btn ftog" id="ftog" type="button">Další filtry</button>
+    <div class="f-more fold">
+      <div class="fld"><label for="f-podil">Vlastnictví</label><select id="f-podil"><option value="">Celé i podíly</option><option value="cele">Jen celé nemovitosti</option><option value="podil">Jen podíly</option></select></div>
+      <div class="fld"><label for="f-max">Podání do (Kč)</label><input id="f-max" type="number" inputmode="numeric" step="100000" min="0" placeholder="např. 5000000"></div>
+      <div class="fld"><label for="f-sleva">Sleva proti odhadu</label><select id="f-sleva"><option value="">Jakákoli</option><option value="10">aspoň 10 %</option><option value="25">aspoň 25 %</option><option value="33">aspoň 33 %</option><option value="45">aspoň 45 %</option></select></div>
+      <div class="fld"><label for="f-kdy">Dražba</label><select id="f-kdy"><option value="">Kdykoli</option><option value="7">do 7 dní</option><option value="30">do 30 dní</option><option value="60">do 60 dní</option><option value="min7">za víc než 7 dní</option></select></div>
+      <div class="fld"><label for="f-q">Obec nebo text</label><input id="f-q" type="search" placeholder="např. Kladno"></div>
+      <label class="chk"><input type="checkbox" id="f-prohl"> S prohlídkou</label>
+      <label class="chk"><input type="checkbox" id="f-cist"> Bez zjištěných závad</label>
+      <label class="chk"><input type="checkbox" id="f-fav"> Jen uložené</label>
+      <button class="reset" id="reset" type="button">Zrušit filtry</button>
+    </div>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="count" id="count">…</div>
+  <div class="sp"></div>
+  <div class="fld"><select id="f-sort" aria-label="Řazení">
+    <option value="start">Nejbližší dražba</option>
+    <option value="sleva">Největší sleva</option>
+    <option value="cena">Nejnižší podání</option>
+    <option value="cenad">Nejvyšší podání</option>
+    <option value="m2">Nejnižší Kč/m²</option>
+    <option value="nove">Nově přidané</option>
+  </select></div>
+  <button class="btn viewtog" id="viewtog" type="button">Mapa</button>
+  <button class="btn" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Odkaz na tento výběr</button>
+  <a class="btn pri" id="watch" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Posílat mi nové dražby z výběru</a>
+</div>
+
+<main>
+  <section class="list" id="list" aria-live="polite"></section>
+  <div id="map" aria-label="Mapa dražeb"></div>
+</main>
+
+<footer>
+  <p id="srcs"></p>
+  <p>Údaje jsou převzaté z dražebních vyhlášek a ze stránek dražebníků. Plochu, Kč/m² a výtahy z vyhlášek skládá program, proto se mohou mýlit. Před dražbou vždy rozhoduje dražební vyhláška a znalecký posudek.</p>
+  <p>Kontakt: Josef Havel, <a href="mailto:josef@castablestudio.com">josef@castablestudio.com</a></p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="d-title"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+<script>
+"use strict";
+const MAIL = "josef@castablestudio.com";
+const TYP = {byt:"Byt",dum:"Dům",rekreace:"Rekreační objekt",komercni:"Komerční",pozemek:"Pozemek",garaz:"Garáž",ostatni:"Ostatní"};
+const PORTAL = {exdrazby:"Exdražby",portaldrazeb:"Portál dražeb",okdrazby:"OK dražby"};
+const DEF_TYP = ["byt","dum","rekreace","komercni"];
+const $ = s => document.querySelector(s);
+const fmt = n => n==null ? "–" : new Intl.NumberFormat("cs-CZ").format(Math.round(n));
+const kc = n => n==null ? "neuvedeno" : fmt(n)+" Kč";
+const mil = n => n==null ? "–" : (n>=1e6 ? (n/1e6).toLocaleString("cs-CZ",{maximumFractionDigits:n>=1e7?1:2})+" mil." : fmt(Math.round(n/1000))+" tis.");
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DNY = ["ne","po","út","st","čt","pá","so"];
+function dt(iso){ const d=new Date(iso); return {d, txt: DNY[d.getDay()]+" "+d.getDate()+". "+(d.getMonth()+1)+". "+d.getFullYear(), cas: d.toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"})}; }
+function zaDni(iso){ const t=new Date(iso), n=new Date(); if(t<n) return "právě probíhá";
+  const d=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+  return d===0?"dnes":d===1?"zítra":"za "+d+" "+(d<5?"dny":"dní"); }
+function parseD(s){ const m=s&&s.match(/(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)/); return m?new Date(+m[3],+m[2]-1,+m[1],23,59):null; }
+const dniDo = iso => (new Date(iso)-new Date())/864e5;
+
+let ALL=[], VIEW=[], META={}, SHOWN=40, map, cluster, markers={}, favs=new Set(JSON.parse(localStorage.getItem("drazby-fav")||"[]"));
+
+/* ---------- odvozené údaje ---------- */
+const DATUM_RE = /(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)?/;
+function prohlInfo(r){
+  if(!r.prohlidka) return {cls:"", txt:"Prohlídka: viz vyhláška", has:false};
+  if(r.prohlidka_ne) return {cls:"warn", txt:"Bez organizované prohlídky", has:false};
+  const t=(r.prohlidka_terminy||[]).map(parseD).filter(Boolean);
+  if(t.length){ const fut=t.filter(d=>d>new Date()); if(!fut.length) return {cls:"warn", txt:"Prohlídka už proběhla", has:false};
+    return {cls:"ok", txt:"Prohlídka "+fut.map(d=>d.getDate()+". "+(d.getMonth()+1)+".").join(" a "), has:true}; }
+  if(/domluv|dohod|předchozí|kontakt|telefon|\btel\b/i.test(r.prohlidka)) return {cls:"ok", txt:"Prohlídka po domluvě", has:true};
+  return {cls:"", txt:"Prohlídka: viz vyhláška", has:false};
+}
+function jistInfo(r){ const d=parseD(r.jistota_text); if(d && d<new Date()) return {cls:"bad", txt:"Lhůta pro jistotu už uplynula"}; return null; }
+function zavInfo(r){
+  if(!r.zavady) return {cls:"", txt:"Závady: neověřeno"};
+  if(r.zavady_nic) return {cls:"ok", txt:"Bez závad, které by zůstaly"};
+  return {cls:"warn", txt:"Zůstává závada nebo břemeno"};
+}
+function najInfo(r){
+  if(!r.najem) return null;
+  if(r.najem_nic) return {cls:"ok", txt:"Nájem nezjištěn"};
+  return {cls:"warn", txt:"Nájem: viz vyhláška"};
+}
+const mesto = r => r.obec || (r.adresa||"").split(",").slice(-2,-1)[0] || r.okres || "";
+function loc(r){ const p=[r.adresa||r.obec, r.okres && ("okres "+r.okres), r.kraj].filter(Boolean); return [...new Set(p)].join(" · "); }
+function nazev(r){
+  let t = TYP[r.typ]||"Nemovitost";
+  if(r.podil) t = "Podíl "+(r.podil!=="podíl"?r.podil+" ":"")+"· "+t.toLowerCase();
+  if(r.plocha && r.typ!=="pozemek") t += ", "+fmt(r.plocha)+" m²";
+  return t+" · "+(mesto(r)||r.okres||r.kraj||"");
+}
+
+/* ---------- filtry a URL ---------- */
+function state(){
+  const typ=[...document.querySelectorAll("#f-typ .chip[aria-pressed=true]")].map(b=>b.dataset.v);
+  return {kraj:$("#f-kraj").value, okres:$("#f-okres").value, typ, podil:$("#f-podil").value, max:$("#f-max").value,
+    sleva:$("#f-sleva").value, kdy:$("#f-kdy").value, q:$("#f-q").value.trim(), prohl:$("#f-prohl").checked,
+    cist:$("#f-cist").checked, fav:$("#f-fav").checked, sort:$("#f-sort").value};
+}
+function toQuery(s){
+  const p=new URLSearchParams();
+  if(s.kraj)p.set("kraj",s.kraj); if(s.okres)p.set("okres",s.okres);
+  if(s.typ.join()!==DEF_TYP.join())p.set("typ",s.typ.join());
+  for(const k of ["podil","max","sleva","kdy","q"]) if(s[k]) p.set(k,s[k]);
+  if(s.prohl)p.set("prohl","1"); if(s.cist)p.set("cist","1"); if(s.sort!=="start")p.set("sort",s.sort);
+  return p;
+}
+function fromQuery(){
+  const p=new URLSearchParams(location.search);
+  const typ=(p.get("typ")||DEF_TYP.join()).split(",").filter(Boolean);
+  document.querySelectorAll("#f-typ .chip").forEach(b=>b.setAttribute("aria-pressed", typ.includes(b.dataset.v)));
+  $("#f-kraj").value=p.get("kraj")||""; fillOkres(); $("#f-okres").value=p.get("okres")||"";
+  $("#f-podil").value=p.get("podil")||""; $("#f-max").value=p.get("max")||""; $("#f-sleva").value=p.get("sleva")||"";
+  $("#f-kdy").value=p.get("kdy")||""; $("#f-q").value=p.get("q")||""; $("#f-prohl").checked=p.get("prohl")==="1";
+  $("#f-cist").checked=p.get("cist")==="1"; $("#f-sort").value=p.get("sort")||"start";
+}
+function fillOkres(){
+  const k=$("#f-kraj").value, cur=$("#f-okres").value;
+  const cnt={}; ALL.filter(r=>!k||r.kraj===k).forEach(r=>{ if(r.okres) cnt[r.okres]=(cnt[r.okres]||0)+1; });
+  $("#f-okres").innerHTML='<option value="">Všechny okresy</option>'+Object.keys(cnt).sort((a,b)=>a.localeCompare(b,"cs")).map(o=>`<option value="${esc(o)}">${esc(o)} (${cnt[o]})</option>`).join("");
+  if(cnt[cur]) $("#f-okres").value=cur;
+}
+const norm = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function apply(push=true){
+  const s=state();
+  const typ=new Set(s.typ);
+  const q=norm(s.q);
+  VIEW=ALL.filter(r=>{
+    if(s.kraj && r.kraj!==s.kraj) return false;
+    if(s.okres && r.okres!==s.okres) return false;
+    const t = r.typ==="ostatni" ? "garaz" : r.typ;
+    if(typ.size && !typ.has(t)) return false;
+    if(s.podil==="cele" && r.podil) return false;
+    if(s.podil==="podil" && !r.podil) return false;
+    if(s.max && r.podani>+s.max) return false;
+    if(s.sleva && !(r.sleva>=+s.sleva)) return false;
+    if(s.kdy){ const d=dniDo(r.start); if(s.kdy==="min7" ? d<7 : d>+s.kdy) return false; }
+    if(s.prohl && !prohlInfo(r).has) return false;
+    if(s.cist && !r.zavady_nic) return false;
+    if(s.fav && !favs.has(r.id)) return false;
+    if(q && !norm([r.title,r.obec,r.okres,r.adresa,r.kraj,r.spis].join(" ")).includes(q)) return false;
+    return true;
+  });
+  const by={start:(a,b)=>a.start.localeCompare(b.start), sleva:(a,b)=>(b.sleva??-99)-(a.sleva??-99), cena:(a,b)=>(a.podani??9e12)-(b.podani??9e12),
+    cenad:(a,b)=>(b.podani??0)-(a.podani??0), m2:(a,b)=>(a.kc_m2??9e12)-(b.kc_m2??9e12), nove:(a,b)=>(b.pridano||"").localeCompare(a.pridano||"")};
+  VIEW.sort(by[s.sort]||by.start);
+  SHOWN=40;
+  if(push){ const p=toQuery(s).toString(); history.replaceState(null,"",location.pathname+(p?"?"+p:"")+location.hash); }
+  render(); drawMap(); watchLink(s);
+}
+
+/* ---------- seznam ---------- */
+function card(r){
+  const w=dt(r.start), pr=prohlInfo(r), zv=zavInfo(r), nj=najInfo(r);
+  const soon = dniDo(r.start)<7;
+  const isNew = r.pridano && (new Date()-new Date(r.pridano))/864e5<7;
+  const img = r.foto&&r.foto.length ? `<img loading="lazy" src="${esc(r.foto[0])}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span class="cnt">${r.foto.length} foto</span>` : `<div class="noimg">bez fotky</div>`;
+  return `<article class="card" data-id="${r.id}" tabindex="0" aria-label="${esc(nazev(r))}">
+    <div class="ph">${img}</div>
+    <div class="bd">
+      <div class="c-top"><div><h3 class="c-title">${esc(nazev(r))}</h3><div class="c-loc">${esc(loc(r))}</div></div>
+        <button class="star" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}" aria-label="Uložit"><svg viewBox="0 0 24 24" fill="${favs.has(r.id)?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button></div>
+      <div class="nums num">
+        <div><div class="k">Nejnižší podání</div><div class="v big">${kc(r.podani)}</div></div>
+        <div><div class="k">Odhad znalce</div><div class="v">${kc(r.odhad)}</div></div>
+        <div><div class="k">Proti odhadu</div><div class="v">${r.sleva!=null?`<span class="disc">−${r.sleva} %</span>`:"–"}</div></div>
+        ${r.kc_m2?`<div><div class="k">Podání za m²</div><div class="v">${fmt(r.kc_m2)} Kč</div></div>`:`<div><div class="k">Jistota</div><div class="v">${kc(r.jistota)}</div></div>`}
+      </div>
+      <div class="when num">Dražba <b>${w.txt} v ${w.cas}</b> <span class="${soon?"soon":""}">${zaDni(r.start)}</span>${r.kc_m2?` · jistota ${kc(r.jistota)}`:""}</div>
+      <div class="tags">
+        ${isNew?'<span class="tag new">Nové</span>':""}
+        ${r.podil?`<span class="tag warn">Podíl ${r.podil!=="podíl"?esc(r.podil):""}</span>`:""}
+        ${r.prohlidka?`<span class="tag ${pr.cls}">${pr.txt}</span>`:""}
+        ${r.zavady?`<span class="tag ${zv.cls}">${zv.txt}</span>`:""}
+        ${nj?`<span class="tag ${nj.cls}">${nj.txt}</span>`:""}
+        ${r.kolo>1?`<span class="tag">${r.kolo}. kolo</span>`:""}
+        ${jistInfo(r)?`<span class="tag bad">${jistInfo(r).txt}</span>`:""}
+        <span class="tag">${esc(r.druh)}${r.online?" · online":""}</span>
+      </div>
+    </div>
+  </article>`;
+}
+function render(){
+  const n=VIEW.length;
+  $("#count").innerHTML = `${fmt(n)} ${n===1?"dražba":n>1&&n<5?"dražby":"dražeb"} <span>z ${fmt(ALL.length)} připravovaných</span>`;
+  const L=$("#list");
+  if(!n){ L.innerHTML='<div class="empty">Tomuhle výběru teď žádná dražba neodpovídá. Zkuste přidat okres nebo typ, nebo si nechte posílat nové dražby z tohoto výběru tlačítkem nahoře.</div>'; return; }
+  L.innerHTML = VIEW.slice(0,SHOWN).map(card).join("") + (n>SHOWN?`<div class="more"><button class="btn" id="morebtn">Zobrazit dalších ${Math.min(40,n-SHOWN)} z ${fmt(n-SHOWN)}</button></div>`:"");
+  const mb=$("#morebtn"); if(mb) mb.onclick=()=>{SHOWN+=40; render();};
+}
+
+/* ---------- mapa ---------- */
+function initMap(){
+  if(!window.L) return;
+  map=L.map("map",{scrollWheelZoom:true,preferCanvas:true}).setView([49.8,15.5],7);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:45});
+  map.addLayer(cluster);
+}
+function drawMap(){
+  if(!map) return;
+  cluster.clearLayers(); markers={};
+  const pts=[];
+  VIEW.forEach(r=>{
+    if(r.lat==null||r.lng==null) return;
+    const ic=L.divIcon({className:"",html:`<span class="mk">${mil(r.podani)}</span>`,iconSize:null});
+    const m=L.marker([r.lat,r.lng],{icon:ic,title:nazev(r)});
+    m.bindPopup(()=>`<div class="pp"><b>${esc(nazev(r))}</b>${kc(r.podani)}${r.sleva!=null?" (−"+r.sleva+" %)":""}<br>${dt(r.start).txt}${r.poloha_obec?'<br><span class="note">Poloha: střed obce</span>':""}<br><button class="btn" onclick="openD('${r.id}')">Detail</button></div>`);
+    markers[r.id]=m; pts.push([r.lat,r.lng]); cluster.addLayer(m);
+  });
+  if(pts.length) map.fitBounds(pts,{padding:[30,30],maxZoom:12});
+}
+
+/* ---------- detail ---------- */
+let GI=0;
+function openD(id){
+  const r=ALL.find(x=>x.id===id); if(!r) return;
+  const w=dt(r.start), pr=prohlInfo(r), zv=zavInfo(r), nj=najInfo(r);
+  const foto=r.foto||[]; GI=0;
+  const src=(r.zdroje||[]).map(z=>`<a class="btn" href="${esc(z.url)}" target="_blank" rel="noopener">Dražba na ${PORTAL[z.portal]||z.portal}</a>`).join("");
+  const d=$("#dlg");
+  d.innerHTML=`<div class="d-head"><div><h2 id="d-title">${esc(nazev(r))}</h2><div class="c-loc">${esc(loc(r))}</div></div>
+    <button class="star" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}" aria-label="Uložit"><svg viewBox="0 0 24 24" fill="${favs.has(r.id)?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
+    <button class="d-x" aria-label="Zavřít" onclick="closeD()">×</button></div>
+  <div class="d-body">
+    <div class="gal">${foto.length?`<div class="main"><img id="gimg" src="${esc(foto[0])}" alt="Fotka ${esc(nazev(r))}" referrerpolicy="no-referrer">${foto.length>1?'<button class="navb p" aria-label="Předchozí fotka" onclick="gal(-1)">‹</button><button class="navb n" aria-label="Další fotka" onclick="gal(1)">›</button>':""}</div>
+      ${foto.length>1?`<div class="thumbs">${foto.map((f,i)=>`<img src="${esc(f)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="${i?"":"on"}" onclick="gal(${i},true)">`).join("")}</div>`:""}`:'<div class="main" style="display:grid;place-items:center;color:#8d877c">Dražebník fotky nezveřejnil</div>'}
+      <div class="box"><h3>Popis z dražby</h3><div class="desc">${esc(r.popis||r.title)}</div></div>
+    </div>
+    <div class="side">
+      <div class="box"><h3>Cena a peníze</h3><dl class="kv num">
+        <dt>Nejnižší podání</dt><dd style="font-size:18px">${kc(r.podani)}</dd>
+        <dt>Odhad znalce</dt><dd>${kc(r.odhad)}</dd>
+        <dt>Proti odhadu</dt><dd>${r.sleva!=null?`<span class="disc">−${r.sleva} %</span>`:"–"}</dd>
+        ${r.plocha?`<dt>Plocha (z popisu)</dt><dd>${fmt(r.plocha)} m²</dd>`:""}
+        ${r.kc_m2?`<dt>Podání za m²</dt><dd>${fmt(r.kc_m2)} Kč</dd>`:""}
+        <dt>Dražební jistota</dt><dd>${kc(r.jistota)}</dd>
+        ${r.prihoz?`<dt>Nejnižší příhoz</dt><dd>${kc(r.prihoz)}</dd>`:""}
+      </dl>${r.jistota_text?`<div class="note" style="margin-top:10px">Jak a kdy složit jistotu, z vyhlášky:</div><p class="q">${esc(r.jistota_text)}</p>${jistInfo(r)?`<p class="tag bad" style="display:inline-block;margin:6px 0 0">${jistInfo(r).txt}</p>`:""}`:""}</div>
+      <div class="box"><h3>Termín</h3><dl class="kv">
+        <dt>Dražba</dt><dd class="num">${w.txt} v ${w.cas}</dd>
+        <dt>Zbývá</dt><dd>${zaDni(r.start)}</dd>
+        <dt>Druh</dt><dd>${esc(r.druh)}${r.kolo>1?", "+r.kolo+". kolo":""}</dd>
+        <dt>Forma</dt><dd>${r.online?"elektronicky (online)":"na místě, viz vyhláška"}</dd>
+        ${r.spis?`<dt>Spisová značka</dt><dd class="num">${esc(r.spis)}</dd>`:""}
+      </dl>
+      <div class="links" style="margin-top:10px"><button class="btn" onclick="ics('${r.id}')">Přidat do kalendáře</button></div></div>
+      <div class="box risk"><h3>Na co si dát pozor</h3>
+        ${r.podil?`<div class="row"><span class="tag warn">Podíl</span><div>Dražba se týká spoluvlastnického podílu ${r.podil!=="podíl"?esc(r.podil):""}. Zbytek patří jiným spoluvlastníkům.</div></div>`:""}
+        <div class="row"><span class="tag ${zv.cls}">${r.zavady?(r.zavady_nic?"Závady":"Pozor"):"Závady"}</span><div>${r.zavady?`<div>${zv.txt}. Z vyhlášky:</div><p class="q">${esc(r.zavady)}</p>`:"Ve vyhlášce jsme tuto část automaticky nenašli. Ověřte ji ve vyhlášce."}</div></div>
+        ${nj?`<div class="row"><span class="tag ${nj.cls}">Nájem</span><div>Z vyhlášky:<p class="q">${esc(r.najem)}</p></div></div>`:""}
+        ${r.uzivani?`<div class="row"><span class="tag">Užívání</span><div>Z vyhlášky:<p class="q">${esc(r.uzivani)}</p></div></div>`:""}
+        <div class="row"><span class="tag ${pr.cls}">Prohlídka</span><div>${r.prohlidka?`<p class="q" style="margin-top:0">${esc(r.prohlidka)}</p>`:"Termín prohlídky jsme ve vyhlášce nenašli. Zeptejte se dražebníka."}</div></div>
+      </div>
+      <div class="box"><h3>Dokumenty a dražebník</h3>
+        <div class="links">${r.vyhlaska?`<a class="btn pri" href="${esc(r.vyhlaska)}" target="_blank" rel="noopener">Dražební vyhláška (PDF)</a>`:""}${r.posudek?`<a class="btn" href="${esc(r.posudek)}" target="_blank" rel="noopener">Znalecký posudek (PDF)</a>`:""}${src}</div>
+        ${r.drazebnik&&r.drazebnik.jmeno?`<p style="margin:10px 0 0;font-size:14px"><b>${esc(r.drazebnik.jmeno)}</b>${r.drazebnik.tel?`<br>tel. <a href="tel:${esc(r.drazebnik.tel.replace(/\s/g,""))}">${esc(r.drazebnik.tel)}</a>`:""}${r.drazebnik.email?`<br><a href="mailto:${esc(r.drazebnik.email)}">${esc(r.drazebnik.email)}</a>`:""}</p>`:""}
+      </div>
+      ${r.lat!=null?`<div class="box"><h3>Poloha${r.poloha_obec?" (střed obce, přesná adresa je ve vyhlášce)":""}</h3><div id="dmap"></div>
+        <div class="links" style="margin-top:8px"><a class="btn" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=${r.lat},${r.lng}&z=17&source=coor&id=${r.lng},${r.lat}">Otevřít v Mapy.cz</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${r.lat},${r.lng}">Google Street View</a></div></div>`:""}
+      <div class="links"><button class="btn" onclick="copyLink('${r.id}')">Zkopírovat odkaz na tuto dražbu</button></div>
+    </div>
+  </div>`;
+  d.showModal();
+  if(location.hash!=="#d="+id) history.replaceState(null,"",location.pathname+location.search+"#d="+id);
+  window._foto=foto;
+  if(r.lat!=null && window.L){ setTimeout(()=>{ const dm=L.map("dmap",{scrollWheelZoom:false}).setView([r.lat,r.lng],r.poloha_obec?13:15); L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(dm); L.marker([r.lat,r.lng]).addTo(dm); },30); }
+}
+function gal(i,abs){ const f=window._foto; if(!f||!f.length) return; GI = abs? i : (GI+i+f.length)%f.length; $("#gimg").src=f[GI]; document.querySelectorAll(".thumbs img").forEach((t,j)=>t.classList.toggle("on",j===GI)); }
+function closeD(){ $("#dlg").close(); }
+$("#dlg").addEventListener("close",()=>{ history.replaceState(null,"",location.pathname+location.search); });
+$("#dlg").addEventListener("click",e=>{ if(e.target.id==="dlg") closeD(); });
+document.addEventListener("keydown",e=>{ if($("#dlg").open && (e.key==="ArrowRight"||e.key==="ArrowLeft") && document.activeElement.tagName!=="INPUT") gal(e.key==="ArrowRight"?1:-1); });
+
+/* ---------- akce ---------- */
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),2200); }
+async function copy(t,msg){ try{ await navigator.clipboard.writeText(t); toast(msg); }catch(e){ prompt("Zkopírujte odkaz:",t); } }
+function copyLink(id){ copy(location.origin+location.pathname+location.search+"#d="+id,"Odkaz na dražbu je zkopírovaný"); }
+$("#share").onclick=()=>copy(location.href.split("#")[0],"Odkaz na tento výběr je zkopírovaný");
+function popisVyberu(s){
+  const p=[];
+  p.push(s.okres?("okres "+s.okres):(s.kraj||"celá ČR"));
+  p.push(s.typ.length?s.typ.map(t=>TYP[t]||t).join(", "):"všechny typy");
+  if(s.podil==="podil")p.push("jen podíly"); if(s.podil==="cele")p.push("jen celé nemovitosti");
+  if(s.max)p.push("podání do "+fmt(+s.max)+" Kč"); if(s.sleva)p.push("sleva aspoň "+s.sleva+" %");
+  if(s.q)p.push("hledání „"+s.q+"“");
+  return p.join(", ");
+}
+function watchLink(s){
+  const vyber=popisVyberu(s);
+  const body=`Dobrý den,\n\nchci dostávat nové dražby z tohoto výběru: ${vyber}.\n\nOdkaz na výběr: ${location.href.split("#")[0]}\n\nJméno:\nTelefon (nepovinně):\n`;
+  $("#watch").href=`mailto:${MAIL}?subject=${encodeURIComponent("Hlídání dražeb: "+vyber)}&body=${encodeURIComponent(body)}`;
+}
+function ics(id){
+  const r=ALL.find(x=>x.id===id); const d=new Date(r.start); const e=new Date(d.getTime()+60*60*1000);
+  const f=x=>x.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const link=(r.zdroje&&r.zdroje[0]&&r.zdroje[0].url)||"";
+  const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//prehled-drazeb//CS","BEGIN:VEVENT","UID:"+r.id+"@navrhy.castable.cz","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(e),
+    "SUMMARY:Dražba: "+nazev(r).replace(/[,;]/g," "),"DESCRIPTION:Nejnižší podání "+kc(r.podani)+"\\, jistota "+kc(r.jistota)+"\\n"+link,"URL:"+link,
+    "BEGIN:VALARM","TRIGGER:-P3D","ACTION:DISPLAY","DESCRIPTION:Za 3 dny dražba - složit jistotu","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"})); a.download="drazba-"+(mesto(r)||"nemovitost")+".ics"; a.click();
+}
+function toggleFav(id){ favs.has(id)?favs.delete(id):favs.add(id); localStorage.setItem("drazby-fav",JSON.stringify([...favs]));
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{ b.setAttribute("aria-pressed",favs.has(id)); b.querySelector("svg").setAttribute("fill",favs.has(id)?"currentColor":"none"); });
+  toast(favs.has(id)?"Uloženo. Najdete ji přes „Jen uložené“.":"Odebráno z uložených"); if($("#f-fav").checked) apply(); }
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-fav]"); if(f){ e.stopPropagation(); toggleFav(f.dataset.fav); return; }
+  const c=e.target.closest(".card"); if(c) openD(c.dataset.id);
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const c=e.target.closest&&e.target.closest(".card"); if(c) openD(c.dataset.id);} });
+document.addEventListener("mouseover",e=>{ const c=e.target.closest&&e.target.closest(".card"); const id=c&&c.dataset.id; if(id===window._hl) return;
+  if(window._hl&&markers[window._hl]){ const el=markers[window._hl].getElement(); el&&el.querySelector(".mk")&&el.querySelector(".mk").classList.remove("hl"); }
+  window._hl=id; if(id&&markers[id]){ const el=markers[id].getElement(); el&&el.querySelector(".mk")&&el.querySelector(".mk").classList.add("hl"); } });
+
+/* ---------- ovládání ---------- */
+document.querySelectorAll("#f-typ .chip").forEach(b=>b.onclick=()=>{ b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")!=="true"); apply(); });
+$("#f-kraj").onchange=()=>{ fillOkres(); $("#f-okres").value=""; apply(); };
+["#f-okres","#f-podil","#f-sleva","#f-kdy","#f-prohl","#f-cist","#f-fav","#f-sort"].forEach(s=>$(s).onchange=()=>apply());
+let tq; ["#f-q","#f-max"].forEach(s=>$(s).oninput=()=>{ clearTimeout(tq); tq=setTimeout(apply,250); });
+$("#reset").onclick=()=>{ history.replaceState(null,"",location.pathname); fromQuery(); $("#f-fav").checked=false; apply(); };
+$("#ftog").onclick=()=>document.body.classList.toggle("fopen");
+$("#viewtog").onclick=()=>{ document.body.classList.toggle("mapview"); $("#viewtog").textContent=document.body.classList.contains("mapview")?"Seznam":"Mapa"; if(map) setTimeout(()=>{ map.invalidateSize(); drawMap(); },50); };
+
+/* ---------- start ---------- */
+fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+  META=d.meta; ALL=d.drazby.filter(r=>new Date(r.start)>new Date(Date.now()-2*36e5));
+  const kraje=[...new Set(ALL.map(r=>r.kraj).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"cs"));
+  $("#f-kraj").innerHTML='<option value="">Celá ČR</option>'+kraje.map(k=>`<option>${esc(k)}</option>`).join("");
+  const st=dt(META.stav);
+  $("#stat").innerHTML=`<b>${fmt(ALL.length)}</b> připravovaných dražeb nemovitostí<br>Data k ${st.txt.slice(3)} ${st.cas} · zdroje: ${Object.keys(META.zdroje).join(", ")}`;
+  $("#srcs").textContent="Zdroje: "+Object.keys(META.zdroje).join(", ")+". Dražba, která je na víc portálech, je tu jednou. Stav dat: "+st.txt+" "+st.cas+".";
+  initMap(); fromQuery(); apply(false); watchLink(state());
+  const m=location.hash.match(/^#d=(.+)$/); if(m) openD(decodeURIComponent(m[1]));
+}).catch(e=>{ $("#list").innerHTML='<div class="empty">Data se nepodařilo načíst. Zkuste stránku obnovit.</div>'; console.error(e); });
+</script>
+</body>
+</html>
